@@ -118,15 +118,45 @@ environment** if desired. This CLI cannot relocate a running service's models.
 ## Preserve the match
 
 ```sh
-futbol download 'https://beelup.com/player.php?id=35379808' --output matches/35379808
+futbol download 36058628
 ```
 
-Use a different directory per match/camera; `--camera` is optional. If no output
-is provided, a stable URL hash is used under `matches/`. Beelup downloads archive
+Beelup IDs and full player URLs both default to `matches/<beelup-id>/`.
+`--camera` is optional; explicit camera variants use separate hashed subdirectories.
+`--output` overrides this destination. Other video URLs use a stable URL/camera hash. Beelup downloads archive
 every source MP4 unchanged, save metadata, and join `match.mp4` without video
 re-encoding. Only the combined copy removes H.264 filler NAL units that caused
 MP4 decoding errors on this footage. Other URLs use yt-dlp's default best-format
 selection and produce `full-match.mp4`.
+
+Successful downloads update `$FUTBOL_DATA_DIR/matches.csv`, a UTF-8 table with
+Beelup ID, camera, date played, venue, source URL, media path, and duration.
+Date and venue are read from consistent player-page metadata when available;
+unknown values stay blank. `--date YYYY-MM-DD` and `--venue "Place / Court"`
+override metadata. Existing catalog values survive repeated downloads unless
+explicitly overridden. No event tags or analysis fields are implemented yet.
+
+```sh
+futbol catalog list
+futbol catalog register 36058628 --date 2026-09-28 --venue 'DISTRITO FUTBOL RACKET / Cancha 3'
+```
+
+`catalog register` updates an existing local archive without downloading it again;
+use `--directory` for older archives stored in a custom location. Player metadata
+is evidence of the recording's date/place, not a verified kickoff timestamp.
+
+Local archive verified on 2026-10-01:
+
+| Beelup ID | Date | Venue | Duration |
+| --- | --- | --- | --- |
+| 36058628 | 2026-09-28 | DISTRITO FUTBOL RACKET / Cancha 3 | 80:02.56 |
+| 35379808 | 2026-09-14 | DISTRITO FUTBOL RACKET / Cancha 3 | 75:02.24 |
+
+The new match includes 16 original MP4s, a 1024×1024 combined video with audio,
+source metadata and SHA-256 records in `preservation.json`. Full combined decode
+passed. Media and the live CSV remain outside Git in the configured data root.
+If this checkout was moved and the `futbol` launcher still points to its old
+location, use `PYTHONPATH=src .venv/bin/python -m futbol_beelup` from the repo root.
 
 An incomplete original file restarts on retry; completed originals are reused.
 Missing files fail the command. Combined duration is checked against the playlist.

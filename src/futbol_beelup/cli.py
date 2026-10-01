@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from .storage import input_path, output_path, prepare_storage
+from .catalog import default_directory, normalize_url, parse_page_metadata, read_rows, register, source_details, validate_date
 
 
 def run(*args, capture=False):
@@ -36,6 +37,7 @@ def probe(path):
 
 
 def playlist_url(url, camera=None):
+    url = normalize_url(url)
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme not in ('http', 'https'):
         raise ValueError('Use an HTTP(S) video URL.')
@@ -51,6 +53,8 @@ def playlist_url(url, camera=None):
 
 
 def download(args):
+    args.url = normalize_url(args.url)
+    validate_date(getattr(args, 'date', None))
     directory = Path(args.output)
     directory.mkdir(parents=True, exist_ok=True)
     print(f'Destination: {directory.resolve()} ({shutil.disk_usage(directory).free / 2**30:.1f} GiB free)')
@@ -98,6 +102,24 @@ def download(args):
         raise ValueError(f'Duration mismatch: expected {expected:.2f}s, got {actual:.2f}s.')
     write_json(directory / 'download.json', dict(url=args.url, playlist=source,
                expected_duration=expected, actual_duration=actual, media=metadata))
+    date, venue = getattr(args, 'date', None), getattr(args, 'venue', None)
+    if source_details(args.url, args.camera)[1]:
+        # Metadata is optional: an unavailable player page never discards a valid download.
+        try:
+            page_request = urllib.request.Request(args.url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(page_request, timeout=20) as response:
+                evidence = parse_page_metadata(response.read().decode('utf-8'))
+            write_json(directory / 'page-metadata.json', dict(source_url=args.url, **evidence))
+            existing = read_rows()
+            _, match_id, camera = source_details(args.url, args.camera)
+            previous = next((row for row in existing if row['beelup_id'] == match_id and row['camera'] == camera), {})
+            if date is None and not previous.get('date'):
+                date = evidence.get('date')
+            if venue is None and not previous.get('venue'):
+                venue = evidence.get('venue')
+        except (OSError, UnicodeError, ValueError) as error:
+            print(f'Player metadata unavailable: {error}')
+    register(args.url, args.camera, video, actual, date, venue)
     print(f'Saved {video}: {actual / 60:.2f} minutes')
 
 
@@ -291,9 +313,11 @@ def main():
     from .doctor import add_command
     add_command(commands)
     command = commands.add_parser('download')
-    command.add_argument('url')
+    command.add_argument('url', help='Beelup numeric ID or HTTP(S) video URL')
     command.add_argument('--output', default=None)
     command.add_argument('--camera', default=None)
+    command.add_argument('--date', help='Date played, YYYY-MM-DD; unknown by default')
+    command.add_argument('--venue', help='Place where the match was played; unknown by default')
     command.set_defaults(function=download)
     command = commands.add_parser('analyze', aliases=['summarize'],
                                   help='Analyze match windows; summarize also renders a candidate reel')
@@ -328,6 +352,8 @@ def main():
     command.set_defaults(function=dewarp)
     from .postprocess import add_commands
     add_commands(commands)
+    from .catalog import add_commands as add_catalog_commands
+    add_catalog_commands(commands)
     args = parser.parse_args()
     if args.command == 'summarize':
         args.function = summarize
@@ -336,8 +362,9 @@ def main():
             parser.exit(args.function(args))
         prepare_storage()
         if args.command == 'download' and args.output is None:
-            args.output = 'matches/' + hashlib.sha256(playlist_url(args.url, args.camera).encode()).hexdigest()[:16]
-        args.output = str(output_path(args.output))
+            args.output = default_directory(args.url, args.camera)
+        if hasattr(args, 'output'):
+            args.output = str(output_path(args.output))
         for name in ('video', 'manifest', 'weights'):
             if getattr(args, name, None):
                 setattr(args, name, str(input_path(getattr(args, name))))
