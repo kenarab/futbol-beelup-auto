@@ -140,3 +140,34 @@ source .env
   --ollama http://127.0.0.1:11435 --model qwen3-vl:4b \
   --output outputs/35379808/recap-pilot --limit 5
 ```
+
+## Speculative: identify the beginning of match 36058628
+
+Status: proposed experiment, not an implemented detector or a validated cost estimate.
+The new archive contains 4802.56 seconds of video, including potentially the previous
+match and warm-up. Beelup's recording start time is not the verified kickoff.
+
+- First manually inspect a sparse contact sheet over the opening 20 minutes and
+  label intervals as previous match, transition, warm-up, current match, or unknown.
+  If the transition is absent, report that the search range is insufficient.
+- Compare a local vision-model proposal against those labels. Reuse the installed
+  qwen3-vl:4b and isolated Ollama; do not download new weights or train a model.
+- Proposed first-run bounds: at most 20 windows, three frames per window at 640px,
+  one request at a time, a 15-minute wall-clock budget, and no full-match inference.
+  These are experimental limits, not a prediction that the work fits them.
+- Refine only a promising transition in a separate bounded pass. Require evidence
+  of sustained play after the proposed kickoff; motion alone cannot distinguish
+  warm-up from the previous match. Preserve multiple candidates and uncertainty.
+- Record input/model hashes, sample timestamps, extraction and inference time,
+  requests, peak VRAM sampled via nvidia-smi, and errors. Report cold-load time
+  separately and avoid extrapolating full-match cost from one successful window.
+- Acceptance for this first experiment: a human-reviewed candidate interval and
+  a measured resource report, or an explicit inconclusive result. Choose numerical
+  detection targets only after labeling; do not trim or overwrite source media.
+
+The RTX 3060 (12,288 MiB, driver 575.57.08) was observed again on 2026-10-01.
+GPU workers are local inference processes dispatched by the executor; assigning an
+agent role does not move a hosted coding model onto the GPU. Serialize GPU jobs.
+Existing CUDA smoke-test evidence is historical; this session has not established
+vision inference quality or throughput. Event tags and analytical catalog fields
+are deferred at the user's request.
