@@ -143,6 +143,13 @@ source .env
 
 ## Speculative: identify the beginning of match 36058628
 
+Storage update (2026-10-01): the complete data directory was moved from
+`~/futbol-data` to `~/home.codex/data/futbol-data` at the user's request.
+The ignored `.env`, both catalog media paths and embedded archive metadata paths
+were updated. All 33 MP4 files retained their inode and size through a same-filesystem
+rename. Future project work must stay within `~/home.codex` unless the user
+explicitly authorizes a particular exception.
+
 Status: proposed experiment, not an implemented detector or a validated cost estimate.
 The new archive contains 4802.56 seconds of video, including potentially the previous
 match and warm-up. Beelup's recording start time is not the verified kickoff.
