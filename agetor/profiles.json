@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "expected_core_version": "1.0.0",
+  "profiles": {
+    "planner": {"name": "futbol-beelup-planner", "harness": "codex", "model": "gpt-5.6-sol", "effort": "medium", "mode": "auto"},
+    "video": {"name": "futbol-beelup-video", "harness": "codex", "model": "gpt-6-astra", "effort": "high", "mode": "ask"},
+    "implementer": {"name": "futbol-beelup-implementer", "harness": "codex", "model": "gpt-5.6-luna", "effort": "low", "mode": "auto"},
+    "reviewer": {"name": "futbol-beelup-reviewer", "harness": "codex", "model": "gpt-5.6-sol", "effort": "medium", "mode": "ask"}
+  }
+}

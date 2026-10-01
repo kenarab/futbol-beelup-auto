@@ -1,0 +1,42 @@
+{
+  "recorded_on": "2026-10-01",
+  "methodology_source": {
+    "repository": "../rpolyhedra_build",
+    "revision": "ea2855448d568b4ec3a96e1d47e4569c65a3ec40",
+    "files_sha256": {
+      ".agents/README.md": "8edd5d28947b51ffdaaedd2da885705677a38b84fdb7997ce48e5089f3f15545",
+      ".agents/manifest.json": "bbf7d262fd30af01d820e6891c321e30b0d907941cc8d31dffd174d9123c23c1",
+      ".agents/roles/executor.md": "7ee6d85089975f262db704f72c9967d46372d53dc4f19a57c1bb5d45e7c699a4",
+      ".agents/roles/geometry.md": "5c2398eb49da191a13a2d9064722dae02632d105401e3dd4eac55a6e326d0356",
+      ".agents/roles/implementer.md": "d3f972b107903a007c5fd4c9bb531949c61cb33ecdb8ec688d33deccf7389b1e",
+      ".agents/roles/planner.md": "e3fae0b1aa5886e414ca73d399228803f4646a4bc60bacfc4f94fafa07e379d6",
+      ".agents/roles/reviewer.md": "fba66737679fd2188ec8b4695a8a1662159c7028479e8492a51e1ac7515d91d2",
+      ".agents/skills/atomic-commits/SKILL.md": "2a41ab40e436b3e3301c998afb399644514a25bd4b53bc59411042b5c5986b94",
+      ".agents/skills/change-review/SKILL.md": "a5a2f967eb8949f2b0b7bf167f0384c03e0ae6f60687ae6dd4b68def820bd5d5",
+      ".agents/skills/connector-geometry/SKILL.md": "e46c4de1260727f1500ad1ad91326ed53b4f2741287771b3aa967728e9e9163b",
+      ".agents/skills/project-implementation/SKILL.md": "be6cb3eb5d8afe5c5d9c284534b5f057ce9be56aad5f986277e2bceabf8b4cec",
+      ".agents/skills/project-verification/SKILL.md": "8fa0effc2f3243f8d09b673043eb82e521871b396c47d6902cefb0cea409745c",
+      ".agents/skills/task-planning/SKILL.md": "bd66b47783f5e2c0dfa2c88d34e94269923844c0966248556f23b6866b6ec7ba",
+      ".agents/templates/task.md": "f4631cc5c8e92929ab50b9b87f1c57bbbb8688a6298ec357e324cb2d4dd4aeb9",
+      "AGENTS.md": "b319b24fb9699de06ce6ccd62cafd4c8d44f4b8462e4c82a8026a5e48551f8ec",
+      "MULTIAGENT_ROLES.md": "571d5346a140c8bd799cdbe178ffe9e3e886f85d2834dd3216898fe2d9fd52d1",
+      "agetor/README.md": "b88dd9441930f61ccda06810cf5fb84bfe3177831aceb41f368577ec511f1cea",
+      "agetor/cli.py": "8f8b2ae304be46b182d345165b8c518f43f5f2711e22582d6732157f0555ef04",
+      "agetor/executor.py": "e741a82aaf5d0d04e29e8bf66b548355e1dfbafa341281b32ba2fbffde9c76ba",
+      "agetor/export_methodology.py": "df809d22a99a6a681d8dc89fe90aeb1f736136664e0bf0aaeefb660861904a24",
+      "agetor/methodology/INSIGHTS.md": "96a66d65756d9f62a9221e303635e21f583ae542b949749d0704c9fcd889123b",
+      "agetor/methodology/PORTING.md": "94e497cb3245046cf3b77534f4f87c280b9571cf0a2d62f34a4e38b96a997161",
+      "agetor/methodology/README.md": "0fb603494f2b71849a05faf644e4d3abc8dff6fd93eb20ca6f400cf20fee53a8",
+      "agetor/pipelines.py": "fb434d510c7e8d0f6a2ac490dfb28e977bc4f766b7c8a08244444b8c19143f3a",
+      "agetor/pipelines/design.json": "3500891ae9c02a2cab878a26c881dcd8bfa1c18ce6f54b690a863fccbeab247a",
+      "agetor/pipelines/routine.json": "238da148e693502f6c36c676bc3e6f4eb837b2d7717a05ff1b05c0f5e1d8dd24",
+      "agetor/profiles.json": "8918452047923bc988f2ebbbcaa53945a229c8211068d00c6fc7f67ef42c7bc2",
+      "agetor/setup.py": "3f04f63bdd46b24228bd259b4b5d1f42c24e76e0149837ec3467edf66915b3a4",
+      "agetor/test_export_methodology.py": "03d906fedc348c9c9ed32c8d54cefac4f1cb42f6e1804dcd9358a9fc701f6bd7",
+      "agetor/test_pipelines.ts": "8f9764d0d557de2fa91b0b56124c413afb8ddb3e998fb2625d36046b18f2196f",
+      "agetor/test_setup.py": "e3115e10f7a67c5d474f00c2ee9e261c00718d78e6d7fff73b541e93d653ac70"
+    }
+  },
+  "authority": "User request 2026-10-01: archive match 36058628, speculative kickoff/GPU pilot and sibling multiagent methodology",
+  "limits": "Source audits are historical evidence only, not destination validation."
+}

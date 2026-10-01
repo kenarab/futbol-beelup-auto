@@ -1,0 +1,312 @@
+{
+  "name": "futbol-beelup-design-v1",
+  "description": "Design/video changes: plan, optional video, implement, verify, review, ready. Sequential; at most two correction rounds; verification dispatch uses the implementer profile.",
+  "maxSteps": 12,
+  "graph": {
+    "steps": [
+      {
+        "id": "plan",
+        "name": "Plan",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Define the bounded implementation contract and exact verification commands. If a concrete video question needs resolution choose Video; otherwise choose Implement. Include scope, allowed files, acceptance criteria, and source IDs. Do not implement.",
+        "agentProfileId": "futbol-beelup-planner",
+        "profileName": "futbol-beelup-planner",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "video",
+        "name": "Video",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Resolve only the video question from Plan. Return design decisions and minimal test cases to Implement. Do not edit code or launch processing. Propose bounded experiments with manual labels, temporal tolerance and resource measurements; kickoff feasibility remains speculative.",
+        "agentProfileId": "futbol-beelup-video",
+        "profileName": "futbol-beelup-video",
+        "position": {
+          "x": 260,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "implement-0",
+        "name": "Implement",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Implement the task contract. Leave a reviewable diff. Hand off to Verify with changed paths and the smallest applicable verification commands. Do not claim tests were run unless they were.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 520,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "verify-0",
+        "name": "Verify",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Act only as a verification dispatcher here. Do not edit implementation, tests, or documentation. Run the contract's established checks through python3 agetor/executor.py when applicable; for documentation use git diff --check. Capture exact commands, exit codes, and artifact paths in the handoff. Do not reprocess unchanged media or download weights. If a check exposes an implementation defect choose Correction 1. Unavailable tools or unclear checks must block for user input, not trigger a correction. If all acceptance checks pass choose Review.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 780,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "review-0",
+        "name": "Review",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Review the diff and verification evidence against the contract without edits or artifact-writing commands. If there are concrete defects choose Correction 1. If acceptance is satisfied choose Ready. Carry the verification results into the handoff.",
+        "agentProfileId": "futbol-beelup-reviewer",
+        "profileName": "futbol-beelup-reviewer",
+        "position": {
+          "x": 1040,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "implement-1",
+        "name": "Correction 1",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. This is correction round 1 of two. Fix only the concrete failed checks or review findings from the previous step. Leave a reviewable diff. Hand off to Verify 1 with changed paths and the smallest applicable verification commands. Do not claim tests were run unless they were.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 1300,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "verify-1",
+        "name": "Verify 1",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Act only as a verification dispatcher here. Do not edit implementation, tests, or documentation. Run the contract's established checks through python3 agetor/executor.py when applicable; for documentation use git diff --check. Capture exact commands, exit codes, and artifact paths in the handoff. Do not reprocess unchanged media or download weights. If a check exposes an implementation defect choose Correction 2. Unavailable tools or unclear checks must block for user input, not trigger a correction. If all acceptance checks pass choose Review 1.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 1560,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "review-1",
+        "name": "Review 1",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Review the diff and verification evidence against the contract without edits or artifact-writing commands. If there are concrete defects choose Correction 2. If acceptance is satisfied choose Ready. Carry the verification results into the handoff.",
+        "agentProfileId": "futbol-beelup-reviewer",
+        "profileName": "futbol-beelup-reviewer",
+        "position": {
+          "x": 1820,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "implement-2",
+        "name": "Correction 2",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. This is correction round 2 of two. Fix only the concrete failed checks or review findings from the previous step. Leave a reviewable diff. Hand off to Verify 2 with changed paths and the smallest applicable verification commands. Do not claim tests were run unless they were.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 2080,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "verify-2",
+        "name": "Verify 2",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Act only as a verification dispatcher here. Do not edit implementation, tests, or documentation. Run the contract's established checks through python3 agetor/executor.py when applicable; for documentation use git diff --check. Capture exact commands, exit codes, and artifact paths in the handoff. Do not reprocess unchanged media or download weights. If any check fails, stop with status=blocked; the two correction rounds are exhausted. Unavailable tools or unclear checks must block for user input, not trigger a correction. If all acceptance checks pass choose Review 2.",
+        "agentProfileId": "futbol-beelup-implementer",
+        "profileName": "futbol-beelup-implementer",
+        "position": {
+          "x": 2340,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "review-2",
+        "name": "Review 2",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Do not commit or publish in this step. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Review the diff and verification evidence against the contract without edits or artifact-writing commands. If defects remain, stop with status=blocked; the two correction rounds are exhausted. If acceptance is satisfied choose Ready. Carry the verification results into the handoff.",
+        "agentProfileId": "futbol-beelup-reviewer",
+        "profileName": "futbol-beelup-reviewer",
+        "position": {
+          "x": 2600,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      },
+      {
+        "id": "ready",
+        "name": "Ready",
+        "instructions": "Work sequentially in the shared pipeline worktree. Do not delegate or launch other agents. Preserve the task contract, source references, changed paths, verification evidence, and remaining findings in each handoff. Use the runner-provided <handoff> schema. If blocked by missing requirements or tools, return status=blocked with a concrete reason. Integration only. Confirm the handoff contains passing verification evidence and, for the design workflow, reviewer approval. Block if either required evidence is missing. Present the final diff summary, checks, limitations, and unresolved work. Make an atomic local commit only if the original task authorizes it; inspect staging and preserve unrelated work. Never push or publish. Do not modify implementation or run another correction. Finish with next=null.",
+        "agentProfileId": "futbol-beelup-planner",
+        "profileName": "futbol-beelup-planner",
+        "position": {
+          "x": 2860,
+          "y": 0
+        },
+        "subagents": {
+          "profileIds": [],
+          "cap": 1
+        },
+        "transition": "choose",
+        "join": "any"
+      }
+    ],
+    "edges": [
+      {
+        "id": "plan-video",
+        "from": "plan",
+        "to": "video",
+        "label": "video-needed"
+      },
+      {
+        "id": "plan-implement-0",
+        "from": "plan",
+        "to": "implement-0",
+        "label": "ready-to-implement"
+      },
+      {
+        "id": "video-implement-0",
+        "from": "video",
+        "to": "implement-0",
+        "label": "decision-ready"
+      },
+      {
+        "id": "implement-0-verify-0",
+        "from": "implement-0",
+        "to": "verify-0",
+        "label": "implementation-ready"
+      },
+      {
+        "id": "verify-0-review-0",
+        "from": "verify-0",
+        "to": "review-0",
+        "label": "checks-passed"
+      },
+      {
+        "id": "review-0-ready",
+        "from": "review-0",
+        "to": "ready",
+        "label": "approved"
+      },
+      {
+        "id": "review-0-implement-1",
+        "from": "review-0",
+        "to": "implement-1",
+        "label": "changes-requested"
+      },
+      {
+        "id": "verify-0-implement-1",
+        "from": "verify-0",
+        "to": "implement-1",
+        "label": "checks-failed"
+      },
+      {
+        "id": "implement-1-verify-1",
+        "from": "implement-1",
+        "to": "verify-1",
+        "label": "implementation-ready"
+      },
+      {
+        "id": "verify-1-review-1",
+        "from": "verify-1",
+        "to": "review-1",
+        "label": "checks-passed"
+      },
+      {
+        "id": "review-1-ready",
+        "from": "review-1",
+        "to": "ready",
+        "label": "approved"
+      },
+      {
+        "id": "review-1-implement-2",
+        "from": "review-1",
+        "to": "implement-2",
+        "label": "changes-requested"
+      },
+      {
+        "id": "verify-1-implement-2",
+        "from": "verify-1",
+        "to": "implement-2",
+        "label": "checks-failed"
+      },
+      {
+        "id": "implement-2-verify-2",
+        "from": "implement-2",
+        "to": "verify-2",
+        "label": "implementation-ready"
+      },
+      {
+        "id": "verify-2-review-2",
+        "from": "verify-2",
+        "to": "review-2",
+        "label": "checks-passed"
+      },
+      {
+        "id": "review-2-ready",
+        "from": "review-2",
+        "to": "ready",
+        "label": "approved"
+      }
+    ],
+    "startStepId": "plan"
+  }
+}

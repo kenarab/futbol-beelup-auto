@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "package": "futbol-beelup-agents",
+  "path_base": "repository-root",
+  "shared_instructions": [
+    "AGENTS.md",
+    "MULTIAGENT_ROLES.md"
+  ],
+  "task_template": ".agents/templates/task.md",
+  "max_active_ai_agents": 2,
+  "model_policy": {
+    "suggestions_only": true,
+    "require_available_model_ids": true,
+    "allow_silent_cost_increase": false
+  },
+  "agents": {
+    "planner": {
+      "instructions": ".agents/roles/planner.md",
+      "suggested_model": "GPT-5.6 Sol",
+      "execution": "ai",
+      "access": "coordinate",
+      "skills": [
+        ".agents/skills/task-planning/SKILL.md",
+        ".agents/skills/atomic-commits/SKILL.md"
+      ]
+    },
+    "video": {
+      "instructions": ".agents/roles/video.md",
+      "suggested_model": "GPT-6 Astra",
+      "execution": "ai",
+      "access": "read-only",
+      "skills": [
+        ".agents/skills/video-analysis/SKILL.md"
+      ]
+    },
+    "implementer": {
+      "instructions": ".agents/roles/implementer.md",
+      "suggested_model": "GPT-5.6 Luna",
+      "execution": "ai",
+      "access": "scoped-write",
+      "skills": [
+        ".agents/skills/project-implementation/SKILL.md",
+        ".agents/skills/project-verification/SKILL.md"
+      ]
+    },
+    "reviewer": {
+      "instructions": ".agents/roles/reviewer.md",
+      "suggested_model": "GPT-5.6 Sol",
+      "execution": "ai",
+      "access": "read-only",
+      "skills": [
+        ".agents/skills/change-review/SKILL.md",
+        ".agents/skills/video-analysis/SKILL.md"
+      ]
+    },
+    "executor": {
+      "instructions": ".agents/roles/executor.md",
+      "suggested_model": null,
+      "execution": "commands",
+      "access": "script-only",
+      "skills": [
+        ".agents/skills/project-verification/SKILL.md"
+      ]
+    }
+  }
+}
