@@ -16,3 +16,13 @@ Source hashes detect profile drift. Different pipelines require new versioned na
 
 - **U2:** user instructions, 2026-10-01: use `~/home.codex` as the workspace boundary, move data to `~/home.codex/data/futbol-data`, call the coordinator `@agente_coordinador`, launch no subagents unless explicitly requested, and commit each coherent completed change. These supersede inherited orchestration defaults.
 - **U3:** user catalog request, 2026-10-01: download by Beelup ID, record match date and venue, defer analytical labels. Player metadata evidence is stored alongside each external archive in `page-metadata.json`.
+
+## Nexo reporting specification — 2026-10-19
+
+Owner request: important project updates every 20 minutes when relevant, immediate
+questions and detail on demand in the existing private Telegram bot. Local scope:
+[reporting SPEC](nexo-reporting/SPEC.md), NPR-01–08. Canonical proposed contract:
+`metodologia-ia/specs/telegram-project-updates/project-contract.md`,
+`nexo.project-update/1`. This is a project requirement and local design, not an
+external standard or implementation evidence. Producer, integration tests and
+activation remain pending; no models, domain jobs or messages were launched.
