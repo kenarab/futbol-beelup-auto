@@ -209,3 +209,33 @@ separate CPU-only Nexo transport quota and project-relative durable evidence.
 No second coordinator, model invocation, inference retry or automatic quality
 acceptance. The source contract and exact activation/receipt are recorded in
 docs/nexo-reporting/ACTIVATION.md; the final result remains pending at activation.
+
+## Geometry rejection, compute cap and mandatory GPU queue — 2026-10-25
+
+- **U13 (superseding owner instruction):** the user rejects the provisional
+  fisheye examples, asks for actual comparison/runtime status, and replaces the
+  ten-minute video render with an experiment taking at most one hour total,
+  thirty minutes per method. Correct and visually review fisheye first. The
+  previously selected x2plus model is unchanged; accepted geometry is not known.
+- **U14 (explicit integration requirement):** all future GPU tasks must be
+  submitted to Nexo's shared dispatcher/queue; ask Nexo for its integration
+  details. This authorizes contacting the existing Nexo task, not launching a
+  second coordinator, bypassing the queue or implementing it in Futbol.
+- **N14 (Nexo design evidence):** specs/gpu-training-queue/spec.md in Nexo,
+  inspected2026-10-25 as a locally modified design, not an immutable implemented
+  API. Defines typed approved workers, persistent exclusive lease, idempotency,
+  resource admission, states/checkpoints and priority for Nexo interactive work.
+  Design alone does not establish an operational submission interface.
+
+Local execution/validation scope and pending decisions are recorded in
+docs/specs/fisheye-validation-and-queued-comparison.md. The rejected render was
+explicitly stopped; snapshot/segments preserved. A direct request was sent to
+the existing Nexo task for its actual interface before any new GPU work.
+
+The owner subsequently confirmed wide/local views, both x2plus, and cannot
+recall the first accepted dewarp experiment's file/settings. Nexo replied with
+its dispatcher contract (docs/gpu-dispatcher.md in the Nexo repository): still
+under review, profiles empty, no submission authorized. Record immutable source
+hashes/revisions when implementing the eventual approved worker, not from an
+uncommitted contract draft. Local CPU line-fit evidence is an optical hypothesis
+and does not establish a true161.63-degree physical lens or accepted geometry.

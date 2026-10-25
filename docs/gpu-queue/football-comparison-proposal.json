@@ -1,0 +1,129 @@
+{
+  "document_type": "unsubmitted_project_proposal",
+  "project": "futbol-beelup-auto",
+  "queue_owner": "Nexo",
+  "queue_status": "not_submitted",
+  "executable_profile": null,
+  "argv": null,
+  "readiness": "awaiting_owner_geometry_review_and_dispatcher_contract",
+  "source": {
+    "match_id": "35379808",
+    "date": "2026-09-14",
+    "data_root_environment": "FUTBOL_DATA_DIR",
+    "relative_media_path": "matches/35379808/match.mp4",
+    "source_sha256": "294f0c996c916818c66a33a931960ab169a029d6b4d7d726fee57be6190cc27d",
+    "candidate_start_media_seconds": 900.48,
+    "requested_source_seconds": null
+  },
+  "model": {
+    "name": "RealESRGAN_x2plus",
+    "relative_weights_path": "models/upscale/RealESRGAN_x2plus.pth",
+    "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+    "device": "cuda:0",
+    "batch": 1,
+    "precision": "float16"
+  },
+  "budget": {
+    "aggregate_processing_wall_seconds": 3600,
+    "maximum_per_method_wall_seconds": 1800,
+    "method_count": 2,
+    "method_definitions": [
+      "wide_corrected_view_with_x2plus",
+      "local_corrected_view_with_x2plus"
+    ],
+    "includes": [
+      "warmup",
+      "geometry",
+      "inference",
+      "encoding",
+      "verification"
+    ],
+    "queue_wait_reported_separately": true,
+    "automatic_retries": 0
+  },
+  "resource_proposal": {
+    "gpu_exclusive": true,
+    "cpu_threads": 2,
+    "priority": "exploratory",
+    "priority_reason": "Owner visual comparison; yields to Nexo interactive and committed work.",
+    "approval_state": "unapproved_estimates_revalidate_for_final_geometry",
+    "ram_gib": 1.5,
+    "vram_mib": 3072,
+    "scratch_gib": 1,
+    "outputs_gib": 2
+  },
+  "historical_measurements": {
+    "input_pixels": [
+      1024,
+      576
+    ],
+    "native_scale": 2,
+    "warm_inference_seconds_per_frame": 0.53674,
+    "cuda_peak_allocated_bytes": 1248670720,
+    "cuda_peak_reserved_bytes": 1824522240,
+    "sampled_total_device_memory_mib": 2321,
+    "python_peak_rss_kib_at_initial_long_run_observation": 1302108,
+    "limitations": "Allocator counters and one device sample are not total peak VRAM. RSS excludes FFmpeg and cgroup cache. The previous 0.95 GiB RAM estimate was exceeded and must not be reused. Geometry was rejected; timing is a reference only."
+  },
+  "implementation_references": {
+    "historical_worker_revision": "6ff0ee1",
+    "historical_worker": "experiments/ten_minute_upscale.py",
+    "warning": "Historical worker is fixed to 600 seconds and is not an eligible queued executor for this request. No fixed runnable argv is proposed yet.",
+    "current_spec": "docs/specs/fisheye-validation-and-queued-comparison.md"
+  },
+  "checkpoint_contract_proposed": {
+    "independently_finalized_chunk_source_seconds": 10,
+    "progress_interval_frames": 25,
+    "cancellation": "Dispatcher cancellation request, stop at a safe boundary, preserve finalized chunks and explicit partial state; no automatic retry.",
+    "resume": "Not implemented; retained chunks do not authorize automatic resumption."
+  },
+  "output_contract_proposed": {
+    "relative_output_parent": "outputs/",
+    "unique_directory_per_request": true,
+    "preserve": [
+      "source_and_model_hashes",
+      "geometry_parameters",
+      "source_time_mapping",
+      "budget_and_actual_wall_time",
+      "progress",
+      "finalized_chunks",
+      "errors"
+    ],
+    "publication": "Only reviewed named comparison artifacts through Nexo media registry."
+  },
+  "dispatcher_contract": {
+    "document": "Nexo/docs/gpu-dispatcher.md",
+    "retrieved_date": "2026-10-25",
+    "retrieved_sha256": "b4a6fba9700f12d0a9d7ca23b075273e70600f0073dd59bcea533f42f99bcf26",
+    "observed_head": "4d0876dae36f26d3bdb2b5c48a07ffe6b80a9db5",
+    "activation_at_handoff": "pending final review; profiles empty",
+    "cli": "python3 <Nexo>/ops/gpu-dispatcher.py",
+    "operations": [
+      "status",
+      "submit --project PROJECT --profile PROFILE --request-id ID",
+      "cancel --key PROJECT:ID"
+    ],
+    "candidate_profiles": [
+      {
+        "purpose": "wide_corrected_view_with_x2plus",
+        "seconds": 1800,
+        "max_runs": 1
+      },
+      {
+        "purpose": "local_corrected_view_with_x2plus",
+        "seconds": 1800,
+        "max_runs": 1
+      }
+    ],
+    "remaining_profile_requirements": [
+      "approved geometry",
+      "tracked bounded worker entrypoint",
+      "tracked verified environment lock",
+      "clean pinned checkout",
+      "fixed argv",
+      "measured resources and safe cancellation",
+      "Nexo registration and activation"
+    ],
+    "deadline_note": "Reserve the dispatcher termination grace within each 1800-second owner cap; e.g.1790seconds plus up to10seconds termination. Include warmup/encode/verify in that cap."
+  }
+}

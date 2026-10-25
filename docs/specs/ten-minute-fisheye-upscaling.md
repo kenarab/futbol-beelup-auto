@@ -1,6 +1,10 @@
 # Ten-minute wide-view fisheye and x2plus benchmark
 
-Status: ready for hardware preflight, 2026-10-25. Authority: U12 in the source
+Status: stopped and superseded by the owner's geometry rejection and one-hour
+budget,2026-10-25. See fisheye-validation-and-queued-comparison.md. The original
+long output was not completed; preserved partial chunks are not an accepted
+corrected match. All future GPU work requires Nexo queue integration.
+Historical authority: U12 in the source
 register. The owner explicitly requests this after the short comparison and
 selects x2plus. Coordinator review: separate nominal wall-clock labels, media
 timestamps, speculative kickoff and actual model/runtime evidence.

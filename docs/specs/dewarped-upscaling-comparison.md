@@ -1,6 +1,6 @@
 # Dewarped wide and local-view upscaling comparison
 
-Status: pilot complete and HTTP-published; owner playback review pending,
+Status: pilot executed and HTTP-published; owner rejected the geometry,
 2026-10-25. Authority: U11 in
 `docs/SPECIFICATIONS.md`. Coordinator review: preserve separate analysis/viewing
 geometry and label provisional calibration and fixed framing explicitly.

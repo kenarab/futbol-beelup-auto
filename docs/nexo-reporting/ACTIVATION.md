@@ -54,3 +54,10 @@ retains its own independently admitted Futbol scope. The service was observed
 active/running. Prepared running/success/failure event shapes passed the official
 schema validator; terminal publication has not occurred yet. No Telegram receipt
 or completed render is claimed from activation.
+
+Owner supersession,2026-10-25: rejected geometry, long render and terminal
+reporter explicitly stopped. Preserved progress was marked cancelled with
+coordinator provenance; no automatic success/failure report from the stopped
+observer is expected. The replacement is CPU geometry review followed by two
+Nexo-dispatched wide/local x2plus methods, max1800seconds each/3600aggregate.
+No replacement GPU job has been submitted or launched. See the stop/queue audit.

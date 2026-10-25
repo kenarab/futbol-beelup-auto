@@ -35,6 +35,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [Football detector pilot](football-event-pilot.md) | Bounded object-detection baseline before temporal event analysis |
 | [Dewarped comparison](dewarped-upscaling-comparison.md) | Wide and local fisheye views with Lanczos and selected x2plus |
 | [Ten-minute benchmark](ten-minute-fisheye-upscaling.md) | Earliest match, nominal 20:20–20:30, GPU codec/model measurements |
+| [Fisheye validation and queue](fisheye-validation-and-queued-comparison.md) | Supersedes the rejected geometry; CPU review then one-hour queued wide/local comparison |
 
 ## Review and execution ownership
 
