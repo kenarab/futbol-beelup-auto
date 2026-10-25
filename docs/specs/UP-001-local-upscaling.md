@@ -1,9 +1,12 @@
 # UP-001: bounded local upscaling
 
-Status: ready for the bounded pilot, 2026-10-25. Authority: U6 in
+Status: pilot implemented; structural/static checks passed, temporal quality
+review pending, 2026-10-25. Authority: U6 in
 `docs/SPECIFICATIONS.md`. Astra reviewed the initial draft; coordinator dispositions
 are in `docs/audits/2026-10-25-sdd-review.md`. A subsequent review by
 `claude-fable-5-1` is recorded there with coordinator dispositions.
+Measured execution: `docs/audits/2026-10-25-upscaling-pilot.md`. This status does
+not approve full-match upscaling or claim recovered source detail.
 
 ## Requested behavior
 
