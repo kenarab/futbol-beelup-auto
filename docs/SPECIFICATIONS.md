@@ -179,3 +179,22 @@ the selected viewing direction from the original and upscale only the final
 view. The bounded comparison uses provisional fixed framing, not automatic
 following. Lens calibration, ball association and moving-camera quality remain
 unverified. Full-match corrected/upscaled rendering is not launched by this slice.
+
+## Ten-minute corpus benchmark and reported play start — 2026-10-25
+
+- **U12 (explicit request):** the user asks to finish the proposed short test,
+  then run wide fisheye correction and x2plus on ten minutes of the earliest
+  corpus video, clock labels 20:20–20:30, measuring time and moving supported
+  processing to the GPU. The user reiterates x2plus over the other variants.
+  Reported start of play around 20:10–20:15 is a search hint, not verified kickoff.
+  See [long benchmark spec](specs/ten-minute-fisheye-upscaling.md).
+- **Archive implementation evidence:** the existing catalog identifies 35379808,
+  2026-09-14, as the earliest complete match. Its page title labels 20:00 while
+  originals.json begins with URL labels 20:05–20:10. Sum actual preceding
+  container durations to map the 20:20 original into the combined media; retain
+  source/metadata hashes in execution evidence instead of treating page time as
+  exact recording origin or kickoff.
+- **Local capability evidence:** FFmpeg 8.0.1 filter listing includes CPU v360,
+  CUDA decoding and NVENC encoders, but no GPU v360 implementation. Availability
+  listings require actual codec execution checks. GPU codec use and bounded
+  untiled FP16 inference are local experiment decisions; no new model is chosen.

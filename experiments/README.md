@@ -70,3 +70,26 @@ Run through the existing Nexo memory launcher with the same isolated Spandrel
 packages and task-local caches. Required arguments are `--source`, `--weights`,
 `--output` and `--scratch`. Measured results and the web comparison are in its
 [audit](../docs/audits/2026-10-25-dewarped-upscaling.md). It does not track the ball.
+
+`ten_minute_upscale.py` implements the explicitly requested
+[ten-minute benchmark](../docs/specs/ten-minute-fisheye-upscaling.md). It is
+hard-bounded to the earliest match's nominal 20:20–20:30 interval, parsed from
+original URL start labels and accumulated container durations. Run `benchmark`
+first (three full-frame FP16 samples), then `render` with the same four explicit
+path arguments. Rendering refuses a changed source/weight/worker/spec identity.
+Both stages require the existing Nexo memory admission wrapper and CUDA0 lock.
+
+The measured run uses GPU NVDEC/x2plus/NVENC and CPU FFmpeg v360. A user service
+keeps the render independent of the interactive turn, with an eight-hour timeout.
+Every25 frames it atomically writes external `progress.json`; every250 frames it
+finalizes an independently decodable ten-second chunk. Those checkpoints and
+task logs survive a failure; this worker does not automatically resume or retry.
+Complete status requires final mux,15000-frame/duration and full decode checks.
+The large export is not registered in Nexo's short-media allowlist. See the
+[preflight/launch audit](../docs/audits/2026-10-25-ten-minute-upscaling.md).
+
+Offline timeline regression checks:
+
+```sh
+.venv/bin/python -B -m unittest discover -s experiments -p 'test_ten_minute_upscale.py' -v
+```

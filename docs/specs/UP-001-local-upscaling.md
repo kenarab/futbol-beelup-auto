@@ -10,8 +10,9 @@ not approve full-match upscaling or claim recovered source detail.
 
 Owner decision, 2026-10-25 (U11/U12): select Real-ESRGAN x2plus for subsequent
 viewing experiments. The [dewarped comparison](dewarped-upscaling-comparison.md)
-is a separate bounded slice. Model selection does not establish corrected-video
-quality or improved analysis accuracy.
+is a separate bounded slice; the explicitly requested
+[ten-minute benchmark](ten-minute-fisheye-upscaling.md) follows it. Model selection
+does not establish corrected-video quality or improved analysis accuracy.
 
 ## Requested behavior
 

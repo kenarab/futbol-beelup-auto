@@ -34,6 +34,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [LAN comparison delivery](lan-upscaling-comparisons.md) | Publish existing comparisons in Nexo's authenticated viewer |
 | [Football detector pilot](football-event-pilot.md) | Bounded object-detection baseline before temporal event analysis |
 | [Dewarped comparison](dewarped-upscaling-comparison.md) | Wide and local fisheye views with Lanczos and selected x2plus |
+| [Ten-minute benchmark](ten-minute-fisheye-upscaling.md) | Earliest match, nominal 20:20–20:30, GPU codec/model measurements |
 
 ## Review and execution ownership
 
