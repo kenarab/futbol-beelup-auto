@@ -247,3 +247,16 @@ an external standard. Tests use known synthetic straight-line geometry; the
 real-camera fit and its limits are recorded in
 docs/audits/2026-10-25-fisheye-line-fit.md. Owner image review and independent
 geometric validation remain pending; these tests do not authorize GPU execution.
+
+## Project-grouped reports and GPU geometry question — 2026-10-25
+
+- **U15 (owner requirement):** publish current fisheye views as a report and group
+  reports by project in the existing page. Obsolete reports may be removed later;
+  current scope preserves them and marks superseded experiments explicitly.
+- **U16 (owner question):** can fisheye correction run on GPU? Official PyTorch
+  grid_sample documentation (retrieved2026-10-25, URL in the bounded spec) supports
+  CUDA coordinate-grid sampling. Reusing a geometry map before x2plus is a local
+  proposed design, not measured compatibility or implemented acceleration.
+
+Scope and checks: docs/specs/project-reports-and-fisheye-review.md. Nexo owns
+viewer grouping/transport; Futbol owns exported report content and quality claims.

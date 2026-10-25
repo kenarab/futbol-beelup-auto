@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fútbol · revisión de fisheye · 25/10/2026</title>
+<style>
+:root{color-scheme:dark}body{font:17px/1.6 system-ui,sans-serif;background:#101823;color:#e6edf5;max-width:1300px;margin:auto;padding:24px}a{color:#8dccff}h1{line-height:1.2;font-size:clamp(1.8rem,4vw,2.8rem)}h2{margin-top:2rem}figure{margin:24px 0}img{display:block;width:100%;height:auto;background:#080d14;border-radius:10px}figcaption,.muted{color:#b7c5d5}section,.notice{background:#192637;border:1px solid #344961;border-radius:12px;padding:18px;margin:20px 0}.notice{border-left:5px solid #efbe65}.badge{display:inline-block;background:#483a23;color:#ffe2ab;padding:4px 12px;border-radius:20px}table{width:100%;border-collapse:collapse}td,th{padding:12px;text-align:left;border-bottom:1px solid #344961}.scroll{overflow:auto}summary{cursor:pointer}a:focus-visible,summary:focus-visible{outline:3px solid #efbe65}@media(max-width:600px){body{padding:14px}}
+</style></head><body>
+<nav><a href="/reports">← Informes por proyecto</a> · <a href="/">Inicio</a></nav>
+<header><p>FÚTBOL · INFORME DEL 25/10/2026</p><h1>Corregir el fisheye antes de comparar x2plus</h1>
+<p class="badge">Pendiente de validación visual</p>
+<p>Partido del lunes 14/09/2026 · primer video del corpus · fotograma de aproximadamente las 20:20 (15 min 0,48 s desde el inicio de la grabación combinada).</p></header>
+<div class="notice"><strong>Estas son imágenes de prueba, sin upscaling.</strong> La vista amplia y la local usan el mismo ajuste provisional de lente. Se calcularon en CPU. Todavía no hay un nuevo video procesado con esta corrección y x2plus.</div>
+<section><h2>Qué revisar</h2><p>En la vista amplia: rectitud de las líneas, ambos arcos y deformación de jugadores hacia los bordes. En la local: proporciones de jugadores y detalle útil. El encuadre local es fijo; todavía no sigue la pelota.</p>
+<p>El ajuste usa puntos de una línea pintada real. Mejoró el ajuste a esa línea, pero falta contrastarlo con otras líneas y momentos. El valor obtenido es una hipótesis óptica; no es una calibración confirmada.</p></section>
+<h2>Vista amplia · 138°</h2><p>Incluye ambos arcos en este fotograma. Conserva estiramiento periférico y zonas negras fuera del campo visible.</p>
+<figure><a href="wide-review.png"><img src="wide-review.png" alt="Vista amplia provisional con ambos arcos, pendiente de revisión"></a><figcaption>Mismo fotograma y ajuste de lente que la vista local. Abrir la imagen para verla a tamaño completo.</figcaption></figure>
+<h2>Vista local · 90°</h2><p>Menor campo de visión, centrado manualmente. Permite revisar las proporciones con menos deformación periférica.</p>
+<figure><a href="local-review.png"><img src="local-review.png" alt="Vista local fija del centro del campo, sin upscaling"></a></figure>
+<h2>Original</h2><figure><a href="source.png"><img src="source.png" alt="Fotograma original de la cámara fisheye, sin corregir"></a></figure>
+<details><summary>Ver los puntos usados para ajustar la línea</summary><p>Se usaron 46 puntos sobre la línea cercana. Son datos de ajuste, no una validación independiente.</p><a href="fit-points.png"><img src="fit-points.png" alt="Puntos seleccionados sobre la línea pintada del campo" loading="lazy"></a><p>Hipótesis equidistante con centro fijo: focal 363 píxeles; campo de entrada efectivo estimado 161,63°. Las dos vistas usan la misma orientación.</p></details>
+<h2>Qué se procesó y cuánto tardó</h2><div class="scroll"><table><thead><tr><th>Ensayo</th><th>Video obtenido</th><th>Tiempo de ejecución</th><th>Estado</th></tr></thead><tbody>
+<tr><td>Comparación inicial de 3 variantes</td><td>1,96 s por variante</td><td>2 min 18 s en total</td><td>Referencia histórica, sin fisheye</td></tr>
+<tr><td>Comparación anterior amplia/local</td><td>1,96 s por variante (4 variantes)</td><td>1 min 19 s en total</td><td>Obsoleta: geometría rechazada</td></tr>
+<tr><td>Intento de 10 minutos</td><td>7 min en segmentos finalizados; sin archivo final de 10 min</td><td>1 h 39 min 18 s hasta detenerlo</td><td>Cancelado: geometría rechazada</td></tr>
+<tr><td>Este informe</td><td>Un fotograma en dos vistas, sin x2plus</td><td>Sin benchmark de video</td><td>Revisión de geometría pendiente</td></tr>
+</tbody></table></div>
+<section><h2>Próxima comparación</h2><p>Una vez validada la geometría: vista amplia y vista local, ambas con Real-ESRGAN x2plus. Presupuesto máximo de ejecución: 30 minutos por vista, una hora en total. La cantidad de segundos de video dependerá del rendimiento medido.</p>
+<p>El nuevo trabajo no se ha enviado a ejecutar. Debe pasar por el dispatcher de GPU de Nexo.</p>
+<h2>¿La corrección puede correr en GPU?</h2><p>Sí. La corrección aplica un mapa geométrico a los píxeles y no necesita pesos. Podemos reutilizar ese mapa en CUDA y después aplicar x2plus. La implementación actual de estas imágenes usa CPU; el camino en GPU y su rendimiento todavía deben probarse.</p>
+<p>Una opción es <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.grid_sample.html">grid_sample de PyTorch</a>, que permite muestrear por coordenadas en CUDA. Habrá que verificar la correspondencia geométrica y las diferencias de interpolación respecto de estas vistas.</p></section>
+<h2>Ensayos anteriores conservados</h2><ul><li><a href="/media/futbol-upscaling/comparison.html">Comparación inicial de upscaling sin fisheye</a> · referencia histórica.</li><li><a href="/media/futbol-fisheye-upscaling/comparison.html">Fisheye anterior y x2plus</a> · obsoleto, geometría rechazada.</li></ul>
+<p class="muted">Los informes obsoletos siguen accesibles. Se podrán retirar en una limpieza posterior; los originales y la evidencia se conservan.</p>
+</body></html>
