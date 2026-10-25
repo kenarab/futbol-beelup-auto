@@ -1,5 +1,17 @@
 # Bounded local experiments
 
+Current owner instruction,2026-10-25: the provisional fisheye geometry was
+rejected and its long render stopped. All future GPU execution must use Nexo's
+dispatcher after approved geometry/profile/activation. Direct CUDA/systemd
+commands below are historical evidence, not current launch instructions. See
+[replacement spec](../docs/specs/fisheye-validation-and-queued-comparison.md)
+and the unsubmitted proposal in docs/gpu-queue/football-comparison-proposal.json.
+
+`fisheye_line_fit.py` is CPU-only. It fits one focal parameter from reviewed
+points on one painted straight line; it does not validate a physical lens.
+The offline known-geometry tests and measured limitations are recorded in the
+[line-fit audit](../docs/audits/2026-10-25-fisheye-line-fit.md).
+
 `upscale_pilot.py` implements [UP-001](../docs/specs/UP-001-local-upscaling.md).
 It is an experiment worker, not a new production CLI. Base application/GPU
 dependencies remain unchanged. Never run it on a full match by extending its

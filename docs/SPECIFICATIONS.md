@@ -239,3 +239,11 @@ under review, profiles empty, no submission authorized. Record immutable source
 hashes/revisions when implementing the eventual approved worker, not from an
 uncommitted contract draft. Local CPU line-fit evidence is an optical hypothesis
 and does not establish a true161.63-degree physical lens or accepted geometry.
+
+Measured CPU follow-up: under a fixed-center equidistant hypothesis, the46
+reviewed near-sideline points yield f363pixels by minimizing a ray-plane singular
+value ratio over f220..550. This is a local optical/model-fitting decision, not
+an external standard. Tests use known synthetic straight-line geometry; the
+real-camera fit and its limits are recorded in
+docs/audits/2026-10-25-fisheye-line-fit.md. Owner image review and independent
+geometric validation remain pending; these tests do not authorize GPU execution.
