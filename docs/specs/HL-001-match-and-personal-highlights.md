@@ -1,7 +1,7 @@
 # HL-001: match results and separate highlight selections
 
 Status: reviewed design; implementation remains deferred, 2026-10-25.
-Authority: U6/U7 in `docs/SPECIFICATIONS.md`. Astra review/dispositions:
+Authority: U6/U7/U9/U10 in `docs/SPECIFICATIONS.md`. Astra review/dispositions:
 `docs/audits/2026-10-25-sdd-review.md`; subsequent Fable review is recorded there.
 This is a product specification; the current sampled-frame highlight command
 does not implement the score or personal-identification contract below.
@@ -28,9 +28,37 @@ Users can review/correct candidate events and identity before a definitive expor
   can change; store role intervals rather than a single permanent role.
   The owner's self-description is a preference/context hint, not a measured
   assessment of ability or confirmed event annotations.
+- Additional owner-supplied appearance hints for these recordings: sometimes a
+  headband; green or pink boots; blue socks; black shorts or gray jogging pants.
+  These are alternative, optional clues, not a single mandatory outfit. Their
+  applicability to each match/interval remains unverified. An absent headband
+  must not exclude a candidate; similar clothing on someone else must not
+  establish identity. Small or occluded details remain unknown rather than
+  being inferred from upscaling artifacts.
 - A manual association between a visible track and roster player, with a source
   interval/evidence. Preserve unknown/unassigned players and team uncertainty.
   A blue shirt alone must never select the owner's highlights automatically.
+
+## Bounded first owner-identification slice
+
+Execution awaits the owner's visual review of the existing upscaling comparison.
+No owner identity has been confirmed in the current detector pilot. After that
+review, propose candidates in one source interval of at most ten seconds from
+one match, using the existing serialized detector-worker bounds. Present at most
+six labeled, timestamped source-frame crops with their match/source hashes and
+candidate track references for owner confirmation. This slice does not require
+a new model, full-match inference or an additional viewer implementation.
+
+Record each visible hint, absent/unknown details and owner confirmation/rejection
+with its source interval. A confirmed frame anchors that observed track only;
+continuation requires temporal continuity and remains uncertain across occlusion
+or a track switch. Do not copy the identity to another match from clothing alone.
+Confirmation of identity does not confirm any goal, save or quality judgment.
+
+Coordinator review, 2026-10-25: keep alternate outfits and an optional headband
+separate from identity evidence; retain manual confirmation and the upscaling
+review prerequisite. This is a specification amendment, not executed recognition
+or a new independent-model review.
 
 ## Event and result contract
 
@@ -68,6 +96,9 @@ selections, without overwriting the independently reported score.
    team, unreviewed footage in a complete archive, opponent and own goals,
    multiple participants and reported/observed score disagreement. Include a
    goalkeeper dribbling/passing to start an attack and an off-screen pass outcome.
+   Identity fixtures also include an absent headband, changed boots/pants,
+   similar clothing on another player, unreadable footwear and an occlusion/track
+   switch. None may silently confirm or transfer owner identity.
 2. The score counts confirmed unique goals only; incomplete footage alone cannot
    establish a confirmed final score. An externally supplied score is separately
    attributed and does not fabricate missing goal events or footage.

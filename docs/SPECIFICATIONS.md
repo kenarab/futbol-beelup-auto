@@ -133,3 +133,20 @@ NPR adapter/phone acceptance have not been implemented.
 
 A later user message states that visual upscaling validation has not yet occurred.
 Retain it as pending and do not expand further trials ahead of that review.
+
+## Owner appearance hints and identification sequence — 2026-10-25
+
+- **U10 (user-supplied context and project requirement):** latest follow-up in
+  this conversation, 2026-10-25: visual upscaling review remains pending; afterward
+  the user wants automatic interesting-play detection and asks whether the owner
+  has been identified. Reported appearance: sometimes a headband, green or pink
+  boots, blue socks, black shorts or gray jogging pants. These are unverified
+  per-match hints with alternatives, not confirmed track labels or mandatory
+  features. No inference was executed in response to these hints.
+- **Local design decision under U10:** amend HL-001 with a first identification
+  slice of at most ten source seconds and six candidate crops, after owner
+  upscaling review. Require owner confirmation linked to source/track evidence;
+  preserve uncertainty across occlusion, track changes and different matches.
+  Existing detector evidence establishes no confirmed owner identity. Clothing
+  and synthetic upscale detail cannot replace that confirmation. The coordinator
+  reviewed the documentation change; runtime identification remains untested.
