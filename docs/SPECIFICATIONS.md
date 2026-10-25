@@ -104,3 +104,32 @@ registers only five comparison assets, and verifies MIME, range and policy
 behavior. Owner playback and visual acceptance remain pending. Reporting is a
 manual milestone plus existing resource controls; a continuous producer and full
 NPR adapter/phone acceptance have not been implemented.
+
+## Football model pilot and personal highlight criteria — 2026-10-25
+
+- **U9 (project requirement and explicit authorization):** user follow-up:
+  goalkeeper role varies; prioritize personal dribbling, passing and shooting as
+  well as saves. Download the inventoried small football checkpoints without
+  further confirmation, then test after upscaling delivery. Candidate criteria:
+  beating several opponents, passing/touch sequences ending in a shot, and shots
+  saved by a keeper. Self-assessment and shirt color are hints, not measured
+  ability or confirmed identity. See amended HL-001 and
+  [bounded pilot spec](specs/football-event-pilot.md).
+- **FW8 (publisher implementation/metadata):**
+  [Roboflow Sports setup](https://github.com/roboflow/sports/blob/main/examples/soccer/setup.sh)
+  and [team classifier](https://github.com/roboflow/sports/blob/main/sports/common/team.py),
+  retrieved 2026-10-25. Linked Drive IDs and HEAD attachment/length metadata
+  established the three detector sizes. These mutable references are not adopted
+  source revisions; downloaded files are pinned by hashes in external sources.json.
+  The [official SigLIP checkpoint](https://huggingface.co/google/siglip-base-patch16-224/blob/main/model.safetensors)
+  and Hugging Face tree metadata established its size and publisher SHA-256;
+  revision `7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed` pins that download.
+  See [downloaded inventory](football-models.md).
+- **Implementation evidence:** the quota-guarded detector run and rejected local
+  vision RAM admission are recorded in the
+  [detector audit](audits/2026-10-25-football-detectors.md). They establish a
+  reproducible object-detection baseline, not football-event accuracy. The pilot
+  bounds, CUDA0 serialization and unchanged admission limits are local decisions.
+
+A later user message states that visual upscaling validation has not yet occurred.
+Retain it as pending and do not expand further trials ahead of that review.

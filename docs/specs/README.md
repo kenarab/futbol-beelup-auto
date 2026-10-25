@@ -32,6 +32,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [RP-001](RP-001-highlight-replays.md) | Replays in viewing exports |
 | [MA-001](MA-001-exploratory-review-workflow.md) | Exploratory multiagent spec reviews |
 | [LAN comparison delivery](lan-upscaling-comparisons.md) | Publish existing comparisons in Nexo's authenticated viewer |
+| [Football detector pilot](football-event-pilot.md) | Bounded object-detection baseline before temporal event analysis |
 
 ## Review and execution ownership
 

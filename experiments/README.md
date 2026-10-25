@@ -51,3 +51,14 @@ hashes and wheel hashes; `executed-worker.py` preserves the exact measured worke
 Those artifacts and source hashes establish reproducibility/provenance, not a
 high-resolution ground truth. Inspect video playback before accepting temporal
 quality. See [measured evidence](../docs/audits/2026-10-25-upscaling-pilot.md).
+
+`football_detection_pilot.py` implements the separate
+[football detector pilot](../docs/specs/football-event-pilot.md). It samples
+source seconds 1800–1810 at 8 FPS, running the explicitly local player and ball
+checkpoints sequentially on CUDA0. The measured launch used Nexo's existing
+memory-quota wrapper, a 900-second outer timeout and task-local caches; the exact
+command and observed limitations are in the
+[detector audit](../docs/audits/2026-10-25-football-detectors.md).
+It produces annotated clips and object observations, not recognized goals,
+dribbles or confirmed player identities. Further inference awaits owner review
+of the existing upscaling comparison.

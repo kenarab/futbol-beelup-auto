@@ -9,7 +9,9 @@ does not implement the score or personal-identification contract below.
 ## Requested behavior
 
 Produce a match-level result and best-play selection, and a separate selection
-of the owner's goals, chances, goalkeeper saves and other notable involvement.
+of the owner's goals, chances, goalkeeper saves, dribbles, passes and build-up play.
+The owner specifically prioritizes on-ball skill; goalkeeper footage alone is
+not the definition of the personal reel. Goalkeeper role varies by match/interval.
 Both selections reference one event ledger; replays do not create new events.
 Users can review/correct candidate events and identity before a definitive export.
 
@@ -24,6 +26,8 @@ Users can review/correct candidate events and identity before a definitive expor
   black/colored, and an Argentina jersey may belong to white. These are hints,
   not established person labels or universal color rules. Goalkeeper identity
   can change; store role intervals rather than a single permanent role.
+  The owner's self-description is a preference/context hint, not a measured
+  assessment of ability or confirmed event annotations.
 - A manual association between a visible track and roster player, with a source
   interval/evidence. Preserve unknown/unassigned players and team uncertainty.
   A blue shirt alone must never select the owner's highlights automatically.
@@ -39,7 +43,8 @@ coverage maps preserve gaps instead of renumbering missing time away.
 Confidence does not replace confirmation. Track IDs are local observations;
 merges and corrections must preserve event references and history.
 Participants carry explicit roles (scorer, shooter, assister, goalkeeper making
-a save, etc.). Credited scoring team is independent of an actor's team, including
+a save, dribbler, passer, receiver, etc.). Credited scoring team is independent
+of an actor's team, including
 own goals. A goal against the owner is not the owner's scored goal.
 
 Result states: `unknown`, `provisional`, `confirmed`. Store team scores as null
@@ -61,7 +66,8 @@ selections, without overwriting the independently reported score.
    one save, a duplicate observation, an unknown player, a role change, a missing
    interval and the Argentina-shirt white-team case. Include an unknown scoring
    team, unreviewed footage in a complete archive, opponent and own goals,
-   multiple participants and reported/observed score disagreement.
+   multiple participants and reported/observed score disagreement. Include a
+   goalkeeper dribbling/passing to start an attack and an off-screen pass outcome.
 2. The score counts confirmed unique goals only; incomplete footage alone cannot
    establish a confirmed final score. An externally supplied score is separately
    attributed and does not fabricate missing goal events or footage.
@@ -70,6 +76,9 @@ selections, without overwriting the independently reported score.
    uncertain candidates appear in a review queue rather than a definitive reel.
    Categorize personal clips by the owner's event role, not generic involvement:
    scorer for goals, shooter/creator for chances, goalkeeper making a save.
+   Also classify dribbles, notable passes and build-up by explicit owner action
+   and review evidence. Unknown/off-screen pass outcomes remain unknown;
+   successful completion or tactical quality must not be invented.
 4. The owner can appear as both field player and goalkeeper in one match. Team
    colors and track IDs do not override corrected player/role assignments.
 5. Every selected clip maps back to an unchanged source interval. A play crossing
