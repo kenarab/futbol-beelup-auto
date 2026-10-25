@@ -52,10 +52,39 @@ amended text or runtime results. UP-001 is ready for its explicitly authorized
 bounded experiment. HL-001/RP-001 remain designs awaiting implementation and
 labeled evidence. MA-001 remains exploratory.
 
-Fable was requested but has no resolved ID in project profiles or the enabled
-collaboration model list. A clarification is pending. No Fable execution or
-substitute review is claimed. This does not block the independent UP-001 pilot,
-whose scope and acceptance were reviewed by Astra and resolved by the coordinator.
+Fable initially had no resolved ID in project profiles or the collaboration
+model list. The user subsequently specified the `claude` Bash command; see the
+completed follow-up review below. No substitute model was launched.
+
+## Fable review after user clarification
+
+Claude Code 2.1.308 help exposes the `fable` alias. One Bash invocation used
+`claude --print --model fable --output-format json --tools "" --safe-mode
+--no-session-persistence --setting-sources "" --permission-mode plan
+--permission-prompts none --strict-mcp-config --mcp-config '{"mcpServers":{}}'
+--disable-slash-commands`, with its explicit debug file under the task scratch
+directory. Its completed result reports `claude-fable-5-1`, exit 0, no error.
+Astra had already finished, respecting the two-active-AI limit.
+
+The review covered amended specs from commit `610fcf7`, not the initial Astra
+drafts. Exact reviewed hashes and prompt/result remain in
+`~/home.codex/tmp/upscale-pilot-20261025/fable-review-input.json`,
+`fable-review-prompt.txt` and `fable-review.json`. Fable found no pilot blocker
+and recommended seven tightenings, all accepted by the coordinator:
+
+1. Pin general-model denoise strength 1.0; no wdn weights or automatic downloads.
+2. Encode common AAC once, then stream-copy/compare its payload in all exports.
+   Keep video/container tolerance separate from AAC priming metadata.
+3. Fix libx264 CRF 18, preset fast, yuv420p, common explicit BT.709 conversion,
+   Lanczos4 resampling and pre-encode crops; label any assumed source matrix.
+4. Non-divisible-shape coverage uses a small synthetic offline fixture.
+5. Run compact before x2plus and retain per-variant completion/failure status.
+6. Anchor HL intervals to file hash, stream and rational PTS, preserving gaps.
+7. Replays must remain inside one contiguous covered interval and retain editor/
+   reviewer provenance.
+
+Fable requested no further review cycle. These are coordinator dispositions;
+neither review claims measured video quality or approval of a later runtime diff.
 
 ## Verification and integration limits
 

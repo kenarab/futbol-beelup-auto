@@ -2,7 +2,7 @@
 
 Status: reviewed design; implementation remains deferred, 2026-10-25.
 Authority: U6/U7 in `docs/SPECIFICATIONS.md`. Astra review/dispositions:
-`docs/audits/2026-10-25-sdd-review.md`; Fable pending.
+`docs/audits/2026-10-25-sdd-review.md`; subsequent Fable review is recorded there.
 This is a product specification; the current sampled-frame highlight command
 does not implement the score or personal-identification contract below.
 
@@ -33,6 +33,9 @@ Users can review/correct candidate events and identity before a definitive expor
 Each event needs a stable ID, match/source identity, source start/end/anchor
 timestamps, event type, team/player references or explicit unknowns, observation
 status (`candidate`, `confirmed`, `rejected`), evidence and review provenance.
+Anchor each interval to source-file hash, stream index and PTS in a recorded
+rational time base; displayed seconds derive from those anchors. Multi-file
+coverage maps preserve gaps instead of renumbering missing time away.
 Confidence does not replace confirmation. Track IDs are local observations;
 merges and corrections must preserve event references and history.
 Participants carry explicit roles (scorer, shooter, assister, goalkeeper making

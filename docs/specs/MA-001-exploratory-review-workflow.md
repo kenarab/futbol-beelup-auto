@@ -2,7 +2,7 @@
 
 Status: reviewed exploratory workflow, 2026-10-25. Authority: U7 in
 `docs/SPECIFICATIONS.md`. Astra review/dispositions:
-`docs/audits/2026-10-25-sdd-review.md`; Fable pending.
+`docs/audits/2026-10-25-sdd-review.md`; Astra and Fable both completed reviews.
 
 ## Scope and existing implementation
 
@@ -22,11 +22,12 @@ Reviewers return concrete findings with spec sections and consequences; they do
 not edit, run commands that produce artifacts, launch agents or process video.
 
 `gpt-6-astra` is available in the current collaboration interface and existing
-video profile. `Fable` has no resolved model ID in the project or the available
-collaboration model list; ask for its identifier/provider rather than substitute
-another model. Record an unavailable reviewer as pending, never as a completed
-review. One available review can unblock an independent experiment when the
-coordinator addresses its findings and explicitly records the pending review.
+video profile. The user clarified that Fable runs through `claude` in Bash.
+Claude Code 2.1.308 accepts `--model fable`; the actual review returned
+`claude-fable-5-1`. Use a noninteractive, tool-disabled, nonpersistent session
+with only the supplied spec context and temporary logs under the mandated root.
+No Agetor profile was silently substituted. Record any unavailable future model
+as pending, never as a completed review.
 
 Run sequentially with at most two active AI agents including the coordinator.
 One initial review per model; at most one follow-up for concrete unresolved

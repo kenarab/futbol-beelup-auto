@@ -23,7 +23,7 @@ and model claims need measured footage and manual review. Record `blocked` or
 `inconclusive` for an experiment when evidence does not support acceptance.
 Existing code is implementation evidence, not proof that a new spec is satisfied.
 The initial Astra review and coordinator dispositions are recorded in
-[review evidence](../audits/2026-10-25-sdd-review.md). Fable remains unresolved.
+[review evidence](../audits/2026-10-25-sdd-review.md), followed by the Fable review.
 
 | Spec | Scope |
 | --- | --- |

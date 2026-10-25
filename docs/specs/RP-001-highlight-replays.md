@@ -2,7 +2,7 @@
 
 Status: reviewed design; implementation remains deferred, 2026-10-25.
 Authority: U7 in `docs/SPECIFICATIONS.md`; initial Astra review/dispositions in
-`docs/audits/2026-10-25-sdd-review.md`; Fable pending.
+`docs/audits/2026-10-25-sdd-review.md`; subsequent Fable review is recorded there.
 Depends on reviewed event selections from HL-001; not yet implemented.
 
 ## Requested behavior
@@ -15,6 +15,8 @@ match and personal summaries. Keep the real match result independent of editing.
 
 - Consume a reviewed clip manifest with event ID, source hash, original interval
   and a nested replay interval. Replay must fall inside available source footage.
+  It must lie within one contiguous covered interval from HL-001, crossing no
+  missing interval. Store who selected/reviewed the replay interval and when.
 - Default proposal: one replay per confirmed selected goal; other best plays use
   an explicit per-event replay flag. No replays for rejected/uncertain goals in
   a definitive reel. Exact defaults remain configurable rather than hard-coded

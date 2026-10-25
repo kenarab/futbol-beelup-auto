@@ -2,7 +2,8 @@
 
 Status: ready for the bounded pilot, 2026-10-25. Authority: U6 in
 `docs/SPECIFICATIONS.md`. Astra reviewed the initial draft; coordinator dispositions
-are in `docs/audits/2026-10-25-sdd-review.md`. Fable review remains pending.
+are in `docs/audits/2026-10-25-sdd-review.md`. A subsequent review by
+`claude-fable-5-1` is recorded there with coordinator dispositions.
 
 ## Requested behavior
 
@@ -29,11 +30,14 @@ originals. Upscaled texture is not evidence for a score or player identity.
 - Read local weights explicitly. Downloads are a separate preparation action
   from official pinned release URLs; record byte counts and SHA-256 hashes.
   Proposed combined weight download: 71,946,836 bytes, below 0.1 GB.
+  General-model denoising is fixed to the single general checkpoint (strength
+  1.0); no wdn checkpoint, interpolation or automatic download is used.
 - One CUDA worker on device `cuda:0`, batch 1, FP16 if supported, explicit
   256×256 source-pixel cores with 32 source pixels of context on each side.
   Clip context at image edges; crop scaled context from each native-scale result
   before stitching cores. Assemble native-scale output on CPU, then apply the
-  recorded 4×→2× resampling. Test a non-divisible input shape. Record settings; no silent
+  OpenCV Lanczos4 4×→2× resampling. Test a small synthetic non-divisible input
+  shape offline, not an oversized real input. Record settings; no silent
   device/model fallback or larger model after a failure.
 - Cap the aggregate inference for both models at 10 minutes and input at
   2 seconds/at most 60 frames. The command worker owns cancellation; check the
@@ -42,6 +46,8 @@ originals. Upscaled texture is not evidence for a score or player identity.
   image to 4096×4096 pixels and one frame on the GPU. OOM/timeout stops the run
   without an automatic retry, model or device change. A failure
   or budget stop leaves an explicit incomplete result, not a successful export.
+  Run Lanczos, compact general and x2plus in that order. Record per-variant
+  complete/failed status; successful variants remain valid if a later one fails.
 - Stream frames; no full-match image extraction. Write intermediates/caches/logs
   only under the mandated temporary root. Reserve a unique final export directory
   under `FUTBOL_DATA_DIR/outputs`; do not overwrite an existing experiment.
@@ -50,8 +56,13 @@ originals. Upscaled texture is not evidence for a score or player identity.
 
 1. Three separate playable comparisons, audio included where present, with
    identical output dimensions and frame counts. Frame/time quantization must
-   be explicit; output duration and audio/video end times must agree with the
-   normalized input clip within one 25-FPS frame (0.04 seconds).
+   be explicit; video/container duration must agree with the normalized input
+   within one 25-FPS frame (0.04 seconds). Encode normalized audio once to AAC,
+   stream-copy that same track into all variants and compare encoded audio
+   payload hashes; record AAC priming rather than treating it as model drift.
+   Use libx264 CRF 18/preset fast/yuv420p for all variants, with explicit full RGB
+   to limited BT.709 YUV conversion/tags. Source color metadata is recorded;
+   an absent source matrix requires an explicitly labeled common assumption.
 2. A machine-readable run manifest records exact command, source hash/interval,
    preprocessing, FPS, input/output shapes, model hashes/sizes/URLs, environment,
    elapsed inference/encoding time, CUDA peak allocated/reserved memory and errors.
