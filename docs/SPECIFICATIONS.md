@@ -260,3 +260,14 @@ geometric validation remain pending; these tests do not authorize GPU execution.
 
 Scope and checks: docs/specs/project-reports-and-fisheye-review.md. Nexo owns
 viewer grouping/transport; Futbol owns exported report content and quality claims.
+
+## Vertical goalposts after dewarping — 2026-10-25
+
+- **U17 (owner feedback and requirement):** reconstruction looks fairly good;
+  inspect the posts and add perspective correction to make them more vertical.
+  Preserve the current reconstruction for comparison. No GPU launch is implied.
+- **Implementation evidence:** previous363px equidistant hypothesis and exact
+  v360 view-pair parameters, not a full camera calibration.
+- **External reference:** FFmpeg v360 docs/source, retrieved2026-10-25; URLs and
+  bounded CPU acceptance in docs/specs/vertical-goalposts-review.md. Gravity fit
+  and off-axis framing remain local decisions requiring measured review.

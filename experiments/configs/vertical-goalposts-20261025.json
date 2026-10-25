@@ -1,0 +1,96 @@
+{
+  "f_pixels": 363.0,
+  "posts": [
+    {
+      "name": "left-near",
+      "role": "fit",
+      "endpoints": [
+        [
+          95,
+          262.25
+        ],
+        [
+          107.75,
+          297.75
+        ]
+      ]
+    },
+    {
+      "name": "left-far",
+      "role": "check",
+      "endpoints": [
+        [
+          148.5,
+          217.25
+        ],
+        [
+          155.25,
+          251.0
+        ]
+      ]
+    },
+    {
+      "name": "right-near",
+      "role": "fit",
+      "endpoints": [
+        [
+          952.25,
+          489.75
+        ],
+        [
+          918.75,
+          508.75
+        ]
+      ]
+    },
+    {
+      "name": "right-far",
+      "role": "fit",
+      "endpoints": [
+        [
+          922.5,
+          422.5
+        ],
+        [
+          898.5,
+          445.0
+        ]
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "wide",
+      "width": 1280,
+      "height": 720,
+      "hfov": 138.0,
+      "cy": 100.0
+    },
+    {
+      "name": "local",
+      "width": 1280,
+      "height": 720,
+      "hfov": 90.0,
+      "cy": -100.0
+    }
+  ],
+  "heading_pixels": [
+    [
+      101.375,
+      280.0
+    ],
+    [
+      151.875,
+      234.125
+    ],
+    [
+      935.5,
+      499.25
+    ],
+    [
+      910.5,
+      433.75
+    ]
+  ],
+  "refine_endpoint_tilt": true
+}
