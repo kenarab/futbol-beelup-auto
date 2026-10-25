@@ -48,3 +48,28 @@ Transient codec logs and launch evidence remain under
 `~/home.codex/tmp/ten-minute-upscale-20261025/`. Models, footage and outputs are
 outside Git. Final frame-count/audio/decode verification remains pending until
 the long worker completes; a successful preflight alone is not final acceptance.
+
+## Long run activated
+
+Committed worker revision6ff0ee1 launched as the independent user service
+`futbol-upscale-35379808-20261025.service`, invocation
+2a37f2a044d8495f8e6bfcd4c2c71035. The existing memory launcher admitted the
+0.95GiB estimate without changing project/pool limits. Actual progress observed:
+400 frames, 16.00 seconds of600 processed, status running.
+A device sample observed100% GPU utilization and2321MiB in use; this is a sample,
+not a peak-VRAM benchmark. Python peak RSS at the first75-frame observation was
+1,302,108KiB, above the initial estimate and close to the launcher High after
+margin; hard/project bounds remain unchanged and can throttle/terminate work.
+No OOM was observed at that check. This does not prove long-run stability.
+
+Every25 frames progress.json records measured rate and provisional remaining
+time; every250 frames a ten-second chunk is finalized. Full launch argv/env are
+in task long-launch.json, logs in long-run.log. The job remains incomplete until
+the worker's final mux/probe/decode/hash checks succeed. No other GPU inference
+is launched while it owns the GPU lock. No automatic retry or full-match run.
+
+The first finalized250-frame/ten-second chunk also passed complete CPU FFmpeg
+decode. This validates that actual chunk, not the unfinished600-second export.
+Nexo ingested the running milestone. The bounded CPU completion reporter is
+active in Nexo's transport scope and will publish at most one terminal result;
+see docs/nexo-reporting/ACTIVATION.md. Owner visual acceptance remains pending.

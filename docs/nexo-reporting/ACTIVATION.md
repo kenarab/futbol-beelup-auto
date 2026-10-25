@@ -25,3 +25,32 @@ The full NPR-01–08 adapter/phone acceptance remains incomplete.
 No player identities, roster data, footage, credentials or raw transcripts were
 included in the notification. Publication/input/receipt evidence is retained in
 the authorized task temporary directory and immutable local outbox.
+
+## Bounded ten-minute render reporting
+
+Scope under the owner's existing Nexo-notification authorization,2026-10-25:
+publish one running milestone and one terminal result for the explicitly
+requested ten-minute render. A deterministic CPU-only completion reporter may
+observe only that output's progress.json and the named render service, every
+30 seconds for at most eight hours plus ten minutes. It neither launches/retries
+inference nor captures conversations or runs a second Nexo coordinator.
+
+Before publication, write a small durable result summary under the existing
+ignored .runtime/nexo-reporting directory and cite its hash as project-relative
+evidence. Publish through the official nexo.project_reports CLI only. A complete
+worker result becomes review_pending because owner visual acceptance is still
+pending; a failed/stopped worker becomes failed, never a completed render.
+The existing Nexo consumer controls announcement/attention. Ingestion is not
+proof of Telegram delivery. Unknown terminal state remains explicit.
+
+Activation: start event4f0a11d9-601c-405a-8996-6a97dd898b02, producer
+codex-render-20261025/sequence1, was ingested with digest
+3be62459887e704ab00c2f6cf9441a9db2ea31c6e7cd254fb515fd415b835f47 and
+announced=null at the receipt check. Terminal reporter:
+experiments/report_upscale_completion.py, service
+futbol-upscale-report-35379808-20261025.service. It uses Nexo's CPU-only transport
+quota at0.1GiB estimated RAM; it never admits or runs the GPU render. That render
+retains its own independently admitted Futbol scope. The service was observed
+active/running. Prepared running/success/failure event shapes passed the official
+schema validator; terminal publication has not occurred yet. No Telegram receipt
+or completed render is claimed from activation.

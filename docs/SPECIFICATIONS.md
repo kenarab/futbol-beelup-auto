@@ -198,3 +198,14 @@ unverified. Full-match corrected/upscaled rendering is not launched by this slic
   CUDA decoding and NVENC encoders, but no GPU v360 implementation. Availability
   listings require actual codec execution checks. GPU codec use and bounded
   untiled FP16 inference are local experiment decisions; no new model is chosen.
+
+## Bounded render completion reporting — 2026-10-25
+
+Authority: the owner's existing U8 request to notify Nexo/supervise the project,
+applied to the U12 long-running benchmark. Local design: one running milestone
+and one deterministic terminal report, observing only that job for at most eight
+hours plus ten minutes. Use the existing official project-events schema/CLI,
+separate CPU-only Nexo transport quota and project-relative durable evidence.
+No second coordinator, model invocation, inference retry or automatic quality
+acceptance. The source contract and exact activation/receipt are recorded in
+docs/nexo-reporting/ACTIVATION.md; the final result remains pending at activation.
