@@ -275,8 +275,10 @@ prevents using a track with a different video.
 Detect before upscaling → smooth camera motion → crop → resize once at final export.
 `--resolution native` is the default; `720p` and `1080p` use
 [FFmpeg Lanczos interpolation](https://ffmpeg.org/ffmpeg-scaler.html).
-This changes display sizing, not true source detail. AI super-resolution is deferred
-until we can measure temporal flicker and invented details. No AI upscaler is bundled.
+This changes display sizing, not true source detail. The owner selected local
+Real-ESRGAN x2plus for the separate [bounded experiment workers](experiments/README.md).
+It is not integrated into the production follow command; temporal flicker and
+invented details still require review.
 
 Follow rendering writes a small text camera path and a temporary compressed MP4
 on the chosen drive, preserves audio and crops/scales in one encode. The preceding

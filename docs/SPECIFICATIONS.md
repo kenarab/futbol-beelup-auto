@@ -150,3 +150,32 @@ Retain it as pending and do not expand further trials ahead of that review.
   Existing detector evidence establishes no confirmed owner identity. Clothing
   and synthetic upscale detail cannot replace that confirmation. The coordinator
   reviewed the documentation change; runtime identification remains untested.
+
+## Selected upscaler and fisheye comparison — 2026-10-25
+
+- **U11 (user requirement):** latest follow-up, 2026-10-25: use Real-ESRGAN
+  x2plus, compare after fisheye correction, and evaluate correcting a complete
+  view versus a region of interest generally around the ball. This selects the
+  model without establishing detector or corrected-video quality. See the
+  [bounded comparison spec](specs/dewarped-upscaling-comparison.md).
+- **F11 (implementation reference):** local FFmpeg 8.0.1 help,
+  `ffmpeg -h filter=v360`, inspected 2026-10-25: supported input/output
+  projections, interpolation, FOV and yaw/pitch controls. Retain its text/hash
+  with the pilot. The official manual URL
+  https://www.ffmpeg.org/ffmpeg-filters.html#v360 could not be fetched by the
+  browser; no unobserved manual content is treated as evidence. Official indexed
+  source https://github.com/FFmpeg/FFmpeg/blob/master/libavfilter/vf_v360.c
+  corroborates those controls but is mutable, not a pinned implementation.
+  Neither source establishes camera calibration.
+- **P11 (existing project implementation evidence):** `dewarp` in
+  `src/futbol_beelup/cli.py` and `follow`/`camera_path` in
+  `src/futbol_beelup/postprocess.py`, read at revision `7ac1ceb`. Current dewarp
+  uses an approximate rotate/v360 cylindrical view; following crops an already
+  defined source coordinate system and is not lens-aware steering. Prior custom
+  dewarp settings remain unavailable. The existing ball pilot has false positives.
+
+Local design under U11: preserve wide context for analysis, directly reproject
+the selected viewing direction from the original and upscale only the final
+view. The bounded comparison uses provisional fixed framing, not automatic
+following. Lens calibration, ball association and moving-camera quality remain
+unverified. Full-match corrected/upscaled rendering is not launched by this slice.

@@ -62,3 +62,11 @@ command and observed limitations are in the
 It produces annotated clips and object observations, not recognized goals,
 dribbles or confirmed player identities. Further inference awaits owner review
 of the existing upscaling comparison.
+
+`dewarp_upscale_pilot.py` runs the separate
+[dewarped comparison](../docs/specs/dewarped-upscaling-comparison.md), with two
+fixed projections and Lanczos/x2plus pairs on the same two source seconds.
+Run through the existing Nexo memory launcher with the same isolated Spandrel
+packages and task-local caches. Required arguments are `--source`, `--weights`,
+`--output` and `--scratch`. Measured results and the web comparison are in its
+[audit](../docs/audits/2026-10-25-dewarped-upscaling.md). It does not track the ball.

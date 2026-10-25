@@ -33,6 +33,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [MA-001](MA-001-exploratory-review-workflow.md) | Exploratory multiagent spec reviews |
 | [LAN comparison delivery](lan-upscaling-comparisons.md) | Publish existing comparisons in Nexo's authenticated viewer |
 | [Football detector pilot](football-event-pilot.md) | Bounded object-detection baseline before temporal event analysis |
+| [Dewarped comparison](dewarped-upscaling-comparison.md) | Wide and local fisheye views with Lanczos and selected x2plus |
 
 ## Review and execution ownership
 
