@@ -78,3 +78,29 @@ cap are local experiment decisions under U6 and SR6. HL-001's uncertain identiti
 score states and shared event ledger, RP-001's replay/source mappings, and MA-001's
 read-only sequential reviews are local designs under U7, not external standards.
 Existing role/profile definitions are reused; no new orchestrator is activated.
+
+## LAN comparison delivery and Nexo reporting — 2026-10-25
+
+- **U8 (project requirement):** user follow-up, 2026-10-25: publish the existing
+  upscaling comparisons at `https://192.168.1.99:8870/`. The user subsequently
+  explicitly authorized scoped MP4 support, service reload and notification to
+  Nexo. See [delivery spec](specs/lan-upscaling-comparisons.md).
+- **FB8 (pre-change implementation evidence):** Nexo `nexo/file_browser.py`,
+  revision `f86cfa20ff5f71244358a32cdb0dbd1c4572b790`, source SHA-256
+  `04d471d125bb05f51e6ef72b721dab685a40264437f4e78d2157984ae356b7a5`,
+  read 2026-10-25: MIME allowlist, file reading/preview and refused mutations.
+  Before integration the viewer lacked MP4 support and a Futbol media registry.
+  The unauthenticated endpoint returned Basic-auth 401. The separate GoAccess
+  catalog was not a general media-upload interface.
+- **Implementation evidence:** Nexo revision `05a2b8d` and its media tests and
+  distinct Astra review establish the scoped implementation. Actual authenticated
+  LAN hashes/ranges verify delivery; the official project-event receipt verifies
+  Nexo ingestion. See [delivery audit](audits/2026-10-25-lan-comparisons.md) and
+  [reporting activation](nexo-reporting/ACTIVATION.md). These are implementation
+  evidence, not external standards or user quality acceptance.
+
+The local design retains existing authentication and external media storage,
+registers only five comparison assets, and verifies MIME, range and policy
+behavior. Owner playback and visual acceptance remain pending. Reporting is a
+manual milestone plus existing resource controls; a continuous producer and full
+NPR adapter/phone acceptance have not been implemented.

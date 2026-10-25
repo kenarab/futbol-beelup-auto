@@ -31,6 +31,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [HL-001](HL-001-match-and-personal-highlights.md) | Match score and separate match/personal highlights |
 | [RP-001](RP-001-highlight-replays.md) | Replays in viewing exports |
 | [MA-001](MA-001-exploratory-review-workflow.md) | Exploratory multiagent spec reviews |
+| [LAN comparison delivery](lan-upscaling-comparisons.md) | Publish existing comparisons in Nexo's authenticated viewer |
 
 ## Review and execution ownership
 
