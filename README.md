@@ -6,6 +6,12 @@ The current development host has an **RTX 3060, 12 GB VRAM** available;
 storage, detector and compute device remain configurable. See the
 [GPU development roadmap](ROADMAP.md) for validation milestones and next steps.
 
+New work follows [specifications before implementation](docs/specs/README.md).
+Current specs cover bounded local upscaling, separate match/personal highlights,
+reviewed match results, replays and an exploratory review workflow. These specs
+distinguish requested behavior from measured implementation; the existing recap
+command still proposes unverified events rather than a confirmed score.
+
 ## Standard project layout
 
 ```text

@@ -1,0 +1,53 @@
+# Specification-driven work
+
+Status: exploratory workflow, requested 2026-10-25. Coordinator:
+`@agente_coordinador`. Existing roles, skills and Agetor definitions remain in
+place; this document does not activate a new orchestrator or change model IDs.
+
+## Workflow
+
+1. Record each requested behavior in a bounded spec before implementation.
+   Include authority, inputs, outputs, non-goals, acceptance and verification.
+2. Review the spec proportionally. Record decisions and unresolved questions.
+   Independent model reviews run only with explicit user launch authorization.
+   A concrete uncertainty can justify proposing a review, not launching it.
+3. Mark a slice ready when its requirements and checks are actionable. Routine
+   design decisions within authorized work do not require another approval.
+4. Implement only that slice; run its agreed checks and retain evidence.
+5. Review against acceptance and make an atomic local commit when authorized.
+   Keep independent features and exploratory findings in separate commits.
+
+Statuses: `draft` → `reviewed` → `ready` → `implemented` → `validated`.
+An implemented feature is not validated merely because tests pass; video quality
+and model claims need measured footage and manual review. Record `blocked` or
+`inconclusive` for an experiment when evidence does not support acceptance.
+Existing code is implementation evidence, not proof that a new spec is satisfied.
+The initial Astra review and coordinator dispositions are recorded in
+[review evidence](../audits/2026-10-25-sdd-review.md). Fable remains unresolved.
+
+| Spec | Scope |
+| --- | --- |
+| [UP-001](UP-001-local-upscaling.md) | Bounded local upscaling comparison |
+| [HL-001](HL-001-match-and-personal-highlights.md) | Match score and separate match/personal highlights |
+| [RP-001](RP-001-highlight-replays.md) | Replays in viewing exports |
+| [MA-001](MA-001-exploratory-review-workflow.md) | Exploratory multiagent spec reviews |
+
+## Review and execution ownership
+
+The coordinator owns specs and Git integration. Requested reviewers receive a
+small read-only contract, explicit spec paths, an exact model ID and a bounded
+question. Count the coordinator toward the two-agent limit; reviews therefore
+run sequentially. Reviewers do not run GPU jobs, edit files or launch agents.
+One command worker owns the GPU and one reserved output directory at a time.
+Never silently substitute an unavailable model. Configuration is not launch
+authorization. Preserve unrelated work and existing staging.
+
+Each task records its spec ID/revision, allowed paths, model/device, acceptance,
+verification commands, results and artifact paths. Keep sources in
+`docs/SPECIFICATIONS.md`; keep machine configuration and evidence in English.
+Store source media, models and exports in the configured external data root;
+all temporary files, staging, caches and transient logs stay under
+`~/home.codex/tmp`, per the user's overriding workspace policy.
+
+No production multiagent runtime, provider connection, background scheduler,
+paid balance use or full-match processing is introduced by this exploratory work.

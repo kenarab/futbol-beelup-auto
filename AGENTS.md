@@ -16,6 +16,18 @@
 - Use the local GPU through reproducible command workers; start with one GPU worker and reserve output paths. GPU inference is separate from hosted coding model profiles.
 - Minimize repeated calls and unchanged checks. Never silently substitute model IDs or increase model cost.
 
+## Specification-driven development
+
+- Convert requested behavior into a bounded specification under `docs/specs/`
+  before implementing it. Follow `docs/specs/README.md`; cite source requirements,
+  acceptance criteria, exact checks and experimental limits.
+- Record proportional review and decisions before marking a slice ready. Specs
+  do not introduce an additional approval gate for already authorized work.
+- Launch independent reviewers only when explicitly authorized by the user;
+  resolve exact model IDs and report unavailable reviewers without substitution.
+- Keep product score/identity claims separate from model candidates. Record
+  source-time mappings and manual review evidence for video claims.
+
 ## Atomic commits
 
 - Make atomic commits: each commit must contain one coherent, independently

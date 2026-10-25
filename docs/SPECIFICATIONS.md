@@ -26,3 +26,55 @@ questions and detail on demand in the existing private Telegram bot. Local scope
 `nexo.project-update/1`. This is a project requirement and local design, not an
 external standard or implementation evidence. Producer, integration tests and
 activation remain pending; no models, domain jobs or messages were launched.
+
+## SDD, upscaling and highlight requests — 2026-10-25
+
+- **U6 (project requirement):** user request in this conversation, 2026-10-25:
+  run bounded local video-upscaling experiments, report open-source licensing,
+  NVIDIA compatibility and model-weight disk sizes. The user reports that a
+  prior fisheye correction looked good; its exact file/settings are not yet
+  identified in this checkout's output directory. The owner usually wears blue;
+  teams are white versus black/colored, and an Argentina jersey may be white.
+  A per-match nickname/team roster will be supplied later. These statements are
+  identity/team hints, not frame-level verified annotations.
+- **U7 (project requirement):** subsequent user request in this conversation,
+  2026-10-25: write specs before implementation, use atomic commits, request
+  Fable/Astra reviews, and explore multiagent infrastructure without assuming a
+  production architecture. Desired product outputs: match result/best plays,
+  separate owner highlights (including goals and goalkeeper saves), and replays
+  of goals/best plays in summaries. See [spec index](specs/README.md).
+- **SR6 (external implementation reference):**
+  [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/tree/a4abfb2979a7bbff3f69f58f58ae324608821e27),
+  revision `a4abfb2979a7bbff3f69f58f58ae324608821e27`, retrieved 2026-10-25:
+  model zoo, inference examples and LICENSE (BSD-3-Clause). Supports the explicit
+  native-scale distinction between general-x4v3 and x2plus, and a tiled local
+  image-upscaling baseline. It does not establish temporal consistency or
+  football fidelity. Official GitHub release asset metadata reports
+  `realesr-general-x4v3.pth` (v0.2.5.0), 4,885,111 bytes, and
+  `RealESRGAN_x2plus.pth` (v0.2.1), 67,061,725 bytes. Asset metadata is retained
+  under `~/home.codex/tmp/upscale-pilot-20261025`; no publisher digest was supplied
+  in those API responses. Compute local SHA-256 when downloading.
+- **SP6 (external implementation reference):**
+  [Spandrel](https://github.com/chaiNNer-org/spandrel), README usage and LICENSE
+  (MIT), retrieved 2026-10-25; [PyPI 0.4.2](https://pypi.org/project/spandrel/0.4.2/)
+  metadata reports torch, torchvision, safetensors, numpy, einops and
+  typing_extensions dependencies. Supports loading explicit local model files
+  through `ModelLoader`/`ImageModelDescriptor`; it does not provide the project's
+  timing, tiling, video export or acceptance policy. Pin the installed package
+  version and wheel hash in execution evidence before claiming reproducibility.
+- **L6 (external licensing evidence):** source LICENSE files retrieved 2026-10-25:
+  [Roboflow Sports MIT](https://github.com/roboflow/sports/blob/main/LICENSE),
+  [Ultralytics AGPL-3.0](https://github.com/ultralytics/ultralytics/blob/main/LICENSE),
+  [SoccerNet Game State GPL-3.0](https://github.com/SoccerNet/sn-gamestate/blob/main/LICENSE),
+  [SoccerNet Spotting MIT](https://github.com/SoccerNet/sn-spotting/blob/main/LICENSE).
+  These establish repository code licenses, not a blanket license for every
+  dataset, dependent component or pretrained checkpoint. The official
+  [Qwen3-VL-4B model card](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
+  reports Apache-2.0; the installed Ollama variant is separately identified by
+  its local manifest and historical ROADMAP digest.
+
+UP-001's two-second sample, common 2× output, explicit device/tiling and ten-minute
+cap are local experiment decisions under U6 and SR6. HL-001's uncertain identities,
+score states and shared event ledger, RP-001's replay/source mappings, and MA-001's
+read-only sequential reviews are local designs under U7, not external standards.
+Existing role/profile definitions are reused; no new orchestrator is activated.
