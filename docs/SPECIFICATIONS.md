@@ -394,3 +394,13 @@ U21 delivery evidence: Nexo f0bad5e registers22 immutable assets in the Fútbol
 group with pending owner visual acceptance. Distinct gpt-6-astra content/registry
 review passed; single viewer reload and HTTPS hashes/ranges/authentication passed.
 Result audit records proof; no transport-code, model or GPU-policy change implied.
+
+## Session closure and agent handoff — 2026-10-26
+
+- **U22 (project requirement):** owner requests a handoff for Claude or another
+  agent, closes this session and plans to resume in the coming days. Implemented
+  as docs/HANDOFF.md with a README entry point. Preserve completed evidence,
+  consumed queue attempts and pending owner visual acceptance; no new experiments,
+  reviews, downloads or services are authorized by this documentary closure.
+  Sources are U21 and its result audit/JSON, earlier archive/detector/stop audits,
+  current workspace instructions and read-only own queue status at closure.

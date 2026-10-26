@@ -12,6 +12,10 @@ reviewed match results, replays and an exploratory review workflow. These specs
 distinguish requested behavior from measured implementation; the existing recap
 command still proposes unverified events rather than a confirmed score.
 
+Latest session state and resume instructions for Claude or another agent:
+[handoff, 2026-10-26](docs/HANDOFF.md). Experiment work is closed pending the
+owner's return and visual review of the published version 2 videos.
+
 ## Standard project layout
 
 ```text
