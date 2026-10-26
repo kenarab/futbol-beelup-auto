@@ -15,19 +15,30 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def validate_output_contract(result):
+    if result['status'] != 'completed' or len(result['clips']) != 3:
+        raise ValueError('Report requires three completed clips')
+    for index, clip in enumerate(result['clips']):
+        name = 'clip-%02d' % index
+        expected = {name+'-'+label+'.mp4' for label in ('reference', 'x2plus')}
+        expected.update(name+'-'+label+'-'+str(frame)+'.png'
+                        for label in ('reference', 'x2plus') for frame in (0, 49))
+        if (clip['name'] != name or clip['status'] != 'completed'
+                or len(clip['frames']) != 50 or len(clip['outputs']) != 6
+                or {item['file'] for item in clip['outputs']} != expected):
+            raise ValueError('Incomplete or unexpected clip outputs')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     result = json.loads((args.run/'run.json').read_text())
-    if result['status'] != 'completed' or len(result['clips']) != 3:
-        raise ValueError('Report requires three completed clips')
+    validate_output_contract(result)
     cv2.setNumThreads(2)
     probes = {}
     for clip in result['clips']:
-        if clip['status'] != 'completed' or len(clip['frames']) != 50 or len(clip['outputs']) != 6:
-            raise ValueError('Incomplete clip')
         for item in clip['outputs']:
             path = args.run/item['file']
             if path.is_symlink() or not path.is_file() or digest(path) != item['sha256']:
@@ -43,6 +54,8 @@ def main():
                 if abs(float(probe['duration'])-2) > .001:
                     raise ValueError('Unexpected duration')
                 probes[path.name] = probe
+    if len(probes) != 6:
+        raise ValueError('Expected six verified videos')
     args.output.mkdir(parents=True, exist_ok=False)
     for clip in result['clips']:
         for item in clip['outputs']:
