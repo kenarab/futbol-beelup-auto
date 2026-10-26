@@ -285,3 +285,15 @@ viewer grouping/transport; Futbol owns exported report content and quality claim
 
 Separating a context view from local perspective exports is a proposed local
 workflow, not a universal football-model input requirement or proven calibration.
+
+## Pannini ROI and super-resolution order — 2026-10-25
+
+- **U19:** owner chooses Pannini and authorizes a few sampled frames to compare
+  central framing, upscaling and projection order. No complete-video run implied.
+- **R19:** official OpenCV inverse-map docs, Real-ESRGAN upstream model/tile/context
+  implementation, Hugin view/FOV docs and PyTorch grid_sample coordinates,
+  retrieved2026-10-25; URLs/sections/limits in the bounded operation-order spec.
+  None establishes a best end-to-end ordering. Camera-aware crops, global tile
+  anchoring and three-method comparison are local design decisions.
+
+Scope/gates: docs/specs/pannini-roi-upscale-order.md; all GPU work through Nexo.

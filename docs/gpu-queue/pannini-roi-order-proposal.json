@@ -1,0 +1,24 @@
+{
+  "document_type": "unsubmitted_profile_proposal",
+  "queue_status": "not_submitted",
+  "project": "futbol-beelup-auto",
+  "profile": "futbol-pannini-roi-order-v1",
+  "revision": null,
+  "entrypoint": "experiments/pannini_roi_order.py",
+  "environment_lock": "experiments/configs/pannini-roi-environment.json",
+  "argv": [
+    "<project>/.venv/bin/python",
+    "<project>/experiments/pannini_roi_order.py"
+  ],
+  "ram_gib": 1.5,
+  "vram_mib": 3072,
+  "scratch_gib": 0.5,
+  "outputs_gib": 0.5,
+  "seconds": 590,
+  "max_runs": 1,
+  "priority": "exploratory",
+  "internal_deadline_seconds": 580,
+  "dispatcher_termination_grace_seconds": 10,
+  "approval": "U19 owner chooses Pannini and authorizes three-frame order comparison; independent review completed; clean checkout and Nexo profile registration pending.",
+  "gate": "Await separate authorization to close pre-existing archive documentation, then pin current clean HEAD; no queue bypass."
+}

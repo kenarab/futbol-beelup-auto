@@ -1,0 +1,133 @@
+{
+  "spec": "docs/specs/pannini-roi-upscale-order.md",
+  "frames": [
+    {
+      "name": "frame-00",
+      "requested_media_seconds": 900.48,
+      "actual_media_pts": 900.48,
+      "path": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-00.png",
+      "sha256": "5ff7a767fff9278e7b482eb39c364cabee41175390656f90552c38f0d81b54a8",
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-n",
+        "-threads",
+        "2",
+        "-filter_threads",
+        "2",
+        "-copyts",
+        "-ss",
+        "900.48",
+        "-i",
+        "/home/alephbet/home.codex/data/futbol-data/matches/35379808/match.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "showinfo",
+        "-frames:v",
+        "1",
+        "-threads",
+        "2",
+        "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-00.png"
+      ]
+    },
+    {
+      "name": "frame-01",
+      "requested_media_seconds": 1200.64,
+      "actual_media_pts": 1200.64,
+      "path": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-01.png",
+      "sha256": "3846f4c30245861ce064ac9ec1566abf65b8302d1fa674885bc523f6309bc862",
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-n",
+        "-threads",
+        "2",
+        "-filter_threads",
+        "2",
+        "-copyts",
+        "-ss",
+        "1200.64",
+        "-i",
+        "/home/alephbet/home.codex/data/futbol-data/matches/35379808/match.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "showinfo",
+        "-frames:v",
+        "1",
+        "-threads",
+        "2",
+        "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-01.png"
+      ]
+    },
+    {
+      "name": "frame-02",
+      "requested_media_seconds": 1470.64,
+      "actual_media_pts": 1470.647,
+      "path": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-02.png",
+      "sha256": "be0996565c32a8e9ab19fc7b289022ce701b34b5792db0633af2920c862dd250",
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-n",
+        "-threads",
+        "2",
+        "-filter_threads",
+        "2",
+        "-copyts",
+        "-ss",
+        "1470.64",
+        "-i",
+        "/home/alephbet/home.codex/data/futbol-data/matches/35379808/match.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "showinfo",
+        "-frames:v",
+        "1",
+        "-threads",
+        "2",
+        "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-02.png"
+      ]
+    }
+  ],
+  "input_hashes": {
+    "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-00.png": "5ff7a767fff9278e7b482eb39c364cabee41175390656f90552c38f0d81b54a8",
+    "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-01.png": "3846f4c30245861ce064ac9ec1566abf65b8302d1fa674885bc523f6309bc862",
+    "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-inputs-20261025-35379808/frame-02.png": "be0996565c32a8e9ab19fc7b289022ce701b34b5792db0633af2920c862dd250",
+    "/home/alephbet/home.codex/data/futbol-data/outputs/vertical-goalposts-20261025-35379808/geometry.json": "3fff2f0f9e46d67dd538add06883392686a9508be088c9d884da921d0b6ac9c3",
+    "/home/alephbet/home.codex/data/futbol-data/models/upscale/RealESRGAN_x2plus.pth": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb"
+  },
+  "weights": "/home/alephbet/home.codex/data/futbol-data/models/upscale/RealESRGAN_x2plus.pth",
+  "basis_columns": [
+    [
+      0.943976010427239,
+      -0.2736496748066815,
+      0.18445906650547345
+    ],
+    [
+      0.2926265719813671,
+      0.4356577063955821,
+      -0.8512179816172675
+    ],
+    [
+      0.15257451002152034,
+      0.8575069785933747,
+      0.49132758985767816
+    ]
+  ],
+  "roi": [
+    320,
+    140,
+    640,
+    360
+  ],
+  "output_parent": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-order-20261025-35379808",
+  "max_worker_seconds": 590,
+  "queue_profile": "futbol-pannini-roi-order-v1",
+  "geometry": "Fixed f363/center512 Pannini d1 hFOV138 canvas1280x720/cy100; native ROI640x360, output1280x720; no tracking"
+}
