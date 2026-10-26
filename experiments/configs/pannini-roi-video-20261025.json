@@ -1,0 +1,6 @@
+{
+  "spec": "docs/specs/pannini-roi-video-pilot.md",
+  "inputs": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-video-inputs-20261025-35379808/inputs.json",
+  "inputs_sha256": "5c6a5da6b6e2c1d5c2a2c63c0f868ffcf706229592947cf4ff64a37369808355",
+  "output_parent": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-video-20261025-35379808"
+}

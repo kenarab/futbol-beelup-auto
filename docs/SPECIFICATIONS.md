@@ -373,3 +373,13 @@ The choice of ROI projection then x2plus is a measured local design candidate;
 owner visual acceptance, temporal consistency and metric lens calibration remain
 unverified. Report template contains the actual still measurements, not a video
 throughput claim.
+
+## Version 2 moving examples — 2026-10-25
+
+- **U21 (project requirement):** owner asks to test version 2 following the still
+  comparison: central Pannini then x2plus. Scope and local design bounds are in
+  docs/specs/pannini-roi-video-pilot.md, written before implementation. Reuse
+  pinned camera/model/environment evidence; preserve source PTS for 150 selected
+  frames and clearly distinguish 25fps viewing exports from VFR source timing.
+  Three two-second clips, one Nexo run capped at300s including termination grace;
+  pending visual acceptance. No complete-match render or new calibration implied.
