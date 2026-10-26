@@ -1,6 +1,6 @@
 # Pannini ROI and x2plus operation order
 
-Status: ready for Nexo profile registration and queued pilot,2026-10-25. Owner: @agente_coordinador. U19: owner selects Pannini,
+Status: GPU pilot completed; owner visual validation pending,2026-10-25. Owner: @agente_coordinador. U19: owner selects Pannini,
 wants only a central part of the scene and authorizes several video stills to
 compare framing/upscaling/projection alternatives with documentation references.
 This approves a bounded new still-image GPU pilot through Nexo, not a full video.
@@ -87,3 +87,10 @@ without media/catalog changes. Pin the final clean HEAD for profile registration
 freeze tracked files until the queued worker reaches a terminal state. The
 untracked Nexo-owned monitoring notice remains preserved and is outside the
 dispatcher's tracked-clean check. No GPU job has run at this readiness commit.
+
+Executed result supersedes readiness notes above: the registered single request
+completed exit0 with frozen b55e7c1. Three images,15.949s worker time, CUDA
+projection and x2plus. A/B identical in all pixels; mean method1.599/0.627/0.389s.
+See docs/audits/2026-10-25-pannini-roi-order-result.md and adjacent JSON for exact
+profile, queue timing, hashes, measurements, review and publication evidence.
+No long-video or second GPU attempt was launched.

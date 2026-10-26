@@ -360,3 +360,16 @@ Scope/gates: docs/specs/pannini-roi-upscale-order.md; all GPU work through Nexo.
 
 The bounded spec/resource/profile controls remain unchanged. No direct CUDA
 launch, substitute model or larger video campaign is authorized by this closure.
+
+## Pannini pilot implementation evidence — 2026-10-25
+
+U19/U20 authorize the central Pannini order comparison and clean checkout. Local
+experimental decisions and referenced primary geometry/SR documentation remain
+as mapped in docs/specs/pannini-roi-upscale-order.md; they do not prescribe a
+universal processing order. Input implementation b55e7c1 ran once via Nexo's
+registered profile and completed. Exact runtime/hashes/limits and the independent
+Codex gpt-6-astra content review are in the Pannini result audit and adjacent JSON.
+The choice of ROI projection then x2plus is a measured local design candidate;
+owner visual acceptance, temporal consistency and metric lens calibration remain
+unverified. Report template contains the actual still measurements, not a video
+throughput claim.

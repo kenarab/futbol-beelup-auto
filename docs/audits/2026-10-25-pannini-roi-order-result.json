@@ -1,0 +1,239 @@
+{
+  "key": "futbol-beelup-auto:pannini-roi-order-20261025-v1",
+  "profile": "futbol-pannini-roi-order-v1",
+  "fingerprint": "f1d6829435f3ab3a0437fea631e199f9017b26d33296105c992039b4395db8fc",
+  "created": 1792977333.307697,
+  "started": 1792977338.789972,
+  "ended": 1792977361.7108507,
+  "state": "completed",
+  "exit_code": 0,
+  "queue_wait_seconds": 5.482275009155273,
+  "admission_to_terminal_seconds": 22.920878648757935,
+  "worker_run_sha256": "1a3947375b770a87f08f0e9a7a70b701197ed7a20185cd9de0e64e0372d909c8",
+  "run_directory": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-order-20261025-35379808/pannini-roi-order-20261025-v1",
+  "summary": {
+    "worker_elapsed_seconds": 15.94945967104286,
+    "mean_pipeline_seconds": {
+      "full_then_crop": 1.5986544953193516,
+      "roi_then_upscale": 0.6266980183621248,
+      "raw_upscale_then_pannini": 0.3889812865915398
+    },
+    "peak_rss_kib": 1361076,
+    "cuda_peak_allocated_bytes": 244577280,
+    "cuda_peak_reserved_bytes": 589299712,
+    "A_B_differences": [
+      {
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "equal_fraction": 1.0
+      },
+      {
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "equal_fraction": 1.0
+      },
+      {
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "equal_fraction": 1.0
+      }
+    ]
+  },
+  "report_sha256": "c21d474c6e05dbd9950b072672ec39c1e3d8f4bf5d177a9fef21ab3f2ef31e07",
+  "publication": {
+    "verified_at": "2026-10-25T22:19:00-0300",
+    "root": 200,
+    "overview": 200,
+    "catalog": 200,
+    "registered_files": [
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "report.html",
+        "sha256": "befcec5cf0c852adc7112a9feeed7b1a961fa82473fd262c85d5b83492a8900e",
+        "bytes": 6091,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-source.png",
+        "sha256": "5ff7a767fff9278e7b482eb39c364cabee41175390656f90552c38f0d81b54a8",
+        "bytes": 786285,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-roi.png",
+        "sha256": "f001ad4d357b4c12a9e218e46e649a3410e74d1fb7ecd6ba4f5072db460fe47f",
+        "bytes": 178351,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-source.png",
+        "sha256": "3846f4c30245861ce064ac9ec1566abf65b8302d1fa674885bc523f6309bc862",
+        "bytes": 772474,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-roi.png",
+        "sha256": "676553620694f4703022db48a2fe7b576fc96bf570cabe3ad24c58b0736957a6",
+        "bytes": 189467,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-source.png",
+        "sha256": "be0996565c32a8e9ab19fc7b289022ce701b34b5792db0633af2920c862dd250",
+        "bytes": 743722,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-roi.png",
+        "sha256": "3900954570c1b3d7cfdded1704ada75bb47c72859692acf2f036c78f72a1f9af",
+        "bytes": 165054,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-native.png",
+        "sha256": "1c80d0a4c2c3624dff3bb63bfce642cbaae1191a64396479e1e1e302b2931b00",
+        "bytes": 178143,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-lanczos.png",
+        "sha256": "9035baafb10286ad4d026a823174d2bc218bad44bcd5b724df57c265a6f05e52",
+        "bytes": 509875,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-full_then_crop.png",
+        "sha256": "0219f09ce90e290a3c834e7298c2e5bdd969d8f0d844df602dd906a9a7488b79",
+        "bytes": 954703,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-roi_then_upscale.png",
+        "sha256": "0219f09ce90e290a3c834e7298c2e5bdd969d8f0d844df602dd906a9a7488b79",
+        "bytes": 954703,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-raw_upscale_then_pannini.png",
+        "sha256": "59187b017e08ed12f2797bdcfbe8a1146411a4ce50b532ef7cec0a86a6ba2dc0",
+        "bytes": 845938,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-00-detail.png",
+        "sha256": "8d842a1f6eed5a67334fb47da3b5d2550a450787e395b2b243269b3225068717",
+        "bytes": 434123,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-native.png",
+        "sha256": "01290d05f3660956271f0d125dd9e4ff2277a77832ec9635f5f13c04a2cfa667",
+        "bytes": 189468,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-lanczos.png",
+        "sha256": "8948f203998671bc009d98523d1d543fa73a6c84e607a61228484c7b3496620e",
+        "bytes": 543138,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-full_then_crop.png",
+        "sha256": "ce67ecdf20b8eb5cdfe399a1d0c1140bd6930a271e1c30c15867e2c719968388",
+        "bytes": 954849,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-roi_then_upscale.png",
+        "sha256": "ce67ecdf20b8eb5cdfe399a1d0c1140bd6930a271e1c30c15867e2c719968388",
+        "bytes": 954849,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-raw_upscale_then_pannini.png",
+        "sha256": "edfad9bd775ac057960afe2b25d063dba0edb06b9f49918764910e7dff3f917b",
+        "bytes": 864683,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-01-detail.png",
+        "sha256": "309bf9e8703a2e07ec7e3ccc083d64bdb4f45bd15cc17d6aab8595e01bb28a4b",
+        "bytes": 465878,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-native.png",
+        "sha256": "fc705e5a63c4c024630067745c8d1f22cf322255a3d1740c346c377ae8f94b61",
+        "bytes": 165074,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-lanczos.png",
+        "sha256": "cdf9901922363dce5a746a825a44f0afe3acca2febd07561d34730eed9e5db27",
+        "bytes": 473826,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-full_then_crop.png",
+        "sha256": "3c770fe1322a965c7c56b8bb5e67eac74b5385d63b33c9115ee70fa9daedbed2",
+        "bytes": 947142,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-roi_then_upscale.png",
+        "sha256": "3c770fe1322a965c7c56b8bb5e67eac74b5385d63b33c9115ee70fa9daedbed2",
+        "bytes": 947142,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-raw_upscale_then_pannini.png",
+        "sha256": "e7d63988f44adc1b3ff0a0f27fddeb47ab3e2e52f459f92797ddea69aa221b7c",
+        "bytes": 848930,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "frame-02-detail.png",
+        "sha256": "ef3d7fabdc04ff943f1fb81d55fc9ce7e027d8b3fc3d50f5168345fa239fc3f9",
+        "bytes": 469309,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-order",
+        "file": "results.html",
+        "sha256": "c21d474c6e05dbd9950b072672ec39c1e3d8f4bf5d177a9fef21ab3f2ef31e07",
+        "bytes": 8505,
+        "status": 200
+      }
+    ],
+    "unauthenticated": 401,
+    "unknown_media": 404,
+    "old_ranges": "unchanged; prior evidence reused",
+    "existing_artifact_checked": true,
+    "geometry_accepted": false
+  },
+  "nexo_publication_commit": "55da647"
+}
