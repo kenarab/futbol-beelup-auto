@@ -271,3 +271,17 @@ viewer grouping/transport; Futbol owns exported report content and quality claim
 - **External reference:** FFmpeg v360 docs/source, retrieved2026-10-25; URLs and
   bounded CPU acceptance in docs/specs/vertical-goalposts-review.md. Gravity fit
   and off-axis framing remain local decisions requiring measured review.
+
+## Wide-field goal proportions — 2026-10-25
+
+- **U18 (owner feedback):** verticals improved but goals look too large; assess
+  horizontal proportions and recommend best practice. Preserve prior results.
+- **P18 (external projection reference):** Sharpless/Postle/German2010 Pannini
+  DOI10.2312/COMPAESTH/COMPAESTH10/009-016 and Hugin official geometry docs,
+  retrieved2026-10-25. Wide rectilinear projection has peripheral stretching;
+  Pannini is an alternative preserving ideal verticals with other line tradeoffs.
+- **C18 (external camera reference):** OpenCV4.13 fisheye model/calibration/maps,
+  retrieved2026-10-25. Full URLs/limits in docs/specs/wide-field-proportions.md.
+
+Separating a context view from local perspective exports is a proposed local
+workflow, not a universal football-model input requirement or proven calibration.
