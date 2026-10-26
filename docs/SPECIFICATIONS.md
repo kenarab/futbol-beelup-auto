@@ -17,6 +17,8 @@ Source hashes detect profile drift. Different pipelines require new versioned na
 - **U2:** user instructions, 2026-10-01: use `~/home.codex` as the workspace boundary, move data to `~/home.codex/data/futbol-data`, call the coordinator `@agente_coordinador`, launch no subagents unless explicitly requested, and commit each coherent completed change. These supersede inherited orchestration defaults.
 - **U3:** user catalog request, 2026-10-01: download by Beelup ID, record match date and venue, defer analytical labels. Player metadata evidence is stored alongside each external archive in `page-metadata.json`.
 
+- **U4:** user request, 2026-10-10: archive `https://beelup.com/player.php?id=36427240` and include it in the existing match catalog. U3 defines catalog fields; the supplied page and playlist provide recording metadata, not verified kickoff times. See [archive validation](audits/2026-10-10-match-36427240.md) for input revision, preservation evidence and checks. Staging follows the user's 2026-10-04 temporary-directory instruction (`~/home.codex/tmp`).
+
 ## Nexo reporting specification — 2026-10-19
 
 Owner request: important project updates every 20 minutes when relevant, immediate
