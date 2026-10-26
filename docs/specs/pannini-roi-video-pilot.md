@@ -1,6 +1,6 @@
 # Version 2 central Pannini video pilot
 
-Status: specification before implementation, 2026-10-25.
+Status: pilot completed and report published; owner visual validation pending, 2026-10-25.
 Owner: @agente_coordinador. U21 asks for tests with version 2, the chosen
 Pannini viewport then Real-ESRGAN x2plus path. This is a new bounded video pilot,
 not authorization to process a complete match or modify camera calibration.
@@ -74,3 +74,14 @@ review found no remaining blockers; cancellation guard after imports added.
 CPU-only environment/input validation passed. Report builder is included and
 will validate six actual MP4s using ffprobe before constructing viewing assets.
 RAM report is the main process only, excluding two FFmpeg encoders.
+
+Actual queued pilot completed exit0 from frozen8e80c88:150 frames,115.894s
+worker,0.639162s mean geometry/SR per frame. Six MP4s validated by ffprobe and
+full decoded frame counts. No retry. Report-generator contract hardened after
+terminal in768d9e4; both new regressions pass. Exact queue/runtime/hash and
+publication evidence: docs/audits/2026-10-25-pannini-roi-video-result.md and JSON.
+
+Delivery completed in Nexo f0bad5e after distinct Astra review, preserving old
+groups/URLs. All22 HTTPS hashes and six MP4 byte ranges verified with existing
+authentication and prior-report regression checks. Exact activation proof is in
+the adjacent result JSON; user moving-image quality acceptance remains pending.

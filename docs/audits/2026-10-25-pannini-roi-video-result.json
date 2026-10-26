@@ -1,0 +1,333 @@
+{
+  "input_revision": "8e80c88e0bd995817226694ab8e5d46d51747694",
+  "nexo_registration_commit": "b854a34",
+  "report_generator_commit": "768d9e4",
+  "queue": {
+    "key": "futbol-beelup-auto:pannini-roi-video-20261025-v1",
+    "project": "futbol-beelup-auto",
+    "request_id": "pannini-roi-video-20261025-v1",
+    "profile": "futbol-pannini-roi-video-v1",
+    "priority": 2,
+    "state": "completed",
+    "created": 1792980560.7645438,
+    "started": 1792980563.3375196,
+    "ended": 1792980683.0656834,
+    "fingerprint": "198d3ded9d9d8b4b2c2c56b51d25d4b48b328fbcf66c3c03e2dabb90b707196d",
+    "reason": "",
+    "exit_code": 0,
+    "stop_requested": 0,
+    "launcher_pid": 2022688,
+    "launcher_start": "203139839",
+    "max_seconds": 290,
+    "vram_mib": 3072,
+    "ram_gib": 1.5,
+    "disk_gib": 1.0
+  },
+  "queue_wait_seconds": 2.5729758739471436,
+  "admission_to_terminal_seconds": 119.72816371917725,
+  "worker_run_directory": "/home/alephbet/home.codex/data/futbol-data/outputs/pannini-roi-video-20261025-35379808/pannini-roi-video-20261025-v1",
+  "worker_run_sha256": "94ccd9175f45b2e6afac0ac7368d3e321fc3f2f16cc57365e57f84c24c240c98",
+  "worker_elapsed_seconds": 115.89366453397088,
+  "frames": 150,
+  "mean_pipeline_seconds": 0.6391619131201878,
+  "model_load_seconds": 0.4781784068327397,
+  "peak_rss_main_process_kib": 1330076,
+  "cuda_peak_allocated_bytes": 244577280,
+  "cuda_peak_reserved_bytes": 505413632,
+  "viewing_export_verification": {
+    "probes": {
+      "clip-00-reference.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      },
+      "clip-00-x2plus.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      },
+      "clip-01-reference.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      },
+      "clip-01-x2plus.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      },
+      "clip-02-reference.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      },
+      "clip-02-x2plus.mp4": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "2.000000",
+        "nb_frames": "50"
+      }
+    },
+    "mean_pipeline_seconds": 0.6391619131201878,
+    "worker_seconds": 115.89366453397088,
+    "files": {
+      "clip-00-detail.png": "94b462ed112986071c11f34beecf5220e4e99250643e3a4173fbf3ab19ba372d",
+      "clip-00-reference-0.png": "9035baafb10286ad4d026a823174d2bc218bad44bcd5b724df57c265a6f05e52",
+      "clip-00-reference-49.png": "cde554c168db66f76229b8e5f048e127c3212a76c04f9c3739e9e58cdb9edb31",
+      "clip-00-reference.mp4": "a68a7e71638b25a019907fbffc082d687d3c4925506d39f04e21900402b5f936",
+      "clip-00-x2plus-0.png": "0219f09ce90e290a3c834e7298c2e5bdd969d8f0d844df602dd906a9a7488b79",
+      "clip-00-x2plus-49.png": "22c0d0b045c8e2c7997b92ce60318941f3a9e0f62e2d047c2bbc99bc9f84fa35",
+      "clip-00-x2plus.mp4": "877a0f936b48f8550d2b59880ec119906dd5f11b7abef5b1c1d2267a3d7a8a48",
+      "clip-01-detail.png": "30bbed8f5a455402141b43342b02d49b141cab34239ae7ecaf920446c334f638",
+      "clip-01-reference-0.png": "8948f203998671bc009d98523d1d543fa73a6c84e607a61228484c7b3496620e",
+      "clip-01-reference-49.png": "e591d9723329ddbbaf824a5f5bc569db0d55030bd5364f62cd35b1fb331bbe67",
+      "clip-01-reference.mp4": "af5359f3328ae209724cdbd1d8403ed90db6f4c3e4b7561aab57ac186d2ea149",
+      "clip-01-x2plus-0.png": "ce67ecdf20b8eb5cdfe399a1d0c1140bd6930a271e1c30c15867e2c719968388",
+      "clip-01-x2plus-49.png": "8e2d837cbf6203cf21116ac085b75168dbc61a2eb26c612b7b3fdd7288e57d2f",
+      "clip-01-x2plus.mp4": "476efddb2b9d7c700cb6aa66be1c2a29f452c4c038f0958d75f0468cf9ff41e0",
+      "clip-02-detail.png": "be453b65ed692d688df31b8c6af59462b529e181010e27fadf3cc9a25958bf99",
+      "clip-02-reference-0.png": "cdf9901922363dce5a746a825a44f0afe3acca2febd07561d34730eed9e5db27",
+      "clip-02-reference-49.png": "2907005c7f0ec9619d5b24dc28b9732c60b72f6d0ad9b0d63f3d6f4017b5cf49",
+      "clip-02-reference.mp4": "b9f8357719cd89e7fbbef61ef6a19a38827b9652cda90f489bb909f9aaba3790",
+      "clip-02-x2plus-0.png": "3c770fe1322a965c7c56b8bb5e67eac74b5385d63b33c9115ee70fa9daedbed2",
+      "clip-02-x2plus-49.png": "cb8807cc12bbeacf3ac3692956b349558a388ce785f0a2f1c3975d3fd6c691a6",
+      "clip-02-x2plus.mp4": "913ee535ebc9523a6e1eb164e6f8b1a1d2729cdcec2b7dad6da78ad89eae64c9",
+      "report.html": "74c97146069d4a9242abadfda218a3471d1f7657301902e7f408a6d3ea5f8f7f"
+    }
+  },
+  "full_decode_checks": {
+    "clip-00-reference.mp4": {
+      "nb_read_frames": "50"
+    },
+    "clip-00-x2plus.mp4": {
+      "nb_read_frames": "50"
+    },
+    "clip-01-reference.mp4": {
+      "nb_read_frames": "50"
+    },
+    "clip-01-x2plus.mp4": {
+      "nb_read_frames": "50"
+    },
+    "clip-02-reference.mp4": {
+      "nb_read_frames": "50"
+    },
+    "clip-02-x2plus.mp4": {
+      "nb_read_frames": "50"
+    }
+  },
+  "source_pts_ranges": [
+    {
+      "clip": "clip-00",
+      "first": 900.48,
+      "last": 902.44,
+      "frames": 50
+    },
+    {
+      "clip": "clip-01",
+      "first": 1200.64,
+      "last": 1202.601,
+      "frames": 50
+    },
+    {
+      "clip": "clip-02",
+      "first": 1470.647,
+      "last": 1472.588,
+      "frames": 50
+    }
+  ],
+  "publication_status": "published_pending_owner_visual_acceptance",
+  "publication": {
+    "verified_at": "2026-10-25T23:15:50-0300",
+    "root": 200,
+    "overview": 200,
+    "catalog": 200,
+    "registered_files": [
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-detail.png",
+        "sha256": "94b462ed112986071c11f34beecf5220e4e99250643e3a4173fbf3ab19ba372d",
+        "bytes": 349487,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-reference-0.png",
+        "sha256": "9035baafb10286ad4d026a823174d2bc218bad44bcd5b724df57c265a6f05e52",
+        "bytes": 509875,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-reference-49.png",
+        "sha256": "cde554c168db66f76229b8e5f048e127c3212a76c04f9c3739e9e58cdb9edb31",
+        "bytes": 607951,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-reference.mp4",
+        "sha256": "a68a7e71638b25a019907fbffc082d687d3c4925506d39f04e21900402b5f936",
+        "bytes": 493424,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-x2plus-0.png",
+        "sha256": "0219f09ce90e290a3c834e7298c2e5bdd969d8f0d844df602dd906a9a7488b79",
+        "bytes": 954703,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-x2plus-49.png",
+        "sha256": "22c0d0b045c8e2c7997b92ce60318941f3a9e0f62e2d047c2bbc99bc9f84fa35",
+        "bytes": 967770,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-00-x2plus.mp4",
+        "sha256": "877a0f936b48f8550d2b59880ec119906dd5f11b7abef5b1c1d2267a3d7a8a48",
+        "bytes": 806453,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-detail.png",
+        "sha256": "30bbed8f5a455402141b43342b02d49b141cab34239ae7ecaf920446c334f638",
+        "bytes": 395703,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-reference-0.png",
+        "sha256": "8948f203998671bc009d98523d1d543fa73a6c84e607a61228484c7b3496620e",
+        "bytes": 543138,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-reference-49.png",
+        "sha256": "e591d9723329ddbbaf824a5f5bc569db0d55030bd5364f62cd35b1fb331bbe67",
+        "bytes": 678729,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-reference.mp4",
+        "sha256": "af5359f3328ae209724cdbd1d8403ed90db6f4c3e4b7561aab57ac186d2ea149",
+        "bytes": 643954,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-x2plus-0.png",
+        "sha256": "ce67ecdf20b8eb5cdfe399a1d0c1140bd6930a271e1c30c15867e2c719968388",
+        "bytes": 954849,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-x2plus-49.png",
+        "sha256": "8e2d837cbf6203cf21116ac085b75168dbc61a2eb26c612b7b3fdd7288e57d2f",
+        "bytes": 1017207,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-01-x2plus.mp4",
+        "sha256": "476efddb2b9d7c700cb6aa66be1c2a29f452c4c038f0958d75f0468cf9ff41e0",
+        "bytes": 923628,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-detail.png",
+        "sha256": "be453b65ed692d688df31b8c6af59462b529e181010e27fadf3cc9a25958bf99",
+        "bytes": 414644,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-reference-0.png",
+        "sha256": "cdf9901922363dce5a746a825a44f0afe3acca2febd07561d34730eed9e5db27",
+        "bytes": 473826,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-reference-49.png",
+        "sha256": "2907005c7f0ec9619d5b24dc28b9732c60b72f6d0ad9b0d63f3d6f4017b5cf49",
+        "bytes": 524092,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-reference.mp4",
+        "sha256": "b9f8357719cd89e7fbbef61ef6a19a38827b9652cda90f489bb909f9aaba3790",
+        "bytes": 443075,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-x2plus-0.png",
+        "sha256": "3c770fe1322a965c7c56b8bb5e67eac74b5385d63b33c9115ee70fa9daedbed2",
+        "bytes": 947142,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-x2plus-49.png",
+        "sha256": "cb8807cc12bbeacf3ac3692956b349558a388ce785f0a2f1c3975d3fd6c691a6",
+        "bytes": 939325,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "clip-02-x2plus.mp4",
+        "sha256": "913ee535ebc9523a6e1eb164e6f8b1a1d2729cdcec2b7dad6da78ad89eae64c9",
+        "bytes": 790497,
+        "status": 200
+      },
+      {
+        "group": "futbol-pannini-roi-video",
+        "file": "report.html",
+        "sha256": "74c97146069d4a9242abadfda218a3471d1f7657301902e7f408a6d3ea5f8f7f",
+        "bytes": 6888,
+        "status": 200
+      }
+    ],
+    "unauthenticated": 401,
+    "unknown_media": 404,
+    "mp4_range_checks": 6,
+    "prior_report": 200,
+    "existing_artifact_checked": true,
+    "geometry_accepted": false,
+    "visual_acceptance": "pending"
+  },
+  "nexo_publication_commit": "f0bad5e",
+  "independent_review": "Codex gpt-6-astra; no blockers in worker after corrections, generated content and own registry diff"
+}

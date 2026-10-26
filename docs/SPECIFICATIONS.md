@@ -383,3 +383,14 @@ throughput claim.
   frames and clearly distinguish 25fps viewing exports from VFR source timing.
   Three two-second clips, one Nexo run capped at300s including termination grace;
   pending visual acceptance. No complete-match render or new calibration implied.
+
+U21 implementation evidence: the exact reviewed8e80c88 worker completed once
+through Nexo;150 frames,115.894s, no retry. Adjacent video result audit/JSON
+preserve runtime, original PTS, MP4 full decoding, hashes and limitations. Report
+contract hardening768d9e4 occurred after terminal and does not alter GPU output.
+Owner visual acceptance and temporal image-quality conclusions remain pending.
+
+U21 delivery evidence: Nexo f0bad5e registers22 immutable assets in the Fútbol
+group with pending owner visual acceptance. Distinct gpt-6-astra content/registry
+review passed; single viewer reload and HTTPS hashes/ranges/authentication passed.
+Result audit records proof; no transport-code, model or GPU-policy change implied.
