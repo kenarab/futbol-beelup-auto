@@ -29,6 +29,53 @@ questions and detail on demand in the existing private Telegram bot. Local scope
 external standard or implementation evidence. Producer, integration tests and
 activation remain pending; no models, domain jobs or messages were launched.
 
+## Match 37078942 and GPU research — 2026-10-25
+
+- **U5 (project requirement):** user request in this conversation, 2026-10-25:
+  archive `https://beelup.com/player.php?id=37078942` at the highest available
+  source quality, retain its match date, and include it with the existing matches.
+  The user also requested references for local NVIDIA analysis and offered to
+  supply player rosters. This does not establish player identities or authorize
+  launching subagents.
+- **B5 (publisher metadata):** Beelup player page and its full-match M3U8 playlist,
+  retrieved 2026-10-25. The page title, `inicio_video`, and `og:description`
+  agree on 2026-10-19, 20:00, DISTRITO FUTBOL RACKET / Cancha 3. The playlist
+  identifies 16 original MP4s in sequence. This supports the recording date,
+  venue and source order; it is not a manually verified kickoff timestamp.
+  The partial archive retains the retrieved page, playlist, probes and local
+  media hashes. The 21:05–21:10 original remains unavailable; the match is
+  explicitly incomplete and was not added to the completed-match catalog.
+  See [download evidence](audits/2026-10-25-match-37078942.md).
+- **E5a (exploratory implementation reference):**
+  [Roboflow Sports soccer example](https://github.com/roboflow/sports/tree/main/examples/soccer),
+  README models/modes and `main.py`, retrieved 2026-10-25. Supports considering
+  player/ball detection, ByteTrack tracking, team classification and a pitch radar.
+  The source accepts an explicit device. Its pitch geometry and pretrained
+  broadcast-footage models are not validated for this amateur fisheye footage.
+- **E5b (exploratory implementation reference):**
+  [Ultralytics tracking documentation](https://docs.ultralytics.com/modes/track/),
+  supported trackers and tracker configuration, retrieved 2026-10-25. Supports
+  considering an explicitly selected ByteTrack or BoT-SORT baseline with local
+  weights and a fixed NVIDIA device. Track IDs are not verified player names.
+- **E5c (research reference):**
+  [SoccerNet Game State Reconstruction](https://github.com/SoccerNet/sn-gamestate),
+  README task description and single-video baseline, retrieved 2026-10-25;
+  associated paper [arXiv:2404.11335](https://arxiv.org/abs/2404.11335).
+  Supports considering tracking, identification and pitch-coordinate reconstruction.
+  RTX 3060 runtime/memory and small-pitch calibration remain unverified.
+- **E5d (research reference):**
+  [SoccerNet Action Spotting](https://github.com/SoccerNet/sn-spotting), README
+  task description and benchmark methods, retrieved 2026-10-25. Supports later
+  investigation of event timing; transfer to these recordings remains unverified.
+
+E5a–E5d describe available approaches, not external standards or adopted runtime
+dependencies. Live documentation and repository branches were consulted; no
+immutable implementation revision has been adopted. Local design proposal:
+begin with a manually reviewed 30–60 second clip, one GPU worker, fixed local
+weights/device, source timestamps, measured runtime and peak VRAM, before scaling.
+Existing P1/ROADMAP evidence covers the project's local highlight-analysis and
+tracking commands; historical checks are not fresh inference validation.
+
 ## SDD, upscaling and highlight requests — 2026-10-25
 
 - **U6 (project requirement):** user request in this conversation, 2026-10-25:
