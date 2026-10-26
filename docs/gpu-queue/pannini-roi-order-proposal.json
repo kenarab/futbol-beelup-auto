@@ -1,5 +1,5 @@
 {
-  "document_type": "unsubmitted_profile_proposal",
+  "document_type": "reviewed_profile_proposal",
   "queue_status": "not_submitted",
   "project": "futbol-beelup-auto",
   "profile": "futbol-pannini-roi-order-v1",
@@ -19,6 +19,6 @@
   "priority": "exploratory",
   "internal_deadline_seconds": 580,
   "dispatcher_termination_grace_seconds": 10,
-  "approval": "U19 owner chooses Pannini and authorizes three-frame order comparison; independent review completed; clean checkout and Nexo profile registration pending.",
-  "gate": "Await separate authorization to close pre-existing archive documentation, then pin current clean HEAD; no queue bypass."
+  "approval": "U19 selected Pannini and authorized three-frame order comparison; U20 authorizes clean checkout and tests. Independent gpt-6-astra review passed after corrections; CPU tests and environment validation passed.",
+  "gate": "Pin final clean HEAD after this commit, register the exact reviewed profile with Nexo, then submit one request. No direct CUDA launch."
 }

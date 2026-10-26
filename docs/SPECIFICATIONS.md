@@ -346,3 +346,17 @@ workflow, not a universal football-model input requirement or proven calibration
   anchoring and three-method comparison are local design decisions.
 
 Scope/gates: docs/specs/pannini-roi-upscale-order.md; all GPU work through Nexo.
+
+## Clean checkout and queued pilot authorization — 2026-10-25
+
+- **U20 (explicit owner authorization):** the user asks whether OpenCV is used
+  and instructs applying the clean checkout needed for the prepared tests. This
+  resolves the pending independent documentary closure question for U4/U5 and
+  authorizes proceeding with the reviewed U19 still-image pilot through Nexo.
+  Historical audits are closed in separate commits; no media/catalog mutation.
+- **Implementation distinction:** prior review frames use OpenCV CPU; the prepared
+  worker applies geometry with Torch CUDA grid_sample and native2xplus CUDA, while
+  OpenCV handles image IO/reference interpolation. CPU assembly/transfers remain.
+
+The bounded spec/resource/profile controls remain unchanged. No direct CUDA
+launch, substitute model or larger video campaign is authorized by this closure.

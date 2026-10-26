@@ -53,3 +53,14 @@ URL: https://192.168.1.99:8870/media/futbol-pannini-roi-order/report.html.
 No change in GPU state is implied by web publication. The question requesting
 separate closure of the earlier two archive audits/source mappings is unanswered
 at this checkpoint; explicit approval is required before that separate work.
+
+## U20 authorization and clean-checkout closure
+
+The owner explicitly instructed applying the clean checkout to run the prepared
+tests. Closed U4 audit/source mapping in2a3185d and U5 partial archive/research
+audit/source mapping in9bef30b; no video/catalog writes or historical decode
+rerun. The pending question above is superseded, not an ongoing permission gate.
+The untracked Nexo-owned monitoring notice is retained; the dispatcher checks
+tracked files only. Freeze the final tracked clean revision while the pilot runs.
+Exact profile JSON/request/status and measured GPU outcome will be saved under
+the task temporary root and external outputs, then reconciled after execution.

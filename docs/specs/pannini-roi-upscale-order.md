@@ -1,6 +1,6 @@
 # Pannini ROI and x2plus operation order
 
-Status: CPU preparation delivered; GPU awaiting separate documentary closure and approved profile,2026-10-25. Owner: @agente_coordinador. U19: owner selects Pannini,
+Status: ready for Nexo profile registration and queued pilot,2026-10-25. Owner: @agente_coordinador. U19: owner selects Pannini,
 wants only a central part of the scene and authorizes several video stills to
 compare framing/upscaling/projection alternatives with documentation references.
 This approves a bounded new still-image GPU pilot through Nexo, not a full video.
@@ -80,3 +80,10 @@ Prepared worker reviewed by Codex gpt-6-astra, corrections resolved, three CPU
 tests and environment/input check passed. Native viewport previews are published
 with explicit no-SR status; seven-file HTTPS verification passed. No GPU request
 is submitted and no profile registered. Owner closure question remains pending.
+
+U20 supersedes the pending closure note: owner authorized clean checkout and
+tests. Historical archive documentation closed independently in2a3185d/9bef30b,
+without media/catalog changes. Pin the final clean HEAD for profile registration;
+freeze tracked files until the queued worker reaches a terminal state. The
+untracked Nexo-owned monitoring notice remains preserved and is outside the
+dispatcher's tracked-clean check. No GPU job has run at this readiness commit.
