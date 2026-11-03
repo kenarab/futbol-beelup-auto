@@ -1,0 +1,43 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "37078942",
+    "date": "2026-10-19",
+    "date_source": "owner_message",
+    "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 19/10 a las 20:00",
+    "beelup_id_source": "local_archive_date_match",
+    "recording": { "available": "partial", "source": "local_archive", "missing": "originals/013.mp4, recording clock 21:05-21:10" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "verbatim": "Ah, no. Fue el 19-10 que jugamos juntos. Ese si lo tengo grabado. Acá los equipos\n\nLlevar remeras ⚪ y ⚫\n\n1. Yimi ⚪\n 2. Solci ⚫\n 3. Pini ⚫\n 4. Fel ⚫\n 5. Gab ⚪\n 6. Nico ⚫\n 7. Nano ⚪\n 8. Pandu ⚪\n 9. Ale 🕷️⚫\n10. Dai ⚪\n\nQue partidos grabados necesitas que te pase los equipos? Sacale el color de los nombres y el encabezado pone blanco o negro. \n\nAyer ganaron ellos por 3 goles, creo, ponele que 10-7\n\nEl 26-10 no recuerdo ahora, igual no está grabado"
+  },
+  "teams": [
+    { "id": "A", "shirt": "white", "label": "Blanco" },
+    { "id": "B", "shirt": "black", "label": "Negro" }
+  ],
+  "players": [
+    { "id": "yimi", "alias": "Yimi", "team": "A", "list_position": 1 },
+    { "id": "solci", "alias": "Solci", "team": "B", "list_position": 2 },
+    { "id": "pini", "alias": "Pini", "team": "B", "list_position": 3 },
+    { "id": "fel", "alias": "Fel", "team": "B", "list_position": 4 },
+    { "id": "gab", "alias": "Gab", "team": "A", "list_position": 5 },
+    { "id": "nico", "alias": "Nico", "team": "B", "list_position": 6 },
+    { "id": "nano", "alias": "Nano", "team": "A", "list_position": 7 },
+    { "id": "pandu", "alias": "Pandu", "team": "A", "list_position": 8 },
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": "B", "list_position": 9 },
+    { "id": "dai", "alias": "Dai", "team": "A", "list_position": 10 }
+  ],
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": {
+    "state": "unknown",
+    "A": null,
+    "B": null,
+    "winner": "B",
+    "source": "owner_message",
+    "source_verbatim": "Ah, jugué 2 partidos seguidos no Nico, seguro que ganasmos.",
+    "team_attribution": "inferred: read as both consecutive matches, owner_player_id's team won"
+  }
+}

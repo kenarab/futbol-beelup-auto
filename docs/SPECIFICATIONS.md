@@ -404,3 +404,17 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   reviews, downloads or services are authorized by this documentary closure.
   Sources are U21 and its result audit/JSON, earlier archive/detector/stop audits,
   current workspace instructions and read-only own queue status at closure.
+
+## Match rosters — 2026-11-03
+
+- **U23 (project requirement):** owner sends team lists per match and asks to keep
+  the message and structured information; states the names are pseudonyms, not
+  personal data. Implemented as docs/specs/match-rosters.md and docs/rosters/,
+  following the HL-001 roster contract. Displays head teams Blanco/Negro without
+  color symbols on names. Files: 37434351 (2026-11-02, owner reports about 10-7,
+  White by inferred attribution); 37078942 (2026-10-19, partial archive, Black won
+  by inferred attribution); 2026-10-26 (no recording, White won per owner); 36427240
+  (2026-10-05, partial teams, owner does not recall them); 36058628 and 35379808
+  (2026-09-28 and 2026-09-14, teams unknown). No score except the first. Validation:
+  the spec's JSON check, 10 players each. Owner as Ale is implied by the owner, not
+  stated outright.

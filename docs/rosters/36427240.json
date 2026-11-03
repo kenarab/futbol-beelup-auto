@@ -1,0 +1,37 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "36427240",
+    "date": "2026-10-05",
+    "date_source": "owner_message_header",
+    "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 5/10 a las 20:00",
+    "date_conflict": "The owner's comment says 'Del 5-11'; the pasted list and the recording say 05/10. Read as 2026-10-05, pending owner confirmation.",
+    "beelup_id_source": "local_archive_date_match",
+    "recording": { "available": true, "source": "local_archive" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "verbatim": "FUCHIBOL ⚽\nLunes 05/10 20hs Distrito Futbol\n\nCancha $110.000\n\n•  Llevar remeras ⚪ y ⚫\n\n1. Nico\n2. Fel\n3. Ale 🕷️\n4. Solci\n5. Marto\n6.charlye\n 7. Gab\n 8. Vicky\n 9. Yimi\n10. Pandu\n\nDel 5-11. No tengo los equipos, pero jugue con charly (no quieren q juguemos en contra porque se pelea conmigo), fel, nico del otro lado, hay que terminar de chequear con el video. Vos vas a poder reconocer a los jugadores con varios partidos, pensas?"
+  },
+  "teams": [
+    { "id": "A", "shirt": null, "label": null, "note": "Owner's team; color unknown" },
+    { "id": "B", "shirt": null, "label": null, "note": "Opposing team; color unknown" }
+  ],
+  "players": [
+    { "id": "nico", "alias": "Nico", "team": "B", "list_position": 1 },
+    { "id": "fel", "alias": "Fel", "team": null, "list_position": 2, "team_note": "Ambiguous in the message: with the owner, or on the other side with Nico" },
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": "A", "list_position": 3 },
+    { "id": "solci", "alias": "Solci", "team": null, "list_position": 4 },
+    { "id": "marto", "alias": "Marto", "team": null, "list_position": 5 },
+    { "id": "charlye", "alias": "charlye", "also_written": ["charly"], "team": "A", "list_position": 6 },
+    { "id": "gab", "alias": "Gab", "team": null, "list_position": 7 },
+    { "id": "vicky", "alias": "Vicky", "team": null, "list_position": 8 },
+    { "id": "yimi", "alias": "Yimi", "team": null, "list_position": 9 },
+    { "id": "pandu", "alias": "Pandu", "team": null, "list_position": 10 }
+  ],
+  "roster_status": "partial_teams_pending_video_review",
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": { "state": "unknown", "A": null, "B": null, "winner": null, "source": null }
+}

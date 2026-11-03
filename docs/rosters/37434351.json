@@ -1,0 +1,44 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "37434351",
+    "date": "2026-11-02",
+    "date_source": "owner_message",
+    "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 2/11 a las 20:00",
+    "beelup_id_source": "owner_link_sent_in_same_session",
+    "recording": { "available": true, "source": "local_archive" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "verbatim": "⚪ y ⚫\n\n 1. Ale 🕷️ ⚫\n 2. Gab ⚫\n 3. Lian ⚪\n 4. Nano ⚫\n 5. Pandu ⚪\n 6. Yimi ⚫\n 7. Nico ⚪\n 8. Marto ⚪\n 9. Larla ⚪\n10. Clari ⚫\n\nPartido del 2-11\n\nSon pseudonimos, no son datos personales"
+  },
+  "teams": [
+    { "id": "A", "shirt": "white", "label": "Blanco" },
+    { "id": "B", "shirt": "black", "label": "Negro" }
+  ],
+  "players": [
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": "B", "list_position": 1 },
+    { "id": "gab", "alias": "Gab", "team": "B", "list_position": 2 },
+    { "id": "lian", "alias": "Lian", "team": "A", "list_position": 3 },
+    { "id": "nano", "alias": "Nano", "team": "B", "list_position": 4 },
+    { "id": "pandu", "alias": "Pandu", "team": "A", "list_position": 5 },
+    { "id": "yimi", "alias": "Yimi", "team": "B", "list_position": 6 },
+    { "id": "nico", "alias": "Nico", "team": "A", "list_position": 7 },
+    { "id": "marto", "alias": "Marto", "team": "A", "list_position": 8 },
+    { "id": "larla", "alias": "Larla", "team": "A", "list_position": 9 },
+    { "id": "clari", "alias": "Clari", "also_written": ["clara"], "team": "B", "list_position": 10 }
+  ],
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": {
+    "state": "provisional",
+    "A": 10,
+    "B": 7,
+    "winner": "A",
+    "approximate": true,
+    "source": "owner_message",
+    "source_verbatim": "Ayer ganaron ellos por 3 goles, creo, ponele que 10-7",
+    "team_attribution": "inferred: 'ellos' is the team opposing owner_player_id"
+  }
+}

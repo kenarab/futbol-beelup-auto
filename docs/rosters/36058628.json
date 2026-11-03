@@ -1,0 +1,36 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "36058628",
+    "date": "2026-09-28",
+    "date_source": "owner_message_header",
+    "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 28/9 a las 20:00",
+    "beelup_id_source": "local_archive_date_match",
+    "recording": { "available": true, "source": "local_archive" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "verbatim": "FUCHIBOL ⚽\nLunes 28/09 20hs Distrito Futbol\n\nCancha $110.000\n\n•  Llevar remeras ⚪ y ⚫\n\n 1. Ale 🕷️\n 2. Solci\n 3. Nano\n 4. Rodri\n 5. Pini\n 6. Vicky \n 7. Nico\n 8. Yimi\n 9. Marto\n10. Pandu\n\n28-9 no hay equipos, ya no me acuerdo"
+  },
+  "teams": [
+    { "id": "A", "shirt": null, "label": null },
+    { "id": "B", "shirt": null, "label": null }
+  ],
+  "players": [
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": null, "list_position": 1 },
+    { "id": "solci", "alias": "Solci", "team": null, "list_position": 2 },
+    { "id": "nano", "alias": "Nano", "team": null, "list_position": 3 },
+    { "id": "rodri", "alias": "Rodri", "team": null, "list_position": 4 },
+    { "id": "pini", "alias": "Pini", "team": null, "list_position": 5 },
+    { "id": "vicky", "alias": "Vicky", "team": null, "list_position": 6 },
+    { "id": "nico", "alias": "Nico", "team": null, "list_position": 7 },
+    { "id": "yimi", "alias": "Yimi", "team": null, "list_position": 8 },
+    { "id": "marto", "alias": "Marto", "team": null, "list_position": 9 },
+    { "id": "pandu", "alias": "Pandu", "team": null, "list_position": 10 }
+  ],
+  "roster_status": "teams_unknown_pending_video_review",
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": { "state": "unknown", "A": null, "B": null, "winner": null, "source": null }
+}

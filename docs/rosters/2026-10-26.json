@@ -1,0 +1,50 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": null,
+    "date": "2026-10-26",
+    "date_source": "owner_message",
+    "recording": { "available": false, "source": "owner_message" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "verbatim": "Llevar remeras ⚪ y ⚫\n\n 1. Gab ⚪\n 2. Yimi ⚪\n 3. Pandu ⚫\n 4.  Lian  ⚫\n 5.  Ale 🕷️ ⚪\n 6. Nano ⚫\n 7. Shibu ⚫\n 8. Nico ⚪\n 9. Dai ⚪\n10. Marto ⚫\n\nLunes 26-10\n\nDe este no tenemos la grabacion. Ganamos los blancos, Nico jugó en primera, yo juego bastante bien pero no saco tanta diferencia como él. Si jugamos juntos es demasiada ventaja"
+  },
+  "teams": [
+    { "id": "A", "shirt": "white", "label": "Blanco" },
+    { "id": "B", "shirt": "black", "label": "Negro" }
+  ],
+  "players": [
+    { "id": "gab", "alias": "Gab", "team": "A", "list_position": 1 },
+    { "id": "yimi", "alias": "Yimi", "team": "A", "list_position": 2 },
+    { "id": "pandu", "alias": "Pandu", "team": "B", "list_position": 3 },
+    { "id": "lian", "alias": "Lian", "team": "B", "list_position": 4 },
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": "A", "list_position": 5 },
+    { "id": "nano", "alias": "Nano", "team": "B", "list_position": 6 },
+    { "id": "shibu", "alias": "Shibu", "team": "B", "list_position": 7 },
+    { "id": "nico", "alias": "Nico", "team": "A", "list_position": 8 },
+    { "id": "dai", "alias": "Dai", "team": "A", "list_position": 9 },
+    { "id": "marto", "alias": "Marto", "team": "B", "list_position": 10 }
+  ],
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": { "state": "unknown", "A": null, "B": null, "winner": "A", "source": "owner_message" },
+  "corrections": [
+    {
+      "received": "2026-11-03",
+      "verbatim": "Ah, no. Fue el 19-10 que jugamos juntos.",
+      "effect": "The commentary in the source message may refer to 2026-10-19; the list here still shows Ale and Nico on the same team."
+    },
+    {
+      "received": "2026-11-03",
+      "verbatim": "El 26-10 no recuerdo ahora, igual no está grabado",
+      "effect": "Withdrew the winner previously parsed from 'Ganamos los blancos'."
+    },
+    {
+      "received": "2026-11-03",
+      "verbatim": "Ah, jugué 2 partidos seguidos no Nico, seguro que ganasmos.",
+      "effect": "Confirmed the list and restored White as winner; score not supplied."
+    }
+  ]
+}

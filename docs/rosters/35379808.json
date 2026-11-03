@@ -1,0 +1,38 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "35379808",
+    "date": "2026-09-14",
+    "date_source": "owner_message_header",
+    "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 14/9 a las 20:00",
+    "beelup_id_source": "local_archive_date_match",
+    "recording": { "available": true, "source": "local_archive", "note": "Source list starts at 20:05 on the recording clock" }
+  },
+  "source_message": {
+    "received": "2026-11-03",
+    "redaction": "A WhatsApp mention after Nito that looks like a real name was replaced with [mention omitted].",
+    "verbatim": "FUCHIBOL ⚽\nLunes 14/09 20hs Distrito Futbol\n\nCancha $110.000\n\n•  Llevar remeras ⚪ y ⚫\n\n1. Solci\n 1. Ale 🕷️\n 2. Yimi\n 3. Nito [mention omitted]\n 4. JB\n 5. Pini\n 6. Nico\n 7. Mar Ina 🌊\n 8. clara\n10.  Marto\n\nSuplente\n\n14/9 sin equipos\n\nNo podemos estar seguros porque a veces empezamos antes, igual los primeros minutos son de peloteo. Solemos jugar hasta 21:10, si no viene gente despues podemos jugar hasta 21:20"
+  },
+  "teams": [
+    { "id": "A", "shirt": null, "label": null },
+    { "id": "B", "shirt": null, "label": null }
+  ],
+  "players": [
+    { "id": "solci", "alias": "Solci", "team": null, "list_position": 1 },
+    { "id": "ale", "alias": "Ale", "marker": "🕷️", "team": null, "list_position": 2 },
+    { "id": "yimi", "alias": "Yimi", "team": null, "list_position": 3 },
+    { "id": "nito", "alias": "Nito", "team": null, "list_position": 4 },
+    { "id": "jb", "alias": "JB", "team": null, "list_position": 5 },
+    { "id": "pini", "alias": "Pini", "team": null, "list_position": 6 },
+    { "id": "nico", "alias": "Nico", "team": null, "list_position": 7 },
+    { "id": "mar-ina", "alias": "Mar Ina", "marker": "🌊", "team": null, "list_position": 8 },
+    { "id": "clari", "alias": "clara", "also_written": ["Clari"], "team": null, "list_position": 9 },
+    { "id": "marto", "alias": "Marto", "team": null, "list_position": 10 }
+  ],
+  "substitutes": [],
+  "roster_status": "teams_unknown_pending_video_review",
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": { "state": "unknown", "A": null, "B": null, "winner": null, "source": null }
+}
