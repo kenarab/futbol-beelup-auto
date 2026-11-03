@@ -11,6 +11,7 @@
 ## Video archiving and local GPU
 
 - Preserve original media, part order, source metadata and hashes. Store video, models and derived artifacts under configured external storage; never commit media, credentials or `.env`.
+- After every download, check parts against the playlist and source timestamps for continuity. Tell the owner about any missing part or gap at once, in the same turn and as the first item, and retry while the source is alive: Beelup sources disappear and cannot be recovered later.
 - Preserve explicit CLI paths and device choices. Separate ingest, analysis and viewing exports.
 - Kickoff detection remains speculative until a bounded pilot measures accuracy, runtime and memory against manual timestamps. Label previous-match end, warm-up and target kickoff separately.
 - Use the local GPU through reproducible command workers; start with one GPU worker and reserve output paths. GPU inference is separate from hosted coding model profiles.

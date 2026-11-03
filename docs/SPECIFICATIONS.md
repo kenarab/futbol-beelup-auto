@@ -418,3 +418,9 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   (2026-09-28 and 2026-09-14, teams unknown). No score except the first. Validation:
   the spec's JSON check, 10 players each. Owner as Ale is implied by the owner, not
   stated outright.
+
+## Archive gap reporting — 2026-11-03
+
+- **U24 (project requirement):** owner requires being told about gaps in a match at
+  the moment they are found, because the source cannot be recovered later. Implemented
+  as a rule in AGENTS.md. Evidence: docs/audits/2026-11-03-match-37434351.md.
