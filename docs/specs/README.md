@@ -37,6 +37,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [Ten-minute benchmark](ten-minute-fisheye-upscaling.md) | Earliest match, nominal 20:20–20:30, GPU codec/model measurements |
 | [Fisheye validation and queue](fisheye-validation-and-queued-comparison.md) | Supersedes the rejected geometry; CPU review then one-hour queued wide/local comparison |
 | [Match rosters](match-rosters.md) | Owner-supplied team lists, verbatim and parsed, under `docs/rosters/` |
+| [HL-002](HL-002-candidates-viewer-and-zoom.md) | Audio review candidates, local match viewer with notes, and play zoom exercise |
 
 ## Review and execution ownership
 

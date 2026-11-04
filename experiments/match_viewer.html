@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuchibol</title>
+<style>
+:root { --bg:#10151a; --panel:#1a2229; --line:#2c3842; --text:#e8edf1; --dim:#93a1ad; --accent:#3ddc84; --cand:#f5b942; --note:#5db0ff; --bad:#ff7b72; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+h1 { font-size:16px; margin:0; }
+select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; max-width:100%; }
+#info { color:var(--dim); }
+#result { font-weight:600; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; padding:16px; align-items:start; }
+@media (max-width:900px) { main { grid-template-columns:1fr; } }
+video { display:block; width:100%; max-height:72vh; background:#000; border-radius:8px; }
+#view { display:block; width:100%; aspect-ratio:16/9; max-height:72vh; background:#000; border-radius:8px; cursor:grab; touch-action:none; }
+#view.drag { cursor:grabbing; }
+#bar { position:relative; height:30px; margin:10px 0 8px; background:var(--panel); border-radius:6px; cursor:pointer; overflow:hidden; }
+#progress { position:absolute; inset:0 auto 0 0; background:#2f4150; pointer-events:none; }
+.mark { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; }
+.mark.candidate { background:var(--cand); opacity:.75; }
+.mark.note { background:var(--note); width:4px; }
+.mark.gol { background:var(--accent); width:5px; }
+.row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+button:hover { border-color:var(--dim); }
+button.on { border-color:var(--accent); color:var(--accent); }
+button.kind { font-weight:600; }
+kbd { color:var(--dim); font:11px ui-monospace,monospace; margin-left:4px; }
+#clock { font-variant-numeric:tabular-nums; margin-right:auto; }
+#clock small { color:var(--dim); }
+#note { flex:1 1 200px; min-width:0; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0; }
+#tabs { display:flex; border-bottom:1px solid var(--line); }
+#tabs button { flex:1; border:0; border-radius:0; background:none; color:var(--dim); padding:10px 4px; }
+#tabs button.on { color:var(--text); box-shadow:inset 0 -2px var(--accent); }
+.pane { max-height:70vh; overflow:auto; padding:6px; }
+.item { display:flex; gap:8px; align-items:center; padding:6px; border-radius:6px; cursor:pointer; }
+.item:hover { background:#232e37; }
+.item.done { opacity:.55; }
+.time { font-variant-numeric:tabular-nums; color:var(--dim); flex:none; }
+.grow { flex:1; min-width:0; overflow-wrap:anywhere; }
+.tag { color:var(--note); font-weight:600; }
+.x { background:none; border:0; color:var(--dim); padding:0 4px; }
+.warn { color:var(--bad); padding:8px 16px; border-bottom:1px solid var(--line); }
+.hint { color:var(--dim); padding:6px; }
+.team { padding:6px; }
+.team h3 { margin:0 0 4px; font-size:13px; }
+.team ul { margin:0; padding:0; list-style:none; }
+.me { color:var(--accent); font-weight:600; }
+#clip { margin-top:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fuchibol</h1>
+  <select id="match" aria-label="Partido"></select>
+  <span id="info"></span>
+  <span id="result"></span>
+</header>
+<div id="warning" class="warn" hidden></div>
+<main>
+  <section>
+    <canvas id="view" title="Arrastrá para mover, rueda para zoom, doble clic para volver"></canvas>
+    <video id="video" controls preload="auto" hidden></video>
+    <div id="bar" title="Saltar"><div id="progress"></div></div>
+    <div class="row" style="margin-bottom:8px">
+      <button id="play">Play</button>
+      <button id="sound">Sonido</button>
+      <select id="mode" aria-label="Vista">
+        <option value="0">Corregida: líneas rectas</option>
+        <option value="1">Corregida: Pannini, más ancha</option>
+        <option value="2">Original fisheye</option>
+      </select>
+      <span id="clock"></span>
+      <button data-seek="-30">−30s</button><button data-seek="-5">−5s</button>
+      <button data-seek="5">+5s</button><button data-seek="30">+30s</button>
+      <button data-rate="1" class="on">1x</button><button data-rate="2">2x</button><button data-rate="4">4x</button>
+      <button id="next">Próximo candidato<kbd>c</kbd></button>
+    </div>
+    <div class="row">
+      <button class="kind" data-kind="gol">Gol<kbd>g</kbd></button>
+      <button class="kind" data-kind="atajada">Atajada<kbd>a</kbd></button>
+      <button class="kind" data-kind="jugada">Jugada<kbd>j</kbd></button>
+      <button class="kind" data-kind="nada">Nada<kbd>n</kbd></button>
+      <input id="note" placeholder="Nota para este momento y Enter" maxlength="2000">
+    </div>
+    <div id="clip" hidden>
+      <h3>Clips con zoom</h3>
+      <div id="clips" class="row"></div>
+    </div>
+  </section>
+  <aside>
+    <div id="tabs">
+      <button data-pane="candidates" class="on">Candidatos</button>
+      <button data-pane="notes">Mis notas</button>
+      <button data-pane="teams">Equipos</button>
+    </div>
+    <div id="candidates" class="pane"></div>
+    <div id="notes" class="pane" hidden></div>
+    <div id="teams" class="pane" hidden></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const video = $('video');
+const LEAD_IN = 10;
+let match = null;
+
+// Virtual camera over the fisheye video. Rectilinear output keeps straight lines straight.
+const DEFAULT_HFOV = [136, 150];
+const MIN_HFOV = 20;
+const view = { mode: 0, yaw: 0, pitch: 0, hfov: DEFAULT_HFOV[0], dirty: true };
+const canvas = $('view');
+const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+const VERTEX = `attribute vec2 p; varying vec2 v; void main() { v = p; gl_Position = vec4(p, 0., 1.); }`;
+const FRAGMENT = `precision highp float;
+varying vec2 v;
+uniform sampler2D tex;
+uniform mat3 basis;
+uniform float scale, aspect, f, k1, k2, circle;
+uniform vec2 center, imageSize;
+uniform int pannini;
+void main() {
+  float x = v.x * scale, y = -v.y * scale / aspect;
+  vec3 ray = vec3(x, y, 1.);
+  if (pannini == 1) {
+    float lon = 2. * atan(x / 2.);
+    ray = vec3(sin(lon), y * (1. + cos(lon)) / 2., cos(lon));
+  }
+  vec3 src = basis * ray;
+  float radial = length(src.xy);
+  float theta = atan(radial, src.z);
+  float t2 = theta * theta;
+  float r = f * theta * (1. + t2 * (k1 + t2 * k2));
+  vec2 px = center + (radial > 1e-6 ? src.xy / radial : vec2(0.)) * r;
+  if (distance(px, center) > circle) { gl_FragColor = vec4(0., 0., 0., 1.); return; }
+  gl_FragColor = texture2D(tex, px / imageSize);
+}`;
+let glLocations = null;
+function setupGl() {
+  if (!gl) return false;
+  const compile = (type, source) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, source);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.linkProgram(program);
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, 'p');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [name, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+                               [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) {
+    gl.texParameteri(gl.TEXTURE_2D, name, value);
+  }
+  glLocations = Object.fromEntries(['basis', 'scale', 'aspect', 'f', 'k1', 'k2', 'circle', 'center', 'imageSize', 'pannini']
+    .map(name => [name, gl.getUniformLocation(program, name)]));
+  return true;
+}
+const glReady = setupGl();
+
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const columns = m => [0, 1, 2].map(c => [m[0][c], m[1][c], m[2][c]]);
+function matMul(a, b) { // column arrays
+  return b.map(col => [0, 1, 2].map(i => a[0][i] * col[0] + a[1][i] * col[1] + a[2][i] * col[2]));
+}
+function resetView() {
+  const [right, down, forward] = columns(match.lens.level_basis_columns);
+  const target = columns(match.lens.view_basis_columns)[2];
+  view.pitch = Math.atan2(dot3(target, down), dot3(target, forward));
+  view.yaw = 0;
+  view.hfov = DEFAULT_HFOV[view.mode] ?? DEFAULT_HFOV[0];
+  view.dirty = true;
+}
+function draw() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.round(rect.width * dpr), height = Math.round(rect.height * dpr);
+  if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  gl.viewport(0, 0, width, height);
+  const { cx, cy, f, k1, k2 } = match.lens.params;
+  const half = view.hfov * Math.PI / 360;
+  const pannini = view.mode === 1;
+  const [cy2, sy] = [Math.cos(view.yaw), Math.sin(view.yaw)];
+  const [cp, sp] = [Math.cos(view.pitch), Math.sin(view.pitch)];
+  const yaw = [[cy2, 0, -sy], [0, 1, 0], [sy, 0, cy2]];
+  const tilt = [[1, 0, 0], [0, cp, -sp], [0, sp, cp]];
+  const basis = matMul(matMul(columns(match.lens.level_basis_columns), yaw), tilt);
+  gl.uniformMatrix3fv(glLocations.basis, false, new Float32Array(basis.flat()));
+  gl.uniform1f(glLocations.scale, pannini ? 2 * Math.tan(half / 2) : Math.tan(half));
+  gl.uniform1f(glLocations.aspect, width / height);
+  gl.uniform1f(glLocations.f, f);
+  gl.uniform1f(glLocations.k1, k1);
+  gl.uniform1f(glLocations.k2, k2);
+  gl.uniform1f(glLocations.circle, match.lens.circle_radius ?? 505);
+  gl.uniform2f(glLocations.center, cx, cy);
+  gl.uniform2f(glLocations.imageSize, match.lens.image_size[0], match.lens.image_size[1]);
+  gl.uniform1i(glLocations.pannini, pannini ? 1 : 0);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+let uploadedTime = -1;
+function renderLoop() {
+  requestAnimationFrame(renderLoop);
+  if (!glReady || !match?.lens || view.mode === 2 || canvas.hidden) return;
+  const fresh = video.readyState >= 2 && video.currentTime !== uploadedTime;
+  if (fresh) {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    uploadedTime = video.currentTime;
+  }
+  if (fresh || view.dirty) {
+    if (uploadedTime >= 0) draw();
+    view.dirty = false;
+  }
+}
+function setMode(mode) {
+  view.mode = glReady && match?.lens ? mode : 2;
+  $('mode').value = String(view.mode);
+  canvas.hidden = view.mode === 2;
+  video.hidden = view.mode !== 2;
+  if (view.mode !== 2) resetView();
+}
+let dragStart = null, dragged = false;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  dragStart = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch };
+  dragged = false;
+  canvas.classList.add('drag');
+});
+canvas.addEventListener('pointermove', e => {
+  if (!dragStart) return;
+  const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+  const radiansPerPixel = (view.hfov * Math.PI / 180) / canvas.clientWidth;
+  view.yaw = dragStart.yaw - dx * radiansPerPixel;
+  view.pitch = Math.max(-.2, Math.min(1.5, dragStart.pitch - dy * radiansPerPixel));
+  view.dirty = true;
+});
+canvas.addEventListener('pointerup', () => {
+  dragStart = null;
+  canvas.classList.remove('drag');
+  if (!dragged) video.paused ? video.play() : video.pause();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  view.hfov = Math.max(MIN_HFOV, Math.min(DEFAULT_HFOV[view.mode] + 12, view.hfov * Math.exp(e.deltaY * .001)));
+  view.dirty = true;
+}, { passive: false });
+canvas.addEventListener('dblclick', resetView);
+$('mode').onchange = e => setMode(+e.target.value);
+$('play').onclick = () => { video.paused ? video.play() : video.pause(); };
+$('sound').onclick = e => { video.muted = !video.muted; e.target.textContent = video.muted ? 'Sin sonido' : 'Sonido'; };
+for (const type of ['play', 'pause']) video.addEventListener(type, () => { $('play').textContent = video.paused ? 'Play' : 'Pausa'; });
+requestAnimationFrame(renderLoop);
+
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function clockAt(s) {
+  if (!match?.recording_start) return '';
+  const d = new Date(new Date(match.recording_start).getTime() + s * 1000);
+  return d.toTimeString().slice(0, 8);
+}
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+async function api(path, options) {
+  const r = await fetch(path, options);
+  if (!r.ok) throw new Error(`${r.status} ${path}`);
+  return r.json();
+}
+function seek(s) { video.currentTime = Math.max(0, s); video.play().catch(() => {}); }
+
+function reviewed(c) { return match.notes.some(n => n.candidate_seconds === c.source_seconds); }
+
+function renderBar() {
+  const bar = $('bar');
+  bar.querySelectorAll('.mark').forEach(m => m.remove());
+  const d = video.duration;
+  if (!d) return;
+  const add = (s, cls, title) => {
+    const m = el('div', `mark ${cls}`);
+    m.style.left = `${100 * s / d}%`;
+    m.title = title;
+    bar.append(m);
+  };
+  match.candidates.forEach(c => add(c.source_seconds, 'candidate', `Candidato ${fmt(c.source_seconds)}`));
+  match.notes.forEach(n => add(n.source_seconds, n.kind === 'gol' ? 'note gol' : 'note', `${n.kind} ${fmt(n.source_seconds)}`));
+}
+
+function renderCandidates() {
+  const pane = $('candidates');
+  pane.replaceChildren(el('div', 'hint', `Sin verificar: picos de audio, no eventos. Revisados ${match.candidates.filter(reviewed).length} de ${match.candidates.length}.`));
+  if (!match.candidates.length) pane.firstChild.textContent = 'Sin candidatos para este partido.';
+  match.candidates.forEach(c => {
+    const row = el('div', `item${reviewed(c) ? ' done' : ''}`);
+    row.append(el('span', 'time', fmt(c.source_seconds)), el('span', 'time', clockAt(c.source_seconds)),
+               el('span', 'grow', `+${c.excess_db.toFixed(1)} dB`));
+    const mark = match.notes.find(n => n.candidate_seconds === c.source_seconds);
+    if (mark) row.append(el('span', 'tag', mark.kind));
+    row.onclick = () => { current = c; seek(c.source_seconds - LEAD_IN); };
+    pane.append(row);
+  });
+}
+
+function renderNotes() {
+  const pane = $('notes');
+  pane.replaceChildren();
+  const notes = [...match.notes].sort((a, b) => a.source_seconds - b.source_seconds);
+  if (!notes.length) pane.append(el('div', 'hint', 'Todavía no hay notas.'));
+  const goals = notes.filter(n => n.kind === 'gol').length;
+  if (goals) pane.append(el('div', 'hint', `${goals} goles marcados. No es un resultado confirmado.`));
+  notes.forEach(n => {
+    const row = el('div', 'item');
+    row.append(el('span', 'time', fmt(n.source_seconds)), el('span', 'tag', n.kind), el('span', 'grow', n.text));
+    const x = el('button', 'x', '×');
+    x.title = 'Borrar';
+    x.onclick = async e => {
+      e.stopPropagation();
+      await api(`/api/match/${match.id}/notes/${n.id}`, { method: 'DELETE' });
+      match.notes = match.notes.filter(o => o.id !== n.id);
+      renderAll();
+    };
+    row.append(x);
+    row.onclick = () => seek(n.source_seconds - 3);
+    pane.append(row);
+  });
+}
+
+function renderTeams() {
+  const pane = $('teams');
+  pane.replaceChildren();
+  const roster = match.roster;
+  if (!roster) { pane.append(el('div', 'hint', 'Sin lista para este partido.')); return; }
+  const group = (title, players) => {
+    if (!players.length) return;
+    const box = el('div', 'team');
+    box.append(el('h3', '', title));
+    const ul = el('ul');
+    players.forEach(p => ul.append(el('li', p.id === roster.owner_player_id ? 'me' : '', [p.alias, p.marker].filter(Boolean).join(' '))));
+    box.append(ul);
+    pane.append(box);
+  };
+  roster.teams.forEach(t => group(t.label || (t.note || `Equipo ${t.id}`), roster.players.filter(p => p.team === t.id)));
+  group('Sin asignar', roster.players.filter(p => !p.team));
+}
+
+function renderHeader() {
+  $('info').textContent = [match.venue, match.recording_start && `inicio ${clockAt(0)}`].filter(Boolean).join(' · ');
+  const result = match.roster?.reported_result;
+  const name = id => match.roster.teams.find(t => t.id === id)?.label || id;
+  let text = '';
+  if (result?.A !== null && result?.A !== undefined) text = `Informado: ${name('A')} ${result.approximate ? '~' : ''}${result.A} - ${result.B} ${name('B')}`;
+  else if (result?.winner) text = `Informado: ganó ${name(result.winner)}`;
+  $('result').textContent = text;
+  const warning = $('warning');
+  warning.hidden = !match.missing.length && match.playable;
+  warning.textContent = !match.playable
+    ? `Video sin armar. Falta: ${match.missing.map(m => m.recording_local_interval).join(', ') || 'archivo combinado'}.`
+    : `Hueco en el video: ${match.missing.map(m => m.recording_local_interval).join(', ')}.`;
+  const clip = $('clips');
+  clip.replaceChildren();
+  $('clip').hidden = !match.clips.length;
+  match.clips.forEach(name => {
+    const b = el('button', '', name);
+    b.onclick = () => {
+      setMode(2); // clips are already projected
+      video.src = `/media/clip/${match.id}/${encodeURIComponent(name)}`;
+      video.play().catch(() => {});
+    };
+    clip.append(b);
+  });
+  if (match.clips.length) {
+    const back = el('button', '', 'Partido completo');
+    back.onclick = () => { video.src = `/media/match/${match.id}`; setMode(0); };
+    clip.append(back);
+  }
+}
+
+function renderAll() { renderCandidates(); renderNotes(); renderTeams(); renderBar(); }
+
+let current = null;
+async function addNote(kind, text = '') {
+  if (!match?.playable) return;
+  const body = { source_seconds: video.currentTime, kind, text };
+  if (current && kind !== 'nota') body.candidate_seconds = current.source_seconds;
+  const note = await api(`/api/match/${match.id}/notes`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  match.notes.push(note);
+  renderAll();
+}
+function nextCandidate() {
+  const c = match.candidates.find(x => !reviewed(x) && x.source_seconds - LEAD_IN > video.currentTime)
+    || match.candidates.find(x => !reviewed(x));
+  if (c) { current = c; seek(c.source_seconds - LEAD_IN); }
+}
+
+async function load(id) {
+  match = await api(`/api/match/${id}`);
+  current = null;
+  video.removeAttribute('src');
+  if (match.playable) video.src = `/media/match/${id}`;
+  else video.load();
+  uploadedTime = -1;
+  setMode(view.mode);
+  renderHeader();
+  renderAll();
+}
+
+video.addEventListener('loadedmetadata', renderBar);
+video.addEventListener('timeupdate', () => {
+  const d = video.duration || 1;
+  $('progress').style.width = `${100 * video.currentTime / d}%`;
+  $('clock').replaceChildren(document.createTextNode(`${fmt(video.currentTime)} / ${fmt(d)} `), el('small', '', clockAt(video.currentTime)));
+});
+$('bar').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (video.duration) video.currentTime = video.duration * (e.clientX - r.left) / r.width;
+};
+document.querySelectorAll('[data-seek]').forEach(b => { b.onclick = () => { video.currentTime += +b.dataset.seek; }; });
+document.querySelectorAll('[data-rate]').forEach(b => {
+  b.onclick = () => {
+    video.playbackRate = +b.dataset.rate;
+    document.querySelectorAll('[data-rate]').forEach(o => o.classList.toggle('on', o === b));
+  };
+});
+document.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => addNote(b.dataset.kind); });
+$('next').onclick = nextCandidate;
+$('match').onchange = e => load(e.target.value);
+$('tabs').onclick = e => {
+  const name = e.target.dataset.pane;
+  if (!name) return;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b === e.target));
+  ['candidates', 'notes', 'teams'].forEach(p => { $(p).hidden = p !== name; });
+};
+$('note').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.value.trim()) { addNote('nota', e.target.value); e.target.value = ''; }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const kinds = { g: 'gol', a: 'atajada', j: 'jugada', n: 'nada' };
+  if (kinds[e.key]) addNote(kinds[e.key]);
+  else if (e.key === 'c') nextCandidate();
+  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); video.paused ? video.play() : video.pause(); }
+  else if (e.key === 'ArrowLeft' && e.target !== video) video.currentTime -= 5;
+  else if (e.key === 'ArrowRight' && e.target !== video) video.currentTime += 5;
+});
+
+(async () => {
+  const matches = await api('/api/matches');
+  matches.forEach(m => {
+    const o = el('option', '', `${m.date || '?'} · ${m.id}${m.playable ? '' : ' (incompleto)'}`);
+    o.value = m.id;
+    $('match').append(o);
+  });
+  const first = matches.find(m => m.playable) || matches[0];
+  if (first) { $('match').value = first.id; load(first.id); }
+})();
+</script>
+</body>
+</html>

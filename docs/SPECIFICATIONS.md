@@ -424,3 +424,13 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
 - **U24 (project requirement):** owner requires being told about gaps in a match at
   the moment they are found, because the source cannot be recovered later. Implemented
   as a rule in AGENTS.md. Evidence: docs/audits/2026-11-03-match-37434351.md.
+
+## Review candidates, viewer and play zoom — 2026-11-03
+
+- **U25 (project requirement):** owner asks for semi-automatic high-impact candidates, a
+  Beelup-like interface for matches, machine notes and manual notes, and an exercise that
+  zooms on the play, zooms out on long passes and upscales after the zoom. Implemented as
+  docs/specs/HL-002-candidates-viewer-and-zoom.md. Evidence:
+  docs/audits/2026-11-03-candidates-viewer-zoom.md. x2plus remains unrun, pending owner
+  review of the camera path and a Nexo profile. Local design decisions: audio first, motion
+  heuristic on CPU, viewer on localhost.

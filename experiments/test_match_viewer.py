@@ -1,0 +1,102 @@
+import http.client
+import json
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import audio_candidates
+import match_viewer
+
+
+class PickCandidates(unittest.TestCase):
+    def test_finds_spaced_peaks_and_skips_edges(self):
+        energy = np.full(2000, -40.0)
+        energy[:2] = 0
+        energy[500:510] = -10
+        energy[1500:1510] = -5
+        found = audio_candidates.pick_candidates(energy, .5, 3, 60, 25, 10)
+        seconds = [c['source_seconds'] for c in found if c['excess_db'] > 5]
+        self.assertEqual(len(seconds), 2)
+        self.assertTrue(250 <= seconds[0] <= 256 and 750 <= seconds[1] <= 756)
+
+
+class Viewer(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.match = root / 'matches' / '123456'
+        self.match.mkdir(parents=True)
+        (self.match / 'match.mp4').write_bytes(bytes(range(100)))
+        (root / 'matches' / 'not-a-match').mkdir()
+        rosters = root / 'rosters'
+        rosters.mkdir()
+        self.server = match_viewer.make_server(root, rosters, '127.0.0.1', 0)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def request(self, method, path, body=None, headers=None):
+        connection = http.client.HTTPConnection('127.0.0.1', self.server.server_address[1])
+        connection.request(method, path, body, headers or {})
+        response = connection.getresponse()
+        data = response.read()
+        connection.close()
+        return response, data
+
+    def post(self, value):
+        return self.request('POST', '/api/match/123456/notes', json.dumps(value),
+                            {'Content-Type': 'application/json'})
+
+    def test_range_requests(self):
+        response, data = self.request('GET', '/media/match/123456', headers={'Range': 'bytes=10-19'})
+        self.assertEqual((response.status, data), (206, bytes(range(10, 20))))
+        self.assertEqual(response.getheader('Content-Range'), 'bytes 10-19/100')
+        response, data = self.request('GET', '/media/match/123456', headers={'Range': 'bytes=-5'})
+        self.assertEqual((response.status, data), (206, bytes(range(95, 100))))
+        response, _ = self.request('GET', '/media/match/123456', headers={'Range': 'bytes=200-'})
+        self.assertEqual(response.status, 416)
+
+    def test_note_round_trip_and_delete(self):
+        response, data = self.post({'source_seconds': 12.5, 'kind': 'gol', 'text': ' <b>golazo</b> ',
+                                    'candidate_seconds': 20})
+        self.assertEqual(response.status, 201)
+        note = json.loads(data)
+        self.assertEqual(note['text'], '<b>golazo</b>')
+        _, data = self.request('GET', '/api/match/123456')
+        self.assertEqual(json.loads(data)['notes'], [note])
+        self.assertEqual(json.loads((self.match / 'notes.json').read_text())['notes'], [note])
+        response, _ = self.request('DELETE', f"/api/match/123456/notes/{note['id']}")
+        self.assertEqual(response.status, 200)
+        self.assertEqual(json.loads((self.match / 'notes.json').read_text())['notes'], [])
+
+    def test_rejects_invalid_notes(self):
+        for bad in ({'source_seconds': -1, 'kind': 'gol'}, {'source_seconds': 1, 'kind': 'x'},
+                    {'source_seconds': True, 'kind': 'gol'}, {'source_seconds': 1, 'kind': 'gol', 'text': 3}):
+            self.assertEqual(self.post(bad)[0].status, 400)
+        self.assertFalse((self.match / 'notes.json').exists())
+
+    def test_rejects_foreign_requests_and_traversal(self):
+        headers = {'Host': 'evil.example'}
+        self.assertEqual(self.request('GET', '/api/matches', headers=headers)[0].status, 403)
+        cross = {'Content-Type': 'application/json', 'Sec-Fetch-Site': 'cross-site'}
+        response, _ = self.request('POST', '/api/match/123456/notes', '{}', cross)
+        self.assertEqual(response.status, 403)
+        form = {'Content-Type': 'text/plain'}
+        self.assertEqual(self.request('POST', '/api/match/123456/notes', '{}', form)[0].status, 415)
+        self.assertEqual(self.request('GET', '/media/match/..%2F..%2Fetc')[0].status, 404)
+        self.assertEqual(self.request('GET', '/media/clip/123456/..%2Fx.mp4')[0].status, 404)
+
+    def test_lists_only_real_data_without_crashing_on_foreign_dirs(self):
+        response, data = self.request('GET', '/api/matches')
+        self.assertEqual(response.status, 200)
+        self.assertEqual({m['id'] for m in json.loads(data)}, {'123456', 'not-a-match'})
+
+
+if __name__ == '__main__':
+    unittest.main()
