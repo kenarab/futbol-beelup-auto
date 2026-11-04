@@ -1,0 +1,16 @@
+{
+  "note": "Rough seeds read by eye from a median of 120 frames of match 37434351. They are snapped to the image before fitting. Each line is assumed straight in 3D.",
+  "lines": [
+    {"name": "near-sideline", "snap": "ridge", "search": 10, "seeds": [[14, 444], [100, 520], [200, 585], [300, 628], [400, 658], [500, 680], [600, 700], [700, 708], [800, 705], [900, 692], [965, 674]]},
+    {"name": "left-box-front", "snap": "ridge", "search": 5, "seeds": [[124, 313], [226, 222]]},
+    {"name": "right-box-front", "snap": "ridge", "search": 5, "seeds": [[852, 386], [896, 514]]},
+    {"name": "right-end-line", "snap": "ridge", "search": 6, "seeds": [[926, 520], [936, 600], [942, 678]]},
+    {"name": "far-grass-edge", "snap": "edge", "search": 8, "seeds": [[300, 177], [400, 172], [500, 180], [600, 206], [700, 247], [800, 302], [850, 342]]},
+    {"name": "left-crossbar", "snap": "ridge", "search": 4, "seeds": [[97, 259], [148, 217]]},
+    {"name": "left-post-a", "snap": "ridge", "search": 4, "vertical": true, "seeds": [[97, 262], [107, 292]]},
+    {"name": "left-post-b", "snap": "ridge", "search": 4, "vertical": true, "seeds": [[150, 219], [156, 249]]},
+    {"name": "right-crossbar", "snap": "ridge", "search": 4, "seeds": [[933, 429], [954, 485]]},
+    {"name": "right-post-a", "snap": "ridge", "search": 4, "vertical": true, "seeds": [[953, 489], [930, 511]]},
+    {"name": "right-post-b", "snap": "ridge", "search": 4, "vertical": true, "seeds": [[924, 418], [902, 442]]}
+  ]
+}

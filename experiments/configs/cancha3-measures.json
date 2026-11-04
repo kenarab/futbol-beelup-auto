@@ -1,0 +1,12 @@
+{
+  "source": "Owner's message, 2026-11-04. By eye; a tape measurement of the goals and pitch is pending.",
+  "status": "approximate",
+  "goal_width_m": 2.5,
+  "goal_height_m": 2.0,
+  "pitch_length_m": 30,
+  "pitch_width_m": 12,
+  "camera_height_m": 4,
+  "camera_position": "Owner, 2026-11-04, supersedes the earlier estimate: toward the right, about 60% of the pitch to its left and 40% to its right; aimed toward the left side.",
+  "camera_along_pitch_from_left": 0.6,
+  "camera_height_note": "Owner by eye, 2026-11-04, supersedes the first estimate of 2 m."
+}

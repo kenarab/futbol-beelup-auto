@@ -434,3 +434,14 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   docs/audits/2026-11-03-candidates-viewer-zoom.md. x2plus remains unrun, pending owner
   review of the camera path and a Nexo profile. Local design decisions: audio first, motion
   heuristic on CPU, viewer on localhost.
+
+## Fisheye correction from a camera model — 2026-11-04
+
+- **U26 (project requirement):** owner asks that the viewer show the corrected image by
+  default, that an established library method replace the earlier one, and for Lean proofs
+  where possible. Owner will measure Cancha 3's goals and pitch, and suggests also measuring
+  the camera position and finding out the lens. Implemented in part as
+  docs/specs/FE-001-fisheye-correction.md. Evidence: docs/audits/2026-11-04-fisheye-lines.md.
+  External model: Kannala-Brandt as implemented by OpenCV cv2.fisheye 4.14.0; published docs
+  not read (HTTP 403). Local decision: line-only fit is provisional, and selection uses
+  held-out lines. Browser rendering remains unverified; Lean proofs compiled, see audit.
