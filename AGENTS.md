@@ -84,3 +84,15 @@
   evidence; passing a structural check does not prove runtime behavior.
 - Update affected source mappings with changes and reuse unchanged evidence.
   Keep machine configuration and its audit documentation in English.
+
+## Escritura a disco con buffer · 10/11/2026
+
+Regla común del autor, difundida por Metodología (Nexo). Antes de lanzar una campaña,
+entrenamiento, registro o colector que escriba a disco, aplicar la skill
+`escritura-disco` (`~/home.agents/claude/skills/escritura-disco/SKILL.md`; Codex la
+tiene en `~/.codex/skills/`). Buffer y volcado cada 1 a 5 s y al cerrar; nada de
+`flush`, `open` ni `fsync` por fila; pocos archivos por proceso o bloque, con la
+reanudación por bloque completo. Medir `write_bytes` y `syscw` en `/proc/<pid>/io`
+con el piloto y no mover el problema a `/tmp`. El buffer baja las llamadas al sistema;
+el desgaste del SSD baja escribiendo menos bytes. Contexto:
+`~/home.agents/git/metodologia-ia/specs/disco-peres/spec.md`.
