@@ -1,0 +1,121 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "37966912",
+    "date": "2026-11-16",
+    "date_source": "publisher_metadata",
+    "date_corroboration": "Page title and inicio_video agree: Lunes 16/11 a las 20:00",
+    "recording": {
+      "available": true,
+      "source": "local_archive"
+    }
+  },
+  "source_message": {
+    "received": "2026-11-17",
+    "verbatim": "Bajas este partido a la base??\n\nhttps://beelup.com/player.php?id=37966912\n\n⚪ Equipo blanco\n1.⁠ ⁠Nico\n2.⁠ ⁠Ale 🕷️\n3.⁠ ⁠Dai\n4.⁠ ⁠Solcis\n5.⁠ ⁠Lian 🌀\n\n⚫ Equipo negro\n1.⁠ ⁠Pini\n2.⁠ ⁠Marto\n3.⁠ ⁠Nano\n4.⁠ ⁠Fel\n5.⁠ ⁠Javi\n\nEsos fueron los equipos aunque los blancos teniamos distintos colores, hay un azul claro que se confundia con azul oscuro de negro"
+  },
+  "teams": [
+    {
+      "id": "A",
+      "shirt": "white",
+      "label": "Blanco"
+    },
+    {
+      "id": "B",
+      "shirt": "black",
+      "label": "Negro"
+    }
+  ],
+  "players": [
+    {
+      "id": "nico",
+      "alias": "Nico",
+      "team": "A",
+      "list_position": 1,
+      "team_list_position": 1
+    },
+    {
+      "id": "ale",
+      "alias": "Ale",
+      "team": "A",
+      "list_position": 2,
+      "team_list_position": 2,
+      "marker": "🕷️"
+    },
+    {
+      "id": "dai",
+      "alias": "Dai",
+      "team": "A",
+      "list_position": 3,
+      "team_list_position": 3
+    },
+    {
+      "id": "solcis",
+      "alias": "Solcis",
+      "team": "A",
+      "list_position": 4,
+      "team_list_position": 4
+    },
+    {
+      "id": "lian",
+      "alias": "Lian",
+      "team": "A",
+      "list_position": 5,
+      "team_list_position": 5,
+      "marker": "🌀"
+    },
+    {
+      "id": "pini",
+      "alias": "Pini",
+      "team": "B",
+      "list_position": 6,
+      "team_list_position": 1
+    },
+    {
+      "id": "marto",
+      "alias": "Marto",
+      "team": "B",
+      "list_position": 7,
+      "team_list_position": 2
+    },
+    {
+      "id": "nano",
+      "alias": "Nano",
+      "team": "B",
+      "list_position": 8,
+      "team_list_position": 3
+    },
+    {
+      "id": "fel",
+      "alias": "Fel",
+      "team": "B",
+      "list_position": 9,
+      "team_list_position": 4
+    },
+    {
+      "id": "javi",
+      "alias": "Javi",
+      "team": "B",
+      "list_position": 10,
+      "team_list_position": 5
+    }
+  ],
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": {
+    "state": "unknown",
+    "A": null,
+    "B": null,
+    "winner": null
+  },
+  "appearance_notes": {
+    "source": "owner_message",
+    "team_labels_are_membership_not_actual_jersey_color": true,
+    "white_team_shirts": "Different colors, including light blue",
+    "cross_team_color_ambiguity": "Light blue on white team can be confused with dark blue on black team",
+    "visual_identification_status": "unverified",
+    "owner_team": "A",
+    "owner_team_source": "Owner says 'los blancos teniamos'; does not identify any visible player"
+  }
+}

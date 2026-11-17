@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-17",
+  "input_revision": "84b763c1acfa4390950941cd6fb5e52e35f65c7e",
+  "fetch": {
+    "remote": "origin",
+    "authorized_url": "git@github.com:kenarab/futbol-beelup-auto.git",
+    "result": "exit0",
+    "fetch_head_mtime_utc": "2026-11-17T15:33:24.294023+00:00",
+    "local_ahead": 31,
+    "local_behind": 0,
+    "pull_merge_rebase_performed": false
+  },
+  "source_url": "https://beelup.com/player.php?id=37966912",
+  "source_metadata": {
+    "source_url": "https://beelup.com/player.php?id=37966912",
+    "title": "DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 16/11 a las 20:00",
+    "og_description": "DISTRITO FUTBOL RACKET / Cancha 3",
+    "inicio_video_date": "2026-11-16",
+    "date": "2026-11-16",
+    "venue": "DISTRITO FUTBOL RACKET / Cancha 3"
+  },
+  "page_sha256": "034a934b8bf46693f8d9475ef1c5e95ae8e1e27d7d94a83c534781b36dfa28ee",
+  "playlist_sha256": "2659b12fc49d129e41f4fefc290daa7f50d218de5374fd08cd9b1c094c040c74",
+  "task_worker_sha256": "68ee8a6622e8e2f0f21c0ed692c6d74033c4a11069bd4ba19647ef08be2b3263",
+  "task_worker": "/home/alephbet/home.codex/tmp/archive-37966912-20261117/archive.py",
+  "archive": "/home/alephbet/home.codex/data/futbol-data/matches/37966912",
+  "parts": 16,
+  "missing_parts": [],
+  "recording_clock_start": "2026-11-16T20:00:00",
+  "recording_clock_end": "2026-11-16T21:20:00",
+  "playlist_segments": 2416,
+  "playlist_duration_seconds": 4802.43,
+  "combined_duration_seconds": 4802.432,
+  "duration_difference_seconds": 0.001999999999497959,
+  "video": {
+    "codec": "h264",
+    "width": 1024,
+    "height": 1024
+  },
+  "audio_codec": "aac",
+  "catalog_row": {
+    "beelup_id": "37966912",
+    "camera": "",
+    "date": "2026-11-16",
+    "venue": "DISTRITO FUTBOL RACKET / Cancha 3",
+    "source_url": "https://beelup.com/player.php?id=37966912",
+    "media_path": "/home/alephbet/home.agents/data/futbol-data/matches/37966912/match.mp4",
+    "duration_seconds": "4802.432"
+  },
+  "roster_sha256": "13e27902bce11328f1d9737d47489a303c3f156eac9b2fbb6129b740af0bb6f4",
+  "total_preserved_bytes": 1308190629,
+  "preservation": {
+    "status": "complete",
+    "parts": 16,
+    "files": [
+      {
+        "file": "originals/000.mp4",
+        "sha256": "49361f848a7c51a397145a30d7776e55a65ee269966f1866219c015fc689c0c8",
+        "bytes": 40899729
+      },
+      {
+        "file": "originals/001.mp4",
+        "sha256": "76b711f0919bfb7ad82890bab0e654576191ca25b671bfcc5374c75d740cdaf6",
+        "bytes": 40887308
+      },
+      {
+        "file": "originals/002.mp4",
+        "sha256": "8c4c8eb25b86f6b6f8b4e1eafa511d4fdc87737ce50971ec9c66d5b4434244de",
+        "bytes": 40876856
+      },
+      {
+        "file": "originals/003.mp4",
+        "sha256": "1339b9c55e672754a9e6cc9e004d86b5b725ae2422b8a90ea9e709be7b09e0e0",
+        "bytes": 40889898
+      },
+      {
+        "file": "originals/004.mp4",
+        "sha256": "36ff900a55c39a4d955857473c27fd94b972a8207de9c243cf1c064963b81531",
+        "bytes": 40902361
+      },
+      {
+        "file": "originals/005.mp4",
+        "sha256": "fd0739544b6a2f70d2eb94c5a804e955e5e7fcb5674e399192f260f7e932cecf",
+        "bytes": 40915485
+      },
+      {
+        "file": "originals/006.mp4",
+        "sha256": "6a00f09d72aa648ece8bcae5568ceb9c635c0c47cb64f93467dca7006539d9d7",
+        "bytes": 40893238
+      },
+      {
+        "file": "originals/007.mp4",
+        "sha256": "c506564b7435ede4f80e12e2ddd33cac6a4f6112f3643a0f9a9f57966de7e7ca",
+        "bytes": 40908964
+      },
+      {
+        "file": "originals/008.mp4",
+        "sha256": "971ae546443a595d3e1670c33bb73b6413e43caa3f8293849554af09bb786250",
+        "bytes": 40904932
+      },
+      {
+        "file": "originals/009.mp4",
+        "sha256": "b0a48551c96580aa3c0cb7c093a7be2fca761850cbc23d5eea3519759be22c47",
+        "bytes": 40921133
+      },
+      {
+        "file": "originals/010.mp4",
+        "sha256": "6ced0c39d9b0df6d60ed02d920ef80971d6a1f37d78cef3c362cb58c8436928c",
+        "bytes": 40904244
+      },
+      {
+        "file": "originals/011.mp4",
+        "sha256": "39505e117220970126a6bca59a65a6f8fca10d5e4b60fa3df3dd5be4ff200ada",
+        "bytes": 40949066
+      },
+      {
+        "file": "originals/012.mp4",
+        "sha256": "25885054a3d8a098525928da8a995b5011917ba9e221ded01ae0182d89f77cd5",
+        "bytes": 40914669
+      },
+      {
+        "file": "originals/013.mp4",
+        "sha256": "aafe9e710daec77571a790affa44c3891263f774078321b5d3dd60c73e24f74c",
+        "bytes": 40918368
+      },
+      {
+        "file": "originals/014.mp4",
+        "sha256": "7caa9762a1335d0eb722fb01b27fec70cfe52348a21e9872e9dd6b193fb095fb",
+        "bytes": 40923932
+      },
+      {
+        "file": "originals/015.mp4",
+        "sha256": "63edf1c0e150f3305b294ce431baa0ca2df9413679f15544bcca547ebd72b8fb",
+        "bytes": 40920909
+      },
+      {
+        "file": "match.mp4",
+        "sha256": "403856f219c784b4278f106a19f39c6337517b8e593ce73cb77d73a3faf08c6d",
+        "bytes": 653659537
+      }
+    ],
+    "full_decode": {
+      "exit_code": 0,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-v",
+        "error",
+        "-xerror",
+        "-threads",
+        "2",
+        "-filter_threads",
+        "2",
+        "-i",
+        "/home/alephbet/home.codex/tmp/archive-37966912-20261117/match.partial.mp4",
+        "-map",
+        "0:v:0",
+        "-map",
+        "0:a:0?",
+        "-fps_mode",
+        "passthrough",
+        "-enc_time_base",
+        "demux",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    "source_metadata": {
+      "title": "DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 16/11 a las 20:00",
+      "og_description": "DISTRITO FUTBOL RACKET / Cancha 3",
+      "inicio_video_date": "2026-11-16",
+      "date": "2026-11-16",
+      "venue": "DISTRITO FUTBOL RACKET / Cancha 3"
+    },
+    "source_continuity": "No filename boundaries or playlist offset gaps",
+    "io_before": {
+      "syscw": 12,
+      "write_bytes": 1015808
+    },
+    "io_after": {
+      "syscw": 5270,
+      "write_bytes": 1309417472
+    },
+    "elapsed_seconds": 206.22097168699838
+  },
+  "io_sample": {
+    "utc": "2026-11-17T15:39:02.663705+00:00",
+    "pid": "1979073",
+    "io": "rchar: 2637156031\nwchar: 1961414147\nsyscr: 213239\nsyscw: 5269\nread_bytes: 53321728\nwrite_bytes: 1309413376\ncancelled_write_bytes: 4096\n"
+  },
+  "decode_log_bytes": 0,
+  "validation": "16 original files, contiguous source filename clocks and playlist offsets, per-part duration probes,17 SHA256 records, full combined video/audio decode exit0, own catalog/roster checks"
+}

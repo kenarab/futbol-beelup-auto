@@ -445,3 +445,23 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   External model: Kannala-Brandt as implemented by OpenCV cv2.fisheye 4.14.0; published docs
   not read (HTTP 403). Local decision: line-only fit is provisional, and selection uses
   held-out lines. Browser rendering remains unverified; Lean proofs compiled, see audit.
+
+## Match 37966912 preservation and teams — 2026-11-17
+
+- **Owner request, 2026-11-17:** archive player37966912 to the existing base,
+  with all parts preserved; owner allows several days and emphasizes no missing
+  video. Team pseudonyms and blue-shirt ambiguity are recorded verbatim in
+  docs/rosters/37966912.json. Spec: docs/specs/archive-37966912.md.
+- **Publisher evidence, retrieved 2026-11-17:** player title, inicio_video and
+  og:description agree on2026-11-16,20:00,DISTRITO FUTBOL RACKET / Cancha3;
+  playlist lists16 originals, source clock20:00–21:20 with contiguous offsets.
+  Saved original page/playlist and hashes establish the evidence; recording
+  clock is not confirmed kickoff.
+- **Implementation references:** existing cli.original_urls/playlist_url/probe,
+  catalog.FIELDS/parse_page_metadata, and docs/specs/match-rosters.md at input
+  revision84b763c. Local task worker preserves the same original stream and
+  concat method while honoring overriding TMP and escritura-disco buffer rules.
+  No jersey-color classifier, visual player identification or score is asserted.
+- **Workspace rules:** user daily-fetch instruction2026-10-29 and disk-buffer
+  instruction2026-11-10, implemented by fetched origin and bounded archive writes.
+  Exact fetch result, revisions, IO counters and runtime checks in the task audit.
