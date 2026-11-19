@@ -14,10 +14,13 @@ import hashlib
 import json
 from pathlib import Path
 
+import sys
+
 import cv2
 import numpy as np
 
-from scene3d_probe import run_files
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I drops the script dir
+from scene3d_probe import run_files  # noqa: E402
 
 TEMPLATE = Path(__file__).with_name("scene3d_viewer.html")
 VENDOR = {  # three.js r128 (MIT): cdnjs three.js/r128/three.min.js, npm three@0.128.0 examples/js/controls

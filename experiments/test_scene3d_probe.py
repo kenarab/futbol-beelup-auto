@@ -90,6 +90,15 @@ class Naming(unittest.TestCase):
             self.assertEqual(data["views"], list(sp.VIEWS))
 
 
+class Scripts(unittest.TestCase):
+    def test_scripts_start_in_isolated_mode(self):
+        import subprocess
+        for script in ("scene3d_page.py", "scene3d_probe.py"):
+            done = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name(script)), "--help"],
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+
+
 class SharedRays(unittest.TestCase):
     def setUp(self):
         self.w, self.h = 64, 48
