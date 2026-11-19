@@ -13,8 +13,8 @@ distinguish requested behavior from measured implementation; the existing recap
 command still proposes unverified events rather than a confirmed score.
 
 Latest session state and resume instructions for Claude or another agent:
-[handoff, 2026-10-26](docs/HANDOFF.md). Experiment work is closed pending the
-owner's return and visual review of the published version 2 videos.
+[handoff for Claude, 2026-11-19](docs/HANDOFF.md). Includes the complete 16 November
+match archive, its teams, current viewer/camera work and preserved local changes.
 
 ## Standard project layout
 

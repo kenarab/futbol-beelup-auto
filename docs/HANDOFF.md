@@ -1,186 +1,183 @@
-# Session handoff — 2026-10-26
+# Handoff for Claude — 2026-11-19
 
-For Claude Code or another agent. Owner U22 explicitly requested closure and a
-handoff, planning to resume in the coming days. **Stop experiment work here.**
-This document does not authorize new jobs, model calls, downloads or publication.
-No background continuation or scheduled experiment was created for this closure.
+Owner request: “pasaje a claude”. This is a documentary transfer, not a request
+to launch Claude, another reviewer, a download, a service or a GPU experiment.
+The October handoff is superseded by this snapshot; its full text remains in
+Git at2ff255b. Latest completed task before this closure:00536ac.
 
-## Start here when the owner resumes
+## Read first and preserve the worktree
 
-1. Read the current project/user AGENTS.md and this handoff. Inspect Git status;
-   preserve unrelated changes and staging. Last implementation/result revision
-   before this documentary closure: `95969b5`.
-2. Review the owner's feedback on the published version 2 videos. Visual quality
-   and temporal stability are still pending; HTTP delivery is not acceptance.
-3. Define the next bounded slice in a spec before implementation. The selected
-   path is central Pannini projection, then native Real-ESRGAN x2plus.
-4. Before another GPU job, read Nexo's current dispatcher contract, obtain a new
-   reviewed profile pinned to a clean tracked HEAD, then submit through its queue.
-   Both existing profiles below have consumed their single approved attempt.
+Read current AGENTS.md, this document, docs/SPECIFICATIONS.md and the relevant
+spec before acting. Follow the owner's next instruction; this handoff does not
+choose a new experiment. Project coordinator: @agente_coordinador.
 
-## Workspace and operation
+The checkout intentionally has pre-existing uncommitted work. Do not reset,
+stash, clean, overwrite or commit it merely to make a GPU profile admissible.
+This transfer changes only HANDOFF.md, its README link and its source mapping.
 
-- Project: `~/home.codex/git/futbol-beelup-auto` (`home.codex` aliases
-  `home.agents`). Keep project work/data inside `~/home.codex`.
-- Load the ignored `.env`; configured `FUTBOL_DATA_DIR` is
-  `~/home.codex/data/futbol-data`. Never commit `.env`, credentials, media or models.
-- All temporary files, staging, caches and transient logs: `~/home.codex/tmp`.
-  Set `TMPDIR`, `TMP`, `TEMP` and `npm_config_cache` there before tools; use
-  `PYTHONDONTWRITEBYTECODE=1`. Do not change HOME/CODEX_HOME or use `/tmp`/`/root`.
-- Preserve originals, source order, hashes and PTS. Distinguish recording clock
-  from verified kickoff. Do not raise resource limits or bypass queue admission.
-- Use atomic commits with explicit staging. Independent reviews were previously
-  authorized; this handoff launches none. Default to no subagents; count the
-  coordinator toward the project limit of two if reviews are requested again.
-- Refer to the coordinator as `@agente_coordinador`. Fable was accessed through
-  Claude Code, not a collaboration model alias. Historical resolved review model
-  was `claude-fable-5-1`; Astra was `gpt-6-astra`. Do not silently substitute IDs.
-  See [review provenance](audits/2026-10-25-sdd-review.md) and current launcher rules
-  before another authorized invocation; historical CLI alone is not permission.
-- No quota-reading tool was available in the closing session. On resumption,
-  check if one is available and apply AGENTS.md thresholds; do not invent values.
-
-## Published reports and selected processing path
-
-Private viewer: <https://192.168.1.99:8870/>, grouped by project under Fútbol.
-Credentials remain private; none are included here.
-
-| Report | URL | State |
-| --- | --- | --- |
-| Version 2 moving examples | <https://192.168.1.99:8870/media/futbol-pannini-roi-video/report.html> | Published; owner visual validation pending |
-| Three operation orders, still images | <https://192.168.1.99:8870/media/futbol-pannini-roi-order/results.html> | Published; comparison/reference |
-
-Owner selected Pannini and then version 2. The still comparison measured:
-
-| Operation order | Mean seconds/image | Interpretation |
-| --- | ---: | --- |
-| Full Pannini → x2plus → crop | 1.599 | Same decoded pixels as version 2 on all three stills |
-| Central Pannini tile support → x2plus | 0.627 | Version 2, about 2.55 times less pipeline time in this pilot |
-| Raw-source crop → x2plus → Pannini | 0.389 | Faster, different edges/texture; no objective quality winner established |
-
-The user prefers version 2 over the fastest path. Do not describe this preference
-as proof of true recovered detail. Projection uses provisional lens f363,
-center512 and the prior gravity basis, Pannini d1, global1280x720/FOV138/cy100;
-ROI x320/y140/w640/h360, native output1280x720 after2x. It is a fixed viewport,
-not ball following or physical camera calibration.
-
-OpenCV reads/writes images and enlarges the non-neural Lanczos reference. CPU
-builds maps and assembles tiles. Actual projection is PyTorch CUDA FP32 bicubic
-grid_sample; x2plus is CUDA0 FP16, native2x, batch1, core256/context32 with global
-tile anchoring. Video H264 CRF16/yuv420p encoding uses CPU libx264. No temporal
-network or stabilization is applied, so inspect flicker, seams and moving edges.
-
-## Completed moving pilot
-
-First complete match35379808, recorded14 September2026. Three50-frame intervals
-near recording labels20:20,20:25 and20:29:30. Actual source PTS ranges:
-900.480–902.440,1200.640–1202.601,1470.647–1472.588 seconds.
-
-- 150 frames total; six silent1280x720 MP4s, each50 frames at25fps/2seconds:
-  version2 plus Pannini/Lanczos reference for each interval.
-- Source is VFR; every extracted source PTS is preserved. Viewing exports are
-  normalized to25fps. First/last lossless PNGs and aligned details are available.
-- Worker115.894s; mean geometry/SR pipeline0.639162s/frame; queue wait2.573s;
-  admission-to-terminal119.728s. These are different timing scopes.
-- Main-process peak RSS1330076KiB excludes encoder children; CUDA allocator
-  peak reserved505413632B excludes other driver/context memory. No full-match
-  throughput or whole-scope peak-resource claim follows from these counters.
-- Four CPU worker regressions/preflight passed before submission; two report
-  contract regressions passed afterward. Six videos passed format/rate/count/
-  duration checks and full decoded counts of50 frames each. Eighteen raw outputs
-  match worker hashes. Astra reviewed worker corrections, content and registry.
-- 22 published assets verified by HTTPS hash, six MP4 ranges206, auth401 and
-  unknown404; old report remained200. No user visual acceptance yet.
-
-Authoritative evidence: [video spec](specs/pannini-roi-video-pilot.md),
-[video result](audits/2026-10-25-pannini-roi-video-result.md) and its adjacent JSON;
-[still result](audits/2026-10-25-pannini-roi-order-result.md) and adjacent JSON.
-Reuse unchanged evidence rather than rerunning tests/inference on resume.
-
-Under `$FUTBOL_DATA_DIR`:
+Existing tracked edits, present before transfer:
 
 ```text
-models/upscale/RealESRGAN_x2plus.pth
-models/football/                         official/local source hashes in sources.json
-outputs/pannini-roi-video-inputs-20261025-35379808/inputs.json
-outputs/pannini-roi-video-20261025-35379808/pannini-roi-video-20261025-v1/run.json
-outputs/pannini-roi-video-report-20261025-35379808/report.html
-outputs/pannini-roi-order-20261025-35379808/pannini-roi-order-20261025-v1/run.json
+docs/SPECIFICATIONS.md                 earlier U27/U28 sections, not this transfer
+docs/audits/2026-11-04-fisheye-lines.md
+docs/rosters/37434351.json
+docs/specs/FE-001-fisheye-correction.md
+docs/specs/HL-002-candidates-viewer-and-zoom.md
+docs/specs/README.md
+experiments/configs/lens-cancha3.json
+experiments/configs/lens-lines-cancha3.json
+experiments/fisheye_metric_fit.py
+experiments/match_viewer.html
+experiments/match_viewer.py
+experiments/test_match_viewer.py
 ```
 
-x2plus SHA256:
-`49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb`.
-Locked runtime reference: `experiments/configs/pannini-roi-environment.json`;
-it uses existing packages under `~/home.codex/tmp/upscale-pilot-20261025/packages`.
-Do not clean that directory or silently reinstall/change versions. If unavailable,
-document drift and establish a new reproducible environment before another run.
+Existing untracked files to preserve:
 
-Code: `experiments/pannini_roi_video.py`, `prepare_pannini_video_inputs.py`,
-`build_pannini_video_report.py`, corresponding tests and fixed configs. They are
-bounded experiment workers, not general whole-match commands. `--check` is CPU
-validation; invoking inference directly is prohibited by the queue contract.
+```text
+docs/nexo-monitoring-2026-10-25.md
+docs/specs/FE-002-isometric-view.md
+experiments/iso_view.py
+experiments/kickoff_candidates.py
+experiments/match_analysis.py
+experiments/test_fisheye_metric_fit.py
+experiments/test_iso_view.py
+experiments/test_kickoff_candidates.py
+```
 
-## Nexo state and closure
+These are working changes, not a fresh reviewed/committed release. Inspect their
+own specs and evidence before continuing. No implementation tests were rerun for
+this transfer. No quota-reading tool is available here; do not invent percentages.
 
-At closure, official status confirmed both requests `completed`, exit0:
+## Latest completed archive
 
-- `futbol-beelup-auto:pannini-roi-order-20261025-v1`, profile
-  `futbol-pannini-roi-order-v1`, one attempt consumed.
-- `futbol-beelup-auto:pannini-roi-video-20261025-v1`, profile
-  `futbol-pannini-roi-video-v1`, one attempt consumed. Input revision
-  `8e80c88e0bd995817226694ab8e5d46d51747694`, Nexo registration `b854a34`.
+Match37966912, recording16 November2026,20:00–21:20,
+DISTRITO FUTBOL RACKET / Cancha3:
 
-No own active request remained. No new job was submitted for this handoff.
-Nexo owns the dispatcher: sibling `metodologia-ia/docs/gpu-dispatcher.md` and
-`ops/gpu-dispatcher.py` define submit/status/cancel. Revalidate the live contract
-on resume; a memory-quota wrapper alone is not a GPU dispatcher.
+- Downloaded16/16 originals unchanged, combined4802.432s (80m02.432s),1024x1024
+  H264 with AAC. No filename-boundary or playlist-offset gaps.
+- Full combined video/audio decode passed on17 November;17 media SHA256 records
+  preserved. No need to download or decode unchanged media again.
+- Registered exactly once in the dated catalog, commit00536ac. On19 November,
+  read-only checks confirmed archive-status complete,16 parts, no missing parts,
+  decode exit0 and the matching catalog row. Hashes/decode were not rerun.
+- Blanco: Nico, Ale 🕷️, Dai, Solcis, Lian 🌀.
+- Negro: Pini, Marto, Nano, Fel, Javi.
+- White-team shirts were mixed; light blue may resemble opposing dark blue.
+  Team membership comes from the owner, not a color classifier. Ale is
+  owner_implied; no visible player track is identified. No result/kickoff inferred.
 
-Publication commits in Nexo: `55da647` (still results), `f0bad5e` (moving examples).
-Only its media registry/spec changed; one coordinated project-files restart per
-delivery. Do not restart the coordinator or modify sibling services on resume
-without scoped authorization. Nexo received the final delivery notice.
+Read [archive spec](specs/archive-37966912.md),
+[result evidence](audits/2026-11-17-match-37966912.md) and adjacent JSON,
+[roster](rosters/37966912.json). Archive:
+`$FUTBOL_DATA_DIR/matches/37966912/`, with originals/, match.mp4, source.m3u8,
+page-metadata.json, continuity.json, preservation.json, archive-status.json and
+roster.json. Catalog: `$FUTBOL_DATA_DIR/matches.csv`.
 
-Untracked `docs/nexo-monitoring-2026-10-25.md` is a preserved Nexo-owned notice.
-Its statement that the GPU queue is specification-only is historical: later
-registered executions above supersede it. Do not delete/stage it to clean Git or
-treat its monitoring-installation status as current infrastructure evidence.
+Older match37078942 remains incomplete in the last recorded evidence: missing
+013.mp4,21:05–21:10,15/16 originals. Do not label it complete or fabricate the gap.
+See [archive audit](audits/2026-10-25-match-37078942.md). Not rechecked today.
+Match37434351 is2 November2026; its roster and viewer work are separate from
+37966912. The owner's minute18 kickoff and approximate10–7 report apply to
+37434351 only; do not carry those claims to the new match.
 
-Project commits: `8e80c88` worker/spec/tests, `768d9e4` report validation hardening,
-`95969b5` results/publication evidence. No commits were rewritten.
+## Current camera and viewer work
 
-## Remaining product work and known limitations
+Read [HL-002](specs/HL-002-candidates-viewer-and-zoom.md),
+[FE-001](specs/FE-001-fisheye-correction.md),
+[FE-002](specs/FE-002-isometric-view.md) and the working
+[geometry audit](audits/2026-11-04-fisheye-lines.md).
 
-- First priority on resume: owner visual review of version2 moving examples.
-  Longer footage, moving ROI/ball tracking and further geometry need bounded
-  specs and new queue profiles; no hour-long job is pending in the dispatcher.
-- Earlier rejected ten-minute render was stopped, not completed. It consumed
-  5958.13s and left42 finalized10s chunks (420 source seconds); preserve partials.
-  See [stop evidence](audits/2026-10-25-fisheye-rejection-and-queue.md). Do not revive
-  its completion reporter or confuse historical one-hour wide/local intent with
-  an active approved queue request.
-- Match37078942 (19 October2026) remains incomplete: original `013.mp4` missing,
-  interval21:05–21:10;15 originals preserved, excluded from completed catalog.
-  See [archive evidence](audits/2026-10-25-match-37078942.md). Do not fill the gap
-  synthetically or label the download complete.
-- A detector baseline already ran on match36058628, interval1800–1810s,80 samples
-  per detector. Player/ball execution succeeded, but ball false positives and
-  role errors prevent semantic conclusions. Three Roboflow checkpoints and
-  SigLIP are downloaded (about1.23GB total). A local vision-model admission was
-  rejected before inference; do not describe it as measured model failure or
-  increase quotas. See [detector evidence](audits/2026-10-25-football-detectors.md)
-  and [next-event spec](specs/football-event-pilot.md). Expansion awaits visual
-  upscaling review. Do not repeat the obsolete quota-only GPU launch command.
-- No confirmed owner identity, goal tally, passes, saves or best-play extraction.
-  Owner hints: often blue shirt, sometimes headband, green/pink boots, blue socks,
-  black shorts/gray jogging pants. Sometimes goalkeeper, strongest interest in
-  dribbles/passes/shots too. White versus dark/colored teams; Argentina jersey
-  can count as white. Nickname/team rosters remain to be supplied.
-- Future desired outputs: match score and best plays, separate personal plays,
-  goals and saves, goal/play replays in summaries, warm-up versus kickoff labels.
-  Object checkpoints do not directly detect these temporal football events.
-- Group reports by project and retain existing URLs. Owner may later remove
-  obsolete reports; nothing was deleted as part of closure.
+The latest November work is newer than the October Pannini experiments. It
+includes an OpenCV fisheye model and joint lens/pose fit using owner-confirmed
+painted marks and approximate dimensions. The working audit adopts camera
+height4m, lens f421.83/k1-0.0778 and center from the image circle; residuals and
+by-eye physical dimensions remain limitations. Do not silently replace October
+pilot geometry or describe this as independently calibrated ground truth.
 
-Closing validation is documentary: `git diff --check`, explicit staged-path
-review, local atomic commit and the read-only queue status above. No fresh model,
-GPU, hosted review or service reload belongs to this handoff.
+The viewer has optional fisheye correction, manual notes/candidate review,
+player selection, hotkeys, configurable playback context and score display work.
+Its entrypoint is experiments/match_viewer.py, default127.0.0.1:8871, rosters
+under docs/rosters. This is distinct from Nexo's report viewer on8870.
+Do not start/restart it just to hand off. Browser behavior still requires owner
+review; server/unit checks do not prove rendered geometry or event quality.
+
+CPU candidates: audio, foreground motion and center formation after a lull.
+They are unvalidated proposals, not confirmed goals. HL-002 requires owner labels,
+continuous review of at least20minutes for missed events, and a separate holdout
+match before claiming accuracy. Current thresholds were adjusted on37434351.
+
+The isometric exercise is CPU only, placing foreground cards at estimated feet;
+merged/lost/spurious players and jitter are known. Working audit records a30s
+927–957s clip at outputs/zoom-37434351/isometrica-1547.mp4,750frames/full decode;
+this is prior evidence, not a rerun or new validation by this handoff.
+
+## October x2plus reference and pending product work
+
+Owner selected “version2”: central Pannini tile support, then Real-ESRGAN_x2plus.
+Three stills matched full panorama/upscale/crop exactly, with mean0.627s versus
+1.599s. Raw crop/upscale/Pannini was faster at0.389s but changes edges/texture;
+owner preference does not establish recovered detail.
+
+Completed moving pilot:150frames across three2s clips,115.894s worker time,
+0.639162s/frame pipeline, CUDA projection and x2plus on RTX3060. CPU image I/O,
+maps, assembly and H264 export. Published examples, not revalidated live today:
+
+- [Moving examples](https://192.168.1.99:8870/media/futbol-pannini-roi-video/report.html)
+- [Operation-order stills](https://192.168.1.99:8870/media/futbol-pannini-roi-order/results.html)
+
+See [video evidence](audits/2026-10-25-pannini-roi-video-result.md) and
+[still evidence](audits/2026-10-25-pannini-roi-order-result.md). User moving-quality
+acceptance remains unrecorded. Locked runtime: experiments/configs/pannini-roi-environment.json;
+existing isolated packages are referenced under ~/home.codex/tmp. Do not clean
+these caches or silently reinstall if unavailable; record environment drift.
+
+Both historical Nexo profiles futbol-pannini-roi-order-v1 and
+futbol-pannini-roi-video-v1 consumed their single attempt, completed exit0. This
+is historical evidence, not a fresh live queue check. Every new GPU run needs
+Nexo's current contract, a new reviewed profile, clean pinned revision and its
+queue; a memory-quota wrapper alone does not grant dispatcher admission.
+Do not revive the rejected long render or its completion reporter; see
+[stop evidence](audits/2026-10-25-fisheye-rejection-and-queue.md).
+
+A prior player/ball baseline already ran, with false positives and role errors;
+[detector audit](audits/2026-10-25-football-detectors.md) explains why these boxes
+are not goals/saves or identities. Downloaded football weights/SigLIP remain
+under models/football; no new download is required merely to inspect the work.
+
+Future intent: reviewed match result and best plays, separate owner highlights,
+goals/saves and replays. No confirmed owner visual identity or automatic score.
+Owner appearance hints and nicknames are evidence for annotation, not proof.
+
+## Operating rules for the next agent
+
+- Repo ~/home.codex/git/futbol-beelup-auto; data from ignored .env,
+  FUTBOL_DATA_DIR=~/home.codex/data/futbol-data. Preserve originals/source times.
+- TMPDIR/TMP/TEMP and npm_config_cache must use ~/home.codex/tmp. Do not use
+  /tmp or /root, or change HOME/CODEX_HOME. Credentials/media/weights stay out of Git.
+- Apply current escritura-disco skill before output-producing runs: bounded
+  buffers and block-level resume; measure write_bytes/syscw. Retain original
+  source archives under configured data; follow the experiment-disk rule for
+  new campaigns. Do not infer that lower syscall counts reduce written bytes.
+- Existing storage.prepare_storage and archive CLI stage some files outside the
+  overriding TMP location. The last task used a TMP-local worker to avoid that;
+  do not blindly reuse the old command without checking current compliance.
+- After downloads verify playlist coverage/clock continuity immediately; report
+  any gap first and retry while source survives. Never register partial as complete.
+- Daily git fetch origin before remote-based planning, no automatic pull/reset.
+  Preserve the dirty worktree and stage explicit paths/hunks; atomic local commits.
+- Specs before implementation, source mappings in docs/SPECIFICATIONS.md.
+  Reviews/subagents only with explicit launch authorization; historical model
+  IDs/authorization are not a mandate to spawn. Do not silently substitute models.
+- Start user messages with actual local time and include measured elapsed time
+  on long work. Recheck current AGENTS.md rather than treating this as exhaustive.
+
+## Transfer validation
+
+This handoff performed only the daily fetch, local reading, archive-status/catalog
+checks, documentation link/whitespace checks and a scoped documentary commit.
+No download, inference, model, service, agent or background experiment launched.
+
+Daily fetch result: git fetch origin exit0, FETCH_HEAD timestamp 2026-11-19T03:19:40.269778+00:00;
+local HEAD00536ac was32commits ahead and0behind fetched origin/main. No remote
+or worktree reconciliation was performed. A failed future fetch is not a refresh.

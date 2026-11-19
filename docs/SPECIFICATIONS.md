@@ -465,3 +465,13 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
 - **Workspace rules:** user daily-fetch instruction2026-10-29 and disk-buffer
   instruction2026-11-10, implemented by fetched origin and bounded archive writes.
   Exact fetch result, revisions, IO counters and runtime checks in the task audit.
+
+## Transfer to Claude — 2026-11-19
+
+Owner requests “pasaje a claude”. Update docs/HANDOFF.md and its README entry
+using current local evidence, without launching Claude or further experiments.
+Sources: completed37966912 audit/roster at00536ac, working FE-001/FE-002/HL-002
+specs and geometry audit, preserved dirty-worktree inventory, historical October
+result audits, current archive-status/catalog read-only checks and current user
+workspace/buffering instructions. Distinguish prior runtime evidence from checks
+performed today. Daily git fetch origin succeeded; no pull/merge/reset.
