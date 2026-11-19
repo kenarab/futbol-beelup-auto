@@ -62,19 +62,53 @@ def quantise(points, stride=3, keep_pct=99):
     return q, cols.astype(np.uint8), ids.astype(np.uint8)
 
 
+def edge_mask(points, rtol=0.04):
+    """True where radial distance jumps more than rtol to a 4-neighbour: silhouette edges whose
+    interpolated depth scatters points along the ray ("flying pixels")."""
+    r = np.linalg.norm(points, axis=-1)
+    e = np.zeros(r.shape, bool)
+    jx = np.abs(np.diff(r, axis=1)) > rtol * np.minimum(r[:, 1:], r[:, :-1])
+    jy = np.abs(np.diff(r, axis=0)) > rtol * np.minimum(r[1:], r[:-1])
+    e[:, 1:] |= jx; e[:, :-1] |= jx; e[1:] |= jy; e[:-1] |= jy
+    return e
+
+
+def owner_mask(points, rotations, index, fov_x_deg, width, height):
+    """True where view `index` is the view whose axis is closest to the pixel's ray among all
+    views that contain it. Shared centre: the ray is the point direction. One view per ray
+    removes duplicated, mutually shifted copies of the same object."""
+    d = points / np.maximum(np.linalg.norm(points, axis=-1, keepdims=True), 1e-12)
+    tx = np.tan(np.radians(fov_x_deg / 2)); ty = tx * height / width
+    best = np.full(d.shape[:-1], -np.inf); owner = np.full(d.shape[:-1], -1)
+    for k, R in enumerate(rotations):
+        local = d @ R  # camera -> view k
+        z = local[..., 2]
+        inside = (z > 0) & (np.abs(local[..., 0]) <= tx * z) & (np.abs(local[..., 1]) <= ty * z)
+        better = inside & (z > best)
+        best[better] = z[better]; owner[better] = k
+    return owner == index
+
+
 def model_block(npz, report, stride=3):
     allp, allc, allv, views = [], [], [], []
+    rotations = [npz[f"{vn}_R"] for vn in VIEWS]
+    fov = report.get("fov_x_deg", report.get("fov"))
+    stats = {"edge_dropped": 0, "overlap_dropped": 0}
     for vi, vn in enumerate(VIEWS):
         pts = npz[f"{vn}_pts"].astype(np.float32)
         m, img = npz[f"{vn}_mask"], npz[f"{vn}_img"]
         views.append({"name": vn, "img": jpg(img), "depth": jpg(depth_rgb(pts, m)), **report["views"][vn]})
+        edge = edge_mask(pts) & m
+        own = owner_mask(pts, rotations, vi, fov, m.shape[1], m.shape[0])
+        stats["edge_dropped"] += int(edge.sum()); stats["overlap_dropped"] += int((m & ~edge & ~own).sum())
+        m = m & ~edge & own
         sel = m.copy()
         sel[np.arange(sel.shape[0]) % stride != 0] = False
         sel[:, np.arange(sel.shape[1]) % stride != 0] = False
         allp.append(pts[sel]); allc.append(img[sel]); allv.append(np.full(int(sel.sum()), vi, np.uint8))
     q, c, v = quantise((np.concatenate(allp), np.concatenate(allc), np.concatenate(allv)))
     enc = lambda a: base64.b64encode(a.tobytes()).decode()
-    return {"n": int(len(q)), "load_s": report["load_s"], "views": views, "p": enc(q), "c": enc(c), "v": enc(v)}
+    return {"n": int(len(q)), "cleanup": stats, "load_s": report["load_s"], "views": views, "p": enc(q), "c": enc(c), "v": enc(v)}
 
 
 def main():

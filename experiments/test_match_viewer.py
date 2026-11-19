@@ -97,6 +97,21 @@ class Viewer(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual({m['id'] for m in json.loads(data)}, {'123456', 'not-a-match'})
 
+    def test_scene3d_pages_listed_and_served_by_name_only(self):
+        folder = Path(self.tmp.name) / 'outputs' / 'scene3d-123456'
+        folder.mkdir(parents=True)
+        (folder / 'cancha3d-938.html').write_text('<p>3d</p>')
+        (folder / 'cancha3d-90.html').write_text('<p>3d</p>')
+        (folder / 'rot-vitl-938.npz').write_bytes(b'x')
+        response, data = self.request('GET', '/api/match/123456/scene3d')
+        self.assertEqual(json.loads(data), [{'time': 90, 'name': 'cancha3d-90.html'}, {'time': 938, 'name': 'cancha3d-938.html'}])
+        response, data = self.request('GET', '/media/scene3d/123456/cancha3d-938.html')
+        self.assertEqual((response.status, data), (200, b'<p>3d</p>'))
+        self.assertTrue(response.getheader('Content-Type').startswith('text/html'))
+        self.assertEqual(self.request('GET', '/media/scene3d/123456/rot-vitl-938.npz')[0].status, 404)
+        self.assertEqual(self.request('GET', '/media/scene3d/123456/..%2Fcancha3d-938.html')[0].status, 404)
+        self.assertEqual(json.loads(self.request('GET', '/api/match/654321/scene3d')[1]), [])
+
 
 if __name__ == '__main__':
     unittest.main()

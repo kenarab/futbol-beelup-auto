@@ -150,7 +150,9 @@ function show(){
     p.visible = visible.has(VIEWS[i]);
     p.geometry.setAttribute("color", colorMode === "img" ? p.userData.ci : p.userData.cv);
   });
-  document.getElementById("modelsub").textContent = DATA.models[model].sub + " · " + DATA.models[model].n.toLocaleString("es-AR") + " puntos";
+  const mm = DATA.models[model], cl = mm.cleanup || {};
+  document.getElementById("modelsub").textContent = mm.sub + " · " + mm.n.toLocaleString("es-AR") + " puntos"
+    + (mm.cleanup ? " · descartados: " + cl.edge_dropped.toLocaleString("es-AR") + " px de borde, " + cl.overlap_dropped.toLocaleString("es-AR") + " px repetidos entre vistas" : "");
   renderStrip(); renderMetrics();
   document.querySelectorAll("#models button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === model));
 }

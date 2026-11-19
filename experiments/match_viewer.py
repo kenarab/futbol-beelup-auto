@@ -20,6 +20,7 @@ PAGE = Path(__file__).with_name('match_viewer.html')
 LENS = Path(__file__).with_name('configs') / 'lens-cancha3.json'
 MATCH_ID = re.compile(r'^[0-9]{6,12}$')
 CLIP_NAME = re.compile(r'^[A-Za-z0-9_.-]+\.mp4$')
+SCENE3D_NAME = re.compile(r'^cancha3d-([0-9]{1,6})\.html$')
 NOTE_KINDS = {'gol', 'atajada', 'jugada', 'nada', 'nota'}
 MAX_BODY = 64 * 1024
 CHUNK = 1 << 20
@@ -57,6 +58,13 @@ def match_detail(root: Path, match_id: str, rosters: Path) -> dict:
             'candidates': audio.get('candidates', []), 'candidate_status': audio.get('status'),
             'notes': read_json(match_dir / 'notes.json', {'notes': []})['notes'], 'clips': clips,
             'lens': read_json(LENS)}
+
+
+def scene3d_pages(root: Path, match_id: str) -> list[dict]:
+    """Local FE-003 3D pages built by scene3d_page.py for this match, by source second."""
+    folder = root / 'outputs' / f'scene3d-{match_id}'
+    found = [(SCENE3D_NAME.match(p.name), p.name) for p in folder.glob('cancha3d-*.html')] if folder.is_dir() else []
+    return sorted(({'time': int(m.group(1)), 'name': n} for m, n in found if m), key=lambda x: x['time'])
 
 
 def write_notes(match_dir: Path, notes: list[dict]) -> None:
@@ -166,6 +174,11 @@ class Handler(BaseHTTPRequestHandler):
         if len(parts) == 4 and parts[:2] == ['media', 'clip'] and CLIP_NAME.match(parts[3]):
             clip = self.root / 'outputs' / f'zoom-{parts[2]}' / parts[3]
             return self.send_file(clip, 'video/mp4') if clip.is_file() else self.send_error(404)
+        if len(parts) == 4 and parts[:2] == ['api', 'match'] and parts[3] == 'scene3d':
+            return self.send_json(scene3d_pages(self.root, parts[2]))
+        if len(parts) == 4 and parts[:2] == ['media', 'scene3d'] and SCENE3D_NAME.match(parts[3]):
+            page = self.root / 'outputs' / f'scene3d-{parts[2]}' / parts[3]
+            return self.send_file(page, 'text/html; charset=utf-8') if page.is_file() else self.send_error(404)
         self.send_error(404)
 
     def notes_request(self):

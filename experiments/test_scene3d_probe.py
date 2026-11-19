@@ -87,6 +87,22 @@ class Page(unittest.TestCase):
         self.assertAlmostEqual(float(np.median(r)) / scene3d_page.QUANT, 1.0, delta=0.01)
         self.assertEqual(len(q), len(c))
 
+    def test_edge_mask_marks_only_depth_jumps(self):
+        pts = np.zeros((6, 8, 3)); pts[..., 2] = 5.0
+        pts[:, 4:, 2] = 8.0  # object/background boundary between columns 3 and 4
+        e = scene3d_page.edge_mask(pts)
+        self.assertTrue(e[:, 3:5].all())
+        self.assertFalse(e[:, :3].any() or e[:, 5:].any())
+
+    def test_each_ray_has_exactly_one_owner_view(self):
+        rays, _ = sp.view_rays(40, 30, 80)
+        rots = [sp.rotation(BASIS, y, p) for y, p in sp.VIEWS.values()]
+        views = [(rays @ R.T) * 3.0 for R in rots]
+        owners = [[scene3d_page.owner_mask(v, rots, k, 80, 40, 30) for k in range(len(rots))] for v in views]
+        for i, own in enumerate(owners):
+            self.assertTrue((np.sum(own, axis=0) == 1).all())
+            self.assertTrue(own[i][15, 20])  # own centre pixel belongs to its own view
+
     def test_template_has_no_external_loads(self):
         html = scene3d_page.TEMPLATE.read_text()
         self.assertNotIn("http://", html)

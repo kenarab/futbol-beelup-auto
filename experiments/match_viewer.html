@@ -52,6 +52,8 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
 .team ul { margin:0; padding:0; list-style:none; }
 .me { color:var(--accent); font-weight:600; }
 #clip { margin-top:12px; }
+#scene3d { margin-top:12px; }
+#scene3d iframe { width:100%; height:min(80vh, 900px); border:1px solid var(--line); border-radius:6px; margin-top:6px; background:var(--line); }
 </style>
 </head>
 <body>
@@ -91,6 +93,11 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
     <div id="clip" hidden>
       <h3>Clips con zoom</h3>
       <div id="clips" class="row"></div>
+    </div>
+    <div id="scene3d" hidden>
+      <h3>Vista 3D (FE-003, exploratoria)</h3>
+      <div id="scene3d-times" class="row"></div>
+      <iframe id="scene3d-frame" title="Vista 3D del cuadro elegido" hidden></iframe>
     </div>
   </section>
   <aside>
@@ -417,6 +424,24 @@ async function load(id) {
   setMode(view.mode);
   renderHeader();
   renderAll();
+  renderScene3d(id);
+}
+
+async function renderScene3d(id) {
+  const box = $('scene3d'), times = $('scene3d-times'), frame = $('scene3d-frame');
+  times.replaceChildren(); frame.hidden = true; frame.removeAttribute('src');
+  const pages = await api(`/api/match/${id}/scene3d`).catch(() => []);
+  if (match?.id !== id) return;
+  box.hidden = !pages.length;
+  pages.forEach(p => {
+    const b = el('button', '', `${Math.floor(p.time / 60)}:${String(p.time % 60).padStart(2, '0')}`);
+    b.onclick = () => {
+      video.currentTime = p.time; video.pause();
+      frame.src = `/media/scene3d/${id}/${encodeURIComponent(p.name)}`; frame.hidden = false;
+      times.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    };
+    times.append(b);
+  });
 }
 
 video.addEventListener('loadedmetadata', renderBar);

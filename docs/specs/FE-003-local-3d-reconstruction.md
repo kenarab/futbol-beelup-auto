@@ -278,3 +278,18 @@ specified (Nexo profile, clean pinned HEAD, 8 frames, three input representation
   0.02 percentage points. Browser rendering awaits owner review.
 - Deviation: Python scripts, not the Rust engine/CLI of the integration boundary
   above; acceptable for an exploratory probe, to be resolved before the pilot.
+- Owner review, same day: players looked "exploded" over space; they are disjoint,
+  compact objects. Diagnosis: in one view the isolated player at938s is compact
+  (central half of its points within about ±2% radial distance); the scatter came
+  from (a) silhouette-edge pixels whose interpolated depth lies between player and
+  floor, and (b) fusing five views, each with a 2–9% residual scale error, so the
+  same player appeared four times, shifted along the ray. Fix in the page builder,
+  not in the model: drop pixels with a >4% radial jump to a neighbour, and keep each
+  ray only from the view whose axis is closest to it. For ViT-L: 7037 edge pixels and
+  510391 overlap pixels dropped; the player cone now comes from one view instead of
+  four. A per-player compactness prior (instance masks plus a bounded depth extent,
+  or ground contact from FE-001) is the next step if scatter remains; a model cannot
+  be told this through its input image.
+- The match viewer (`experiments/match_viewer.py`, 127.0.0.1:8871) lists the local
+  pages for a match (`/api/match/<id>/scene3d`) and embeds the chosen one below the
+  video, seeking the video to that second. Only `cancha3d-<s>.html` names are served.
