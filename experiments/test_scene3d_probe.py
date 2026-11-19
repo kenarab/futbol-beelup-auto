@@ -47,6 +47,13 @@ class Rotations(unittest.TestCase):
         self.assertTrue(ok.all())
 
 
+class Naming(unittest.TestCase):
+    def test_fractional_seconds_keep_distinct_files(self):
+        folder = Path("out")
+        names = {sp.run_stem(folder, "vitl9", t).name + ".npz" for t in (938.0, 938.5, 939.0)}
+        self.assertEqual(names, {"rot-vitl9-938.npz", "rot-vitl9-938.5.npz", "rot-vitl9-939.npz"})
+
+
 class SharedRays(unittest.TestCase):
     def setUp(self):
         self.w, self.h = 64, 48

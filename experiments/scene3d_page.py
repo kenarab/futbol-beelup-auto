@@ -17,6 +17,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from scene3d_probe import run_stem
+
 TEMPLATE = Path(__file__).with_name("scene3d_viewer.html")
 VENDOR = {  # three.js r128 (MIT): cdnjs three.js/r128/three.min.js, npm three@0.128.0 examples/js/controls
     "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
@@ -126,15 +128,15 @@ def main():
     for t in times:
         models = {}
         for tag in a.tags.split(","):
-            stem = a.run_dir / f"rot-{tag}-{t:g}"
-            if not stem.with_suffix(".npz").exists():
+            stem = run_stem(a.run_dir, tag, t)
+            if not stem.parent / (stem.name + ".npz").exists():
                 continue
-            report = json.loads(stem.with_suffix(".json").read_text())
+            report = json.loads(stem.parent / (stem.name + ".json").read_text())
             names = list(report["views"])
             if view_names is None or len(names) > len(view_names):
                 view_names = names
             name, sub = MODELS[tag]
-            models[tag] = {"name": name, "sub": sub, **model_block(np.load(stem.with_suffix(".npz")), report)}
+            models[tag] = {"name": name, "sub": sub, **model_block(np.load(stem.parent / (stem.name + ".npz")), report)}
         if models:
             frames.append({"t": t, "models": models})
     if not frames:
