@@ -104,7 +104,11 @@ class Viewer(unittest.TestCase):
         (folder / 'cancha3d-90.html').write_text('<p>3d</p>')
         (folder / 'rot-vitl-938.npz').write_bytes(b'x')
         response, data = self.request('GET', '/api/match/123456/scene3d')
-        self.assertEqual(json.loads(data), [{'time': 90, 'name': 'cancha3d-90.html'}, {'time': 938, 'name': 'cancha3d-938.html'}])
+        (folder / 'cancha3d-938-941.5.html').write_text('<p>3d</p>')
+        response, data = self.request('GET', '/api/match/123456/scene3d')
+        self.assertEqual(json.loads(data), [{'time': 90, 'end': None, 'name': 'cancha3d-90.html'},
+                                            {'time': 938, 'end': None, 'name': 'cancha3d-938.html'},
+                                            {'time': 938, 'end': 941.5, 'name': 'cancha3d-938-941.5.html'}])
         response, data = self.request('GET', '/media/scene3d/123456/cancha3d-938.html')
         self.assertEqual((response.status, data), (200, b'<p>3d</p>'))
         self.assertTrue(response.getheader('Content-Type').startswith('text/html'))

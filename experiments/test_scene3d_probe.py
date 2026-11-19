@@ -96,7 +96,7 @@ class Page(unittest.TestCase):
 
     def test_each_ray_has_exactly_one_owner_view(self):
         rays, _ = sp.view_rays(40, 30, 80)
-        rots = [sp.rotation(BASIS, y, p) for y, p in sp.VIEWS.values()]
+        rots = [sp.rotation(BASIS, y, p) for y, p in sp.VIEW_SETS[9].values()]
         views = [(rays @ R.T) * 3.0 for R in rots]
         owners = [[scene3d_page.owner_mask(v, rots, k, 80, 40, 30) for k in range(len(rots))] for v in views]
         for i, own in enumerate(owners):

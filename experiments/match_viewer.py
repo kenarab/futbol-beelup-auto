@@ -20,7 +20,7 @@ PAGE = Path(__file__).with_name('match_viewer.html')
 LENS = Path(__file__).with_name('configs') / 'lens-cancha3.json'
 MATCH_ID = re.compile(r'^[0-9]{6,12}$')
 CLIP_NAME = re.compile(r'^[A-Za-z0-9_.-]+\.mp4$')
-SCENE3D_NAME = re.compile(r'^cancha3d-([0-9]{1,6})\.html$')
+SCENE3D_NAME = re.compile(r'^cancha3d-([0-9]{1,6})(?:-([0-9]{1,6}(?:\.[0-9])?))?\.html$')
 NOTE_KINDS = {'gol', 'atajada', 'jugada', 'nada', 'nota'}
 MAX_BODY = 64 * 1024
 CHUNK = 1 << 20
@@ -64,7 +64,8 @@ def scene3d_pages(root: Path, match_id: str) -> list[dict]:
     """Local FE-003 3D pages built by scene3d_page.py for this match, by source second."""
     folder = root / 'outputs' / f'scene3d-{match_id}'
     found = [(SCENE3D_NAME.match(p.name), p.name) for p in folder.glob('cancha3d-*.html')] if folder.is_dir() else []
-    return sorted(({'time': int(m.group(1)), 'name': n} for m, n in found if m), key=lambda x: x['time'])
+    pages = ({'time': int(m.group(1)), 'end': float(m.group(2)) if m.group(2) else None, 'name': n} for m, n in found if m)
+    return sorted(pages, key=lambda x: (x['time'], x['end'] or 0))
 
 
 def write_notes(match_dir: Path, notes: list[dict]) -> None:

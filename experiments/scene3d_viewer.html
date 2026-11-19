@@ -9,6 +9,7 @@
   --ground:#eef1ec; --panel:#f8faf6; --ink:#17201b; --muted:#5b665f; --line:#d2d9d1;
   --accent:#b8650f; --accent-ink:#ffffff; --scene:#1b2420;
   --v0:#3d7cc9; --v1:#8a5cc2; --v2:#d08a1c; --v3:#2f9a6a; --v4:#c8484a;
+  --v5:#2a9fb0; --v6:#b45a92; --v7:#7d8f2a; --v8:#8a6a4a;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
@@ -45,8 +46,10 @@ th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:500}
 .tablebox{overflow-x:auto}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media (max-width:860px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.timebar{display:flex;align-items:center;gap:10px}
+.timebar input{flex:1}
+.timebar output{font:13px var(--mono);font-variant-numeric:tabular-nums;min-width:7ch;text-align:right}
 figure{margin:0;display:grid;gap:4px}
 figure img{width:100%;border-radius:4px;display:block;aspect-ratio:518/388;object-fit:cover;background:var(--scene)}
 figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:6px}
@@ -64,6 +67,7 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
   <section class="bench">
     <div class="stage" id="stage"><span class="hint">arrastrar: girar · rueda: zoom · clic derecho: desplazar</span></div>
     <div class="side">
+      <div class="group" id="timegroup"><h2>Tiempo</h2><div class="timebar"><div class="seg"><button id="play" aria-pressed="false">Reproducir</button></div><input type="range" id="time" min="0" max="0" step="1" value="0" aria-label="Cuadro"><output id="timeout"></output></div></div>
       <div class="group"><h2>Modelo</h2><div class="seg" id="models"></div><div class="small" id="modelsub"></div></div>
       <div class="group"><h2>Color</h2><div class="seg" id="colors">
         <button id="c-img" aria-pressed="true" data-c="img">Imagen</button>
@@ -84,7 +88,7 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
 
   <section class="group">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <h2>Las cinco vistas</h2>
+      <h2>Las vistas del cuadro</h2>
       <div class="seg" id="stripmode"><button id="s-img" aria-pressed="true" data-s="img">Imagen</button><button id="s-depth" aria-pressed="false" data-s="depth">Profundidad</button></div>
     </div>
     <div class="strip" id="strip"></div>
@@ -92,7 +96,7 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
 
   <section class="notes">
     <h2>Cómo leerlo</h2>
-    <p>Las cinco vistas salen del mismo cuadro y comparten el centro óptico: rotar no agrega paralaje. Lo que suma es cobertura, porque cada zona cae en el centro de alguna vista, y un control de consistencia donde las vistas se solapan.</p>
+    <p>Las vistas de cada cuadro salen de la misma imagen y comparten el centro óptico: rotar no agrega paralaje. Lo que suma es cobertura, porque cada zona cae en el centro de alguna vista, y un control de consistencia donde las vistas se solapan.</p>
     <p>La escala es relativa: cada vista se alinea a la central y no se afirma ninguna medida en metros. Las caras de los jugadores que no se ven en el cuadro las inventa el modelo a partir de lo que aprendió; no son observaciones.</p>
   </section>
 </div>
@@ -101,10 +105,12 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
 <script>/*ORBIT*/</script>
 <script>
 const DATA = /*DATA*/null;
-const VIEWS = ["izquierda","lejos","centro","cerca","derecha"];
+const VIEWS = DATA.views;
+let fi = 0;
+const M = () => DATA.frames[fi].models;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
-let model = Object.keys(DATA.models).includes("vitl") ? "vitl" : Object.keys(DATA.models)[0];
+let model = Object.keys(M()).includes("vitl") ? "vitl" : Object.keys(M())[0];
 document.getElementById("meta").textContent = DATA.meta;
 let colorMode = "img", stripMode = "img";
 const visible = new Set(VIEWS);
@@ -120,7 +126,7 @@ controls.enableDamping = true;
 
 const clouds = {};
 function buildCloud(tag){
-  const m = DATA.models[tag], q = new Int16Array(b64(m.p).buffer), c = b64(m.c), v = b64(m.v);
+  const m = M()[tag], q = new Int16Array(b64(m.p).buffer), c = b64(m.c), v = b64(m.v);
   const groups = VIEWS.map(() => ({p:[], ci:[], cv:[]}));
   const vc = VIEWS.map((_, i) => new THREE.Color(css("--v"+i)));
   const ctr = new THREE.Vector3();
@@ -145,19 +151,20 @@ function buildCloud(tag){
 }
 function show(){
   Object.values(clouds).flat().forEach(p => p.visible = false);
-  if (!clouds[model]) { clouds[model] = buildCloud(model); clouds[model].forEach(p => scene.add(p)); }
-  clouds[model].forEach((p, i) => {
+  const key = fi + ":" + model;
+  if (!clouds[key]) { clouds[key] = buildCloud(model); clouds[key].forEach(p => scene.add(p)); }
+  clouds[key].forEach((p, i) => {
     p.visible = visible.has(VIEWS[i]);
     p.geometry.setAttribute("color", colorMode === "img" ? p.userData.ci : p.userData.cv);
   });
-  const mm = DATA.models[model], cl = mm.cleanup || {};
+  const mm = M()[model], cl = mm.cleanup || {};
   document.getElementById("modelsub").textContent = mm.sub + " · " + mm.n.toLocaleString("es-AR") + " puntos"
     + (mm.cleanup ? " · descartados: " + cl.edge_dropped.toLocaleString("es-AR") + " px de borde, " + cl.overlap_dropped.toLocaleString("es-AR") + " px repetidos entre vistas" : "");
   renderStrip(); renderMetrics();
   document.querySelectorAll("#models button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === model));
 }
 function setCam(k){
-  const t = (DATA.models[model].center || new THREE.Vector3(0, 0, -1)).clone();
+  const t = (M()[model].center || new THREE.Vector3(0, 0, -1)).clone();
   const d = t.length(), dir = t.clone().normalize();
   const side = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
   if (k === "cam") cam.position.set(0, 0, 0);
@@ -169,7 +176,7 @@ function resize(){ const w = stage.clientWidth, h = stage.clientHeight; renderer
 new ResizeObserver(resize).observe(stage);
 
 const mb = document.getElementById("models");
-for (const [tag, m] of Object.entries(DATA.models)){
+for (const [tag, m] of Object.entries(M())){
   const b = document.createElement("button"); b.id = "m-"+tag; b.dataset.m = tag; b.textContent = m.name;
   b.onclick = () => { model = tag; show(); }; mb.append(b);
 }
@@ -186,25 +193,37 @@ VIEWS.forEach((v, i) => {
   vt.append(l);
 });
 function renderStrip(){
-  const m = DATA.models[model];
+  const m = M()[model];
   document.getElementById("strip").innerHTML = VIEWS.map((v, i) => {
     const w = m.views.find(x => x.name === v);
     return `<figure><img src="${w[stripMode]}" alt="Vista ${v}, ${stripMode === "img" ? "imagen" : "profundidad"}"><figcaption><span><span class="sw" style="display:inline-block;background:var(--v${i})"></span> ${v}</span><span>${w.infer_s} s</span></figcaption></figure>`;
   }).join("");
 }
 function renderMetrics(){
-  const tags = Object.keys(DATA.models);
+  const tags = Object.keys(M());
   const fmt = x => x == null ? "—" : x.toLocaleString("es-AR", {maximumFractionDigits:2});
-  let h = "<tr><th>Vista</th>" + tags.map(t => `<th>${DATA.models[t].name}: desacuerdo</th><th>${DATA.models[t].name}: escala</th>`).join("") + "</tr>";
+  let h = "<tr><th>Vista</th>" + tags.map(t => `<th>${M()[t].name}: desacuerdo</th><th>${M()[t].name}: escala</th>`).join("") + "</tr>";
   for (const v of VIEWS){
-    h += `<tr><td>${v}</td>` + tags.map(t => { const w = DATA.models[t].views.find(x => x.name === v);
+    h += `<tr><td>${v}</td>` + tags.map(t => { const w = M()[t].views.find(x => x.name === v);
       return `<td>${v === "centro" ? "ref." : fmt(w.median_disagreement_pct) + " %"}</td><td>${fmt(w.scale_to_centre)}</td>`; }).join("") + "</tr>";
   }
   document.getElementById("metrics").innerHTML = h;
 }
 scene.background = new THREE.Color(css("--scene"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => scene.background = new THREE.Color(css("--scene")));
-resize(); show(); setCam("cam");
+const slider = document.getElementById("time"), tout = document.getElementById("timeout"), playb = document.getElementById("play");
+const clock = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
+slider.max = DATA.frames.length - 1;
+document.getElementById("timegroup").hidden = DATA.frames.length < 2;
+function setFrame(i){ fi = i; slider.value = i; tout.textContent = clock(DATA.frames[i].t); show(); }
+slider.oninput = () => setFrame(+slider.value);
+let timer = null;
+playb.onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; }
+  else timer = setInterval(() => setFrame((fi + 1) % DATA.frames.length), 500);
+  playb.setAttribute("aria-pressed", !!timer); playb.textContent = timer ? "Pausa" : "Reproducir";
+};
+resize(); setFrame(0); setCam("cam");
 (function loop(){ controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
 </script>
 </html>

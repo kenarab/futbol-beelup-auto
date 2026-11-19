@@ -22,8 +22,8 @@ VENDOR = {  # three.js r128 (MIT): cdnjs three.js/r128/three.min.js, npm three@0
     "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
     "OrbitControls.js": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
 }
-MODELS = {"small": ("Small", "35 M parámetros · 0,14 GB"), "vitl": ("ViT-L", "326 M parámetros · 1,32 GB")}
-VIEWS = ["izquierda", "lejos", "centro", "cerca", "derecha"]
+MODELS = {"small": ("Small", "35 M parámetros · 0,14 GB"), "vitl": ("ViT-L", "326 M parámetros · 1,32 GB"),
+          "vitl9": ("ViT-L · 9 vistas", "326 M parámetros · 1,32 GB")}
 QUANT = 8000  # int16 units per median radius
 
 
@@ -91,6 +91,7 @@ def owner_mask(points, rotations, index, fov_x_deg, width, height):
 
 def model_block(npz, report, stride=3):
     allp, allc, allv, views = [], [], [], []
+    VIEWS = list(report["views"])
     rotations = [npz[f"{vn}_R"] for vn in VIEWS]
     fov = report.get("fov_x_deg", report.get("fov"))
     stats = {"edge_dropped": 0, "overlap_dropped": 0}
@@ -114,28 +115,40 @@ def model_block(npz, report, stride=3):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run-dir", required=True, type=Path)
-    ap.add_argument("--time", required=True, type=int)
+    ap.add_argument("--times", required=True, help="comma-separated source seconds, as in the probe")
+    ap.add_argument("--tags", default=",".join(MODELS), help="comma-separated model tags to include if present")
     ap.add_argument("--match", required=True)
     ap.add_argument("--vendor", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     a = ap.parse_args()
-    data = {"t": a.time, "models": {}}
-    for tag, (name, sub) in MODELS.items():
-        stem = a.run_dir / f"rot-{tag}-{a.time}"
-        if stem.with_suffix(".npz").exists():
-            block = model_block(np.load(stem.with_suffix(".npz")), json.loads(stem.with_suffix(".json").read_text()))
-            data["models"][tag] = {"name": name, "sub": sub, **block}
-    if not data["models"]:
-        raise SystemExit(f"no rot-*-{a.time}.npz in {a.run_dir}")
-    data["meta"] = (f"Partido {a.match} · cuadro {a.time} s · cinco rotaciones virtuales del fisheye corregido"
-                    " · MoGe2 · prueba exploratoria")
+    times = [float(x) for x in a.times.split(",")]
+    frames, view_names = [], None
+    for t in times:
+        models = {}
+        for tag in a.tags.split(","):
+            stem = a.run_dir / f"rot-{tag}-{t:g}"
+            if not stem.with_suffix(".npz").exists():
+                continue
+            report = json.loads(stem.with_suffix(".json").read_text())
+            names = list(report["views"])
+            if view_names is None or len(names) > len(view_names):
+                view_names = names
+            name, sub = MODELS[tag]
+            models[tag] = {"name": name, "sub": sub, **model_block(np.load(stem.with_suffix(".npz")), report)}
+        if models:
+            frames.append({"t": t, "models": models})
+    if not frames:
+        raise SystemExit(f"no rot-<tag>-<time>.npz for {a.times} in {a.run_dir}")
+    span = f"cuadro {times[0]:g} s" if len(frames) == 1 else f"{len(frames)} cuadros, {frames[0]['t']:g}–{frames[-1]['t']:g} s"
+    data = {"views": view_names, "frames": frames,
+            "meta": f"Partido {a.match} · {span} · {len(view_names)} rotaciones virtuales del fisheye corregido · MoGe2 · exploratorio"}
     html = (TEMPLATE.read_text()
             .replace("/*THREE*/", vendor_script(a.vendor, "three.min.js"))
             .replace("/*ORBIT*/", vendor_script(a.vendor, "OrbitControls.js"))
             .replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)))
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(html)
-    print(json.dumps({"output": str(a.output), "models": list(data["models"]), "bytes": len(html.encode())}))
+    print(json.dumps({"output": str(a.output), "frames": len(frames), "views": len(view_names), "bytes": len(html.encode())}))
 
 
 if __name__ == "__main__":

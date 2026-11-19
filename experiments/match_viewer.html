@@ -434,7 +434,8 @@ async function renderScene3d(id) {
   if (match?.id !== id) return;
   box.hidden = !pages.length;
   pages.forEach(p => {
-    const b = el('button', '', `${Math.floor(p.time / 60)}:${String(p.time % 60).padStart(2, '0')}`);
+    const clock = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(t % 1 ? 1 : 0).padStart(t % 1 ? 4 : 2, '0')}`;
+    const b = el('button', '', p.end ? `${clock(p.time)}–${clock(p.end)}` : clock(p.time));
     b.onclick = () => {
       video.currentTime = p.time; video.pause();
       frame.src = `/media/scene3d/${id}/${encodeURIComponent(p.name)}`; frame.hidden = false;

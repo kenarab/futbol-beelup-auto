@@ -7,7 +7,7 @@ rays and the remaining median disagreement is reported. Exploratory, CPU by defa
 not the FE-003 GPU pilot.
 
 Example:
-  .venv/bin/python -I -W ignore experiments/scene3d_probe.py --video MATCH.mp4 --time 938 \
+  .venv/bin/python -I -W ignore experiments/scene3d_probe.py --video MATCH.mp4 --times 938,938.5 --views 9 \
     --lens experiments/configs/lens-cancha3.json --weights W/model.pt --tag vitl \
     --moge-src SRC/moge --packages PKG --out OUT
 """
@@ -22,6 +22,8 @@ from pathlib import Path
 import numpy as np
 
 VIEWS = {"izquierda": (-40, 0), "lejos": (0, -22), "centro": (0, 0), "cerca": (0, 25), "derecha": (40, 0)}
+DIAGONALS = {"lejos-izquierda": (-40, -22), "lejos-derecha": (40, -22), "cerca-izquierda": (-40, 25), "cerca-derecha": (40, 25)}
+VIEW_SETS = {5: VIEWS, 9: {**VIEWS, **DIAGONALS}}
 
 
 def rotation(view_basis, yaw_deg, pitch_deg):
@@ -89,7 +91,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for k in ("video", "lens", "weights", "moge-src", "packages", "out"):
         ap.add_argument(f"--{k}", required=True, type=Path)
-    ap.add_argument("--time", required=True, type=float)
+    ap.add_argument("--times", required=True, help="comma-separated source seconds, e.g. 938,938.5")
+    ap.add_argument("--views", type=int, choices=sorted(VIEW_SETS), default=5)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--fov", type=float, default=80.0)
     ap.add_argument("--width", type=int, default=518)
@@ -104,14 +107,21 @@ def main():
     from moge.model.v2 import MoGeModel
 
     lens = json.loads(a.lens.read_text())
+    views = VIEW_SETS[a.views]
     rays, fx = view_rays(a.width, a.height, a.fov)
-    fish = decode_frame(a.video, a.time)
     torch.set_num_threads(a.threads)
     t0 = time.time()
     model = MoGeModel.from_pretrained(str(a.weights)).to(a.device).eval()
     load_s = time.time() - t0
+    a.out.mkdir(parents=True, exist_ok=True)
+    for t in [float(x) for x in a.times.split(",")]:
+        run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s)
+
+
+def run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s):
+    fish = decode_frame(a.video, t)
     res = {}
-    for name, (yaw, pitch) in VIEWS.items():
+    for name, (yaw, pitch) in views.items():
         R = rotation(lens["view_basis_columns"], yaw, pitch)
         mx, my, ok = remap_maps(lens, R, rays)
         img = cv2.remap(fish, mx, my, cv2.INTER_LINEAR)
@@ -121,29 +131,29 @@ def main():
             o = model.infer(x, fov_x=a.fov, use_fp16=a.device != "cpu")
         res[name] = dict(R=R, img=img, pts=o["points"].cpu().numpy(), normal=o["normal"].cpu().numpy(),
                          mask=(o["mask"].cpu().numpy() > .5) & ok, infer_s=time.time() - t1)
-        print(name, round(res[name]["infer_s"], 1), "s", flush=True)
+        print(t, name, round(res[name]["infer_s"], 1), "s", flush=True)
 
     c = res["centro"]
     rc = np.linalg.norm(c["pts"], axis=-1)
-    report = {"tag": a.tag, "time_s": a.time, "fov_x_deg": a.fov, "size": [a.width, a.height], "device": a.device,
+    report = {"tag": a.tag, "time_s": t, "fov_x_deg": a.fov, "size": [a.width, a.height], "device": a.device,
               "load_s": round(load_s, 2), "views": {}}
     for name, r in res.items():
         rr = np.linalg.norm(r["pts"], axis=-1)
         scale, dis, n = shared_ray_scale((rays @ r["R"].T) @ c["R"], rr, rc, r["mask"], c["mask"], fx, a.width, a.height)
-        entry = dict(yaw_pitch_deg=VIEWS[name], infer_s=round(r["infer_s"], 1), valid=round(float(r["mask"].mean()), 3),
+        entry = dict(yaw_pitch_deg=views[name], infer_s=round(r["infer_s"], 1), valid=round(float(r["mask"].mean()), 3),
                      shared_px=n, scale_to_centre=round(scale, 3) if scale == scale else None,
                      median_disagreement_pct=round(100 * (math.exp(dis) - 1), 2) if dis == dis else None)
         if scale != scale:
             scale, entry["note"] = 1.0, "no overlap with centre; unaligned"
         r["scale"] = scale
         report["views"][name] = entry
-    stem = a.out / f"rot-{a.tag}-{int(a.time)}"
-    a.out.mkdir(parents=True, exist_ok=True)
+    stem = a.out / f"rot-{a.tag}-{t:g}"
+    # one compressed block per frame, written once (no per-view files)
     np.savez_compressed(stem.with_suffix(".npz"), **{
         f"{n}_{k}": ((r["pts"] @ r["R"].T) * r["scale"]).astype(np.float16) if k == "pts" else r[k]
         for n, r in res.items() for k in ("R", "img", "pts", "mask", "normal")})
     stem.with_suffix(".json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
-    print(json.dumps(report, ensure_ascii=False))
+    print(json.dumps(report, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
