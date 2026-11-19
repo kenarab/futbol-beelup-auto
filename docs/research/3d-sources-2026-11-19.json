@@ -1,0 +1,193 @@
+{
+  "retrieved_utc": "2026-11-19T03:25:06.238572+00:00",
+  "scope": "Public source metadata/README/licenses only; no code installation, weights or inference",
+  "repositories": [
+    {
+      "repository": "microsoft/MoGe",
+      "revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/microsoft/MoGe/74fbce054ebed49800de42d0ad0e83495065719a/README.md",
+          "sha256": "b940dbb7c39bdc96cdd9a707b0ec7c19733c8ef92681b734ac4d9393adad5c21"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/microsoft/MoGe/74fbce054ebed49800de42d0ad0e83495065719a/LICENSE",
+          "sha256": "ad7d951c80c5fc2b2bce035f2041bc0a0dbf9028c8ecc4c9a8e1fba8130b6b59"
+        }
+      ]
+    },
+    {
+      "repository": "ByteDance-Seed/Depth-Anything-3",
+      "revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/README.md",
+          "sha256": "91679cf6df290b6af439c85f29a2440ce10353a1063ae4f599e9c734ec3096a8"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/LICENSE",
+          "sha256": "78446e29c48900cda82620a8df183cca61f0a595e05a49d0401a5fd604dd1870"
+        }
+      ]
+    },
+    {
+      "repository": "facebookresearch/vggt",
+      "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/README.md",
+          "sha256": "56426b9aea25174ccbc4c2c37a3a22107fd8b5ac9dc5a8bf008e7457402ed3bd"
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/LICENSE.txt",
+          "sha256": "b94e46746792d1adfa0ebdbccada5d4576d244ae230be9de8a46b5868fff001b"
+        }
+      ]
+    },
+    {
+      "repository": "apple-aiml-research/ml-sharp",
+      "revision": "aed6527499ef91cba3b54c18d49a870f25947190",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-sharp/aed6527499ef91cba3b54c18d49a870f25947190/README.md",
+          "sha256": "988c298e23e8ea133bf01bd2f3ef0418c0961d1b94020304e96c247f82b17cbb"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-sharp/aed6527499ef91cba3b54c18d49a870f25947190/LICENSE",
+          "sha256": "cf9fd1ebe78d3effd9f782d053ffbed7f69b033e5260e706c0f216e0bd4675fa"
+        },
+        {
+          "path": "LICENSE_MODEL",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-sharp/aed6527499ef91cba3b54c18d49a870f25947190/LICENSE_MODEL",
+          "sha256": "e177a921ef25a523c429c6916e819c769bb4942619aadd16afe0108105a2baaf"
+        }
+      ]
+    },
+    {
+      "repository": "facebookresearch/sam-3d-body",
+      "revision": "b5c765a0d89d789985e186d396315e7590887b94",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/facebookresearch/sam-3d-body/b5c765a0d89d789985e186d396315e7590887b94/README.md",
+          "sha256": "95a4a2f373a56dc433deff5bc07581539b2a9f328918e078890f6158e4431fbb"
+        },
+        {
+          "path": "INSTALL.md",
+          "url": "https://raw.githubusercontent.com/facebookresearch/sam-3d-body/b5c765a0d89d789985e186d396315e7590887b94/INSTALL.md",
+          "sha256": "63a732dadcbabc444d480fbb9fd229e191308dda8b64edf24476cdd55577c3a8"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/facebookresearch/sam-3d-body/b5c765a0d89d789985e186d396315e7590887b94/LICENSE",
+          "sha256": "b3a5a0e2d973ab80e6610ccf1cffc40756050d0ace3cd4fec879b3ec290b2e9b"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model_id": "Ruicheng/moge-2-vits-normal",
+      "revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+      "license": "mit",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 1519,
+          "lfs": null
+        },
+        {
+          "path": "README.md",
+          "bytes": 87,
+          "lfs": null
+        },
+        {
+          "path": "model.pt",
+          "bytes": 140550416,
+          "lfs": {
+            "sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+            "size": 140550416,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "depth-anything/DA3-SMALL",
+      "revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 1519,
+          "lfs": null
+        },
+        {
+          "path": "README.md",
+          "bytes": 4694,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "bytes": 1202,
+          "lfs": null
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 137248940,
+          "lfs": {
+            "sha256": "364492e38a3a06d221ac75da7f6621ada3f2361cd24fde11ba79091e9f40efcf",
+            "size": 137248940,
+            "pointerSize": 134
+          }
+        }
+      ]
+    }
+  ],
+  "moge_v2_candidate": {
+    "repository": "microsoft/MoGe",
+    "revision": "925b8ed835a7a9cdb7578ba15c658a0afc969030",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/microsoft/MoGe/925b8ed835a7a9cdb7578ba15c658a0afc969030/README.md",
+    "sha256": "20a0b3443fc29f4d5197e6408e2681367ca4170ce46eee58e8aa6f1a0993ac48",
+    "selection": "README revision before MoGe3 release; v2 dependency isolation still requires check"
+  },
+  "local_context": {
+    "input_revision": "9130f7fa73547ca050184c3517540377936257f2",
+    "working_evidence": [
+      {
+        "path": "docs/specs/FE-001-fisheye-correction.md",
+        "sha256": "6fa0498e0a4a11b3965d5565c98e48965e908c584d601a0f223e655dbdf5edd8",
+        "status": "working snapshot; may include pre-existing uncommitted changes"
+      },
+      {
+        "path": "docs/specs/FE-002-isometric-view.md",
+        "sha256": "2fae8f957fff30f90ffd59330380e418c3764a5f450c3d5ac71b00913bad585f",
+        "status": "working snapshot; may include pre-existing uncommitted changes"
+      },
+      {
+        "path": "docs/specs/HL-002-candidates-viewer-and-zoom.md",
+        "sha256": "324503a80cd3e280e375f27c6c139889118e040d34d96244e582e832085c832e",
+        "status": "working snapshot; may include pre-existing uncommitted changes"
+      },
+      {
+        "path": "experiments/configs/lens-cancha3.json",
+        "sha256": "433816f0f792558fccd4ea2d98a56dac08acf6beec7287ea61344d8f9ac06e1b",
+        "status": "working snapshot; may include pre-existing uncommitted changes"
+      },
+      {
+        "path": "experiments/configs/cancha3-measures.json",
+        "sha256": "cabbb739da6ff88acb434d8d02bcc1084c0ab93660222ea01a680cf182c261ee",
+        "status": "working snapshot; may include pre-existing uncommitted changes"
+      }
+    ]
+  }
+}

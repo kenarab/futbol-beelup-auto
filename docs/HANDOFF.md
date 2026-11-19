@@ -5,11 +5,25 @@ to launch Claude, another reviewer, a download, a service or a GPU experiment.
 The October handoff is superseded by this snapshot; its full text remains in
 Git at2ff255b. Latest completed task before this closure:00536ac.
 
+## New request for Claude: local3D reconstruction
+
+Read [FE-003](specs/FE-003-local-3d-reconstruction.md) first, including the owner's
+clarification: moving/turning players can provide different relative body views,
+while a virtual pan over one frame adds no camera baseline. The SPEC compares
+original, rectilinear and Pannini inputs and separates scene geometry from later
+body reconstruction. Candidate local weights are pinned (MoGe2 Small140.6MB,
+DA3 Small137.2MB); neither was downloaded/installed/run. Larger/other alternatives,
+license distinctions, proposed budgets and acceptance checks are documented.
+
+The owner requested the SPEC and its transfer to Claude, not execution in this
+session. No new agent/model/service was launched. This is the latest requested
+design task; the rest of this handoff preserves the previous project state.
+
 ## Read first and preserve the worktree
 
 Read current AGENTS.md, this document, docs/SPECIFICATIONS.md and the relevant
-spec before acting. Follow the owner's next instruction; this handoff does not
-choose a new experiment. Project coordinator: @agente_coordinador.
+spec before acting. Follow the owner's next instruction; FE-003 specifies the new experiment idea
+without launching it. Project coordinator: @agente_coordinador.
 
 The checkout intentionally has pre-existing uncommitted work. Do not reset,
 stash, clean, overwrite or commit it merely to make a GPU profile admissible.

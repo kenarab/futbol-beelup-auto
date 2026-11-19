@@ -475,3 +475,40 @@ specs and geometry audit, preserved dirty-worktree inventory, historical October
 result audits, current archive-status/catalog read-only checks and current user
 workspace/buffering instructions. Distinguish prior runtime evidence from checks
 performed today. Daily git fetch origin succeeded; no pull/merge/reset.
+
+## Local3D reconstruction specification — 2026-11-19
+
+- **Owner request and clarification, 2026-11-19:** corrected fisheye looks3D;
+  research locally installable reconstruction methods, write the SPEC and leave
+  it for Claude. Camera fixed, but moving/turning objects can be seen from other
+  relative directions. FE-003 preserves this hypothesis and separates actual
+  body motion from same-center virtual reprojection. This delivery installs,
+  downloads and executes no models and launches no agent.
+- **MoGe source:** Microsoft README/code license at74fbce054ebed49800de42d0ad0e83495065719a;
+  pre-v3 candidate925b8ed835a7a9cdb7578ba15c658a0afc969030. Supports monocular
+  point/depth/normal geometry, optional FOV and version-specific runtime choice.
+  Selected Ruicheng/moge-2-vits-normal revision26b477f41595707c5db6770294c0d1721e8ed4ed:
+  publisher metadata says MIT, model.pt140550416B; exact LFS digest in inventory.
+- **DA3 source:** ByteDance-Seed/Depth-Anything-3 at3d835ec1a5802d64a8b8b15f817a1ab54809bfe4,
+  README model table/API/license. Selected depth-anything/DA3-SMALL revision
+  e08cab65ca0ec38e7826075418411ab90cab4da3: Apache2.0, safetensors137248940B.
+  Supports relative depth/pose conditioning, not its own Gaussian or metric head.
+- **Other official references:** SHARP README/LICENSE_MODEL at
+  aed6527499ef91cba3b54c18d49a870f25947190 (single-image Gaussian rendering,
+  research-only model terms); VGGT README/LICENSE.txt at
+  a288dd0f14786c93483e45524328726ab7b1b4ce (geometry and checkpoint-specific terms);
+  SAM3D Body README/INSTALL/LICENSE atb5c765a0d89d789985e186d396315e7590887b94
+  (human meshes, optional prompts, checkpoint access and SAM License).
+- **Camera reference:** https://colmap.github.io/cameras.html, Camera Models and
+  Projection sections retrieved2026-11-19: distinguish fisheye from pinhole and
+  preserve camera-coordinate conventions. Does not establish our lens accuracy.
+- **Project/local design sources:** working FE-001/FE-002/HL-002 and lens config
+  are implementation evidence, not metric ground truth. Current
+  arquitectura-software skill (read2026-11-19) requires Rust engine/CLI and pinned
+  dependencies; escritura-disco requires buffered block output and IO measurement.
+  FE-003 sample limits, control comparisons and validation are local decisions.
+
+Immutable URLs, documentation hashes and published weight metadata are stored in
+`docs/research/3d-sources-2026-11-19.json`; retrieval2026-11-19T03:25Z. References
+are not runtime/VRAM compatibility evidence. FE-003 status is specified for Claude;
+no independent reviewer or implementation validation is claimed.
