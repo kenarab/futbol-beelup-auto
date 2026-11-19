@@ -39,6 +39,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [Match rosters](match-rosters.md) | Owner-supplied team lists, verbatim and parsed, under `docs/rosters/` |
 | [HL-002](HL-002-candidates-viewer-and-zoom.md) | Audio review candidates, local match viewer with notes, and play zoom exercise |
 | [FE-001](FE-001-fisheye-correction.md) | Library camera model, corrected viewer image, Lean proofs and metric calibration |
+| [FE-003](FE-003-local-3d-reconstruction.md) | Local 3D reconstruction: MoGe2 over same-center rotations, local self-contained viewer |
 
 ## Review and execution ownership
 

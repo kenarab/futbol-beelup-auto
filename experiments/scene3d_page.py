@@ -1,0 +1,108 @@
+"""Build the local FE-003 3D viewer: one self-contained HTML file, opened from disk.
+
+No server and no network at view time: three.js r128 and OrbitControls are read from a
+local vendor directory, verified against pinned SHA256 and inlined; point clouds and
+view images are embedded. Inputs are rot-<tag>-<time>.npz/.json from scene3d_probe.py.
+
+Example:
+  .venv/bin/python -I experiments/scene3d_page.py --run-dir OUT --time 938 --match 37434351 \
+    --vendor ~/home.codex/tmp/vendor-three-r128 --output OUT/cancha3d-938.html
+"""
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+TEMPLATE = Path(__file__).with_name("scene3d_viewer.html")
+VENDOR = {  # three.js r128 (MIT): cdnjs three.js/r128/three.min.js, npm three@0.128.0 examples/js/controls
+    "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "OrbitControls.js": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+}
+MODELS = {"small": ("Small", "35 M parámetros · 0,14 GB"), "vitl": ("ViT-L", "326 M parámetros · 1,32 GB")}
+VIEWS = ["izquierda", "lejos", "centro", "cerca", "derecha"]
+QUANT = 8000  # int16 units per median radius
+
+
+def vendor_script(directory, name):
+    data = (directory / name).read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != VENDOR[name]:
+        raise SystemExit(f"{name}: sha256 {digest} does not match pinned {VENDOR[name]}")
+    return data.decode().replace("</script", "<\\/script")
+
+
+def jpg(rgb, quality=78):
+    ok, buf = cv2.imencode(".jpg", np.ascontiguousarray(rgb[:, :, ::-1]), [cv2.IMWRITE_JPEG_QUALITY, quality])
+    if not ok:
+        raise RuntimeError("jpeg encode failed")
+    return "data:image/jpeg;base64," + base64.b64encode(buf).decode()
+
+
+def depth_rgb(points, mask):
+    r = np.linalg.norm(points, axis=-1)
+    lo, hi = np.percentile(r[mask], [2, 98])
+    d = np.nan_to_num(np.clip((r - lo) / max(hi - lo, 1e-9), 0, 1))
+    out = cv2.applyColorMap((255 * (1 - d)).astype(np.uint8), cv2.COLORMAP_TURBO)[:, :, ::-1].copy()
+    out[~mask] = 0
+    return out
+
+
+def quantise(points, stride=3, keep_pct=99):
+    """Grid-subsample masked pixels; drop the farthest 1 %; normalise median radius to 1."""
+    pts, cols, ids = points
+    r = np.linalg.norm(pts, axis=1)
+    keep = r < np.percentile(r, keep_pct)
+    pts, cols, ids = pts[keep], cols[keep], ids[keep]
+    s = float(np.median(np.linalg.norm(pts, axis=1)))
+    q = np.clip(np.round(pts / s * QUANT), -32767, 32767).astype("<i2")
+    return q, cols.astype(np.uint8), ids.astype(np.uint8)
+
+
+def model_block(npz, report, stride=3):
+    allp, allc, allv, views = [], [], [], []
+    for vi, vn in enumerate(VIEWS):
+        pts = npz[f"{vn}_pts"].astype(np.float32)
+        m, img = npz[f"{vn}_mask"], npz[f"{vn}_img"]
+        views.append({"name": vn, "img": jpg(img), "depth": jpg(depth_rgb(pts, m)), **report["views"][vn]})
+        sel = m.copy()
+        sel[np.arange(sel.shape[0]) % stride != 0] = False
+        sel[:, np.arange(sel.shape[1]) % stride != 0] = False
+        allp.append(pts[sel]); allc.append(img[sel]); allv.append(np.full(int(sel.sum()), vi, np.uint8))
+    q, c, v = quantise((np.concatenate(allp), np.concatenate(allc), np.concatenate(allv)))
+    enc = lambda a: base64.b64encode(a.tobytes()).decode()
+    return {"n": int(len(q)), "load_s": report["load_s"], "views": views, "p": enc(q), "c": enc(c), "v": enc(v)}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--run-dir", required=True, type=Path)
+    ap.add_argument("--time", required=True, type=int)
+    ap.add_argument("--match", required=True)
+    ap.add_argument("--vendor", required=True, type=Path)
+    ap.add_argument("--output", required=True, type=Path)
+    a = ap.parse_args()
+    data = {"t": a.time, "models": {}}
+    for tag, (name, sub) in MODELS.items():
+        stem = a.run_dir / f"rot-{tag}-{a.time}"
+        if stem.with_suffix(".npz").exists():
+            block = model_block(np.load(stem.with_suffix(".npz")), json.loads(stem.with_suffix(".json").read_text()))
+            data["models"][tag] = {"name": name, "sub": sub, **block}
+    if not data["models"]:
+        raise SystemExit(f"no rot-*-{a.time}.npz in {a.run_dir}")
+    data["meta"] = (f"Partido {a.match} · cuadro {a.time} s · cinco rotaciones virtuales del fisheye corregido"
+                    " · MoGe2 · prueba exploratoria")
+    html = (TEMPLATE.read_text()
+            .replace("/*THREE*/", vendor_script(a.vendor, "three.min.js"))
+            .replace("/*ORBIT*/", vendor_script(a.vendor, "OrbitControls.js"))
+            .replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)))
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    a.output.write_text(html)
+    print(json.dumps({"output": str(a.output), "models": list(data["models"]), "bytes": len(html.encode())}))
+
+
+if __name__ == "__main__":
+    main()

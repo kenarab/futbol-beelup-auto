@@ -105,3 +105,15 @@ Offline timeline regression checks:
 ```sh
 .venv/bin/python -B -m unittest discover -s experiments -p 'test_ten_minute_upscale.py' -v
 ```
+
+FE-003 exploratory 3D probe (MoGe2 over five same-center rotations) and its local,
+self-contained viewer (open the HTML from disk; no server, no network):
+
+```sh
+.venv/bin/python -I -W ignore experiments/scene3d_probe.py --video "$FUTBOL_DATA_DIR/matches/37434351/match.mp4" \
+  --time 938 --lens experiments/configs/lens-cancha3.json --weights <model.pt> --tag vitl \
+  --moge-src <MoGe@925b8ed> --packages <isolated utils3d target> --out "$FUTBOL_DATA_DIR/outputs/scene3d-37434351"
+.venv/bin/python -I experiments/scene3d_page.py --run-dir "$FUTBOL_DATA_DIR/outputs/scene3d-37434351" --time 938 \
+  --match 37434351 --vendor <three r128 dir> --output "$FUTBOL_DATA_DIR/outputs/scene3d-37434351/cancha3d-938.html"
+.venv/bin/python -B -m unittest experiments/test_scene3d_probe.py -v
+```

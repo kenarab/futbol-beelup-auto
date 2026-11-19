@@ -512,3 +512,23 @@ Immutable URLs, documentation hashes and published weight metadata are stored in
 `docs/research/3d-sources-2026-11-19.json`; retrieval2026-11-19T03:25Z. References
 are not runtime/VRAM compatibility evidence. FE-003 status is specified for Claude;
 no independent reviewer or implementation validation is claimed.
+
+## Local3D exploratory probe and local viewers — 2026-11-19
+
+- **Owner requests, 2026-11-19:** a short exercise to judge promise, a larger model,
+  feedback on a page, then same-center rotations of the corrected camera as model
+  input; finally "visores siempre locales", recorded in AGENTS.md (Local viewers) and
+  forwarded to Metodología for twin SPECs in other projects. Evidence and limits:
+  FE-003 amendment of this date.
+- **MoGe2 ViT-L weights:** Hugging Face Ruicheng/moge-2-vitl-normal revision
+  cb0e8bbd6b1e243589717c78e750b1ba4c093acf, API metadata retrieved2026-11-19:
+  license mit, model.pt1323815904B, LFS SHA256
+  280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01; local digest matched.
+- **three.js r128 (MIT):** cdnjs three.js/r128/three.min.js SHA256
+  9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2 and npm
+  three@0.128.0 examples/js/controls/OrbitControls.js SHA256
+  02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2, retrieved
+  2026-11-19, pinned in experiments/scene3d_page.py and inlined into the local page.
+- **Local design decisions:** five-view rotation set, shared-ray scale alignment and
+  median disagreement metric, and the self-contained viewer. Rotations add coverage
+  and consistency checks, not parallax; no metric or accuracy claim.

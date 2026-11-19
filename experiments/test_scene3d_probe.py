@@ -1,0 +1,99 @@
+import json
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import scene3d_page
+import scene3d_probe as sp
+
+LENS = {"circle_radius": 504.2, "params": {"cx": 514.7, "cy": 508.2, "f": 421.8, "k1": -0.0778, "k2": 0.0}}
+BASIS = np.eye(3)
+
+
+class Rotations(unittest.TestCase):
+    def test_every_view_is_a_pure_rotation_with_shared_centre(self):
+        for yaw, pitch in sp.VIEWS.values():
+            R = sp.rotation(BASIS, yaw, pitch)
+            np.testing.assert_allclose(R @ R.T, np.eye(3), atol=1e-12)
+            self.assertAlmostEqual(np.linalg.det(R), 1.0, places=12)
+
+    def test_centre_view_axis_maps_to_lens_centre(self):
+        rays, _ = sp.view_rays(4, 2, 80)
+        x, y, th = sp.fisheye_project(np.array([0.0, 0.0, 1.0]), LENS["params"])
+        self.assertAlmostEqual(float(x), 514.7)
+        self.assertAlmostEqual(float(y), 508.2)
+        self.assertEqual(float(th), 0.0)
+
+    def test_yaw_moves_view_centre_by_that_angle(self):
+        R = sp.rotation(BASIS, 40, 0)
+        axis = R @ np.array([0.0, 0.0, 1.0])
+        self.assertAlmostEqual(math.degrees(math.acos(axis[2])), 40.0, places=9)
+
+    def test_view_rays_span_requested_fov(self):
+        rays, fx = sp.view_rays(518, 388, 80)
+        edge = math.degrees(math.atan(abs(rays[0, 0, 0]))) + math.degrees(math.atan(0.5 / fx))
+        self.assertAlmostEqual(edge, 40.0, places=1)
+
+    def test_rays_outside_image_circle_are_masked(self):
+        rays, _ = sp.view_rays(64, 48, 80)
+        _, _, ok = sp.remap_maps(LENS, sp.rotation(BASIS, 0, 85), rays)
+        self.assertFalse(ok[0].any())
+        _, _, ok = sp.remap_maps(LENS, sp.rotation(BASIS, 0, 0), rays)
+        self.assertTrue(ok.all())
+
+
+class SharedRays(unittest.TestCase):
+    def setUp(self):
+        self.w, self.h = 64, 48
+        self.rays, self.fx = sp.view_rays(self.w, self.h, 80)
+        self.r = 2.0 + np.random.default_rng(1).random((self.h, self.w))
+        self.mask = np.ones((self.h, self.w), bool)
+
+    def test_identical_view_has_unit_scale_and_no_disagreement(self):
+        s, d, n = sp.shared_ray_scale(self.rays, self.r, self.r, self.mask, self.mask, self.fx, self.w, self.h)
+        self.assertAlmostEqual(s, 1.0)
+        self.assertAlmostEqual(d, 0.0)
+        self.assertEqual(n, self.w * self.h)
+
+    def test_scaled_view_recovers_the_scale(self):
+        s, d, _ = sp.shared_ray_scale(self.rays, self.r / 3, self.r, self.mask, self.mask, self.fx, self.w, self.h)
+        self.assertAlmostEqual(s, 3.0, places=9)
+        self.assertAlmostEqual(d, 0.0, places=9)
+
+    def test_no_overlap_is_reported_not_aligned(self):
+        behind = self.rays * np.array([1, 1, -1])
+        s, d, n = sp.shared_ray_scale(behind, self.r, self.r, self.mask, self.mask, self.fx, self.w, self.h)
+        self.assertTrue(math.isnan(s) and math.isnan(d))
+        self.assertEqual(n, 0)
+
+
+class Page(unittest.TestCase):
+    def test_vendor_hash_mismatch_stops(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "three.min.js").write_text("not three")
+            with self.assertRaises(SystemExit):
+                scene3d_page.vendor_script(Path(d), "three.min.js")
+
+    def test_quantise_normalises_median_radius(self):
+        rng = np.random.default_rng(2)
+        pts = rng.normal(size=(1000, 3)) * 5
+        q, c, v = scene3d_page.quantise((pts, np.zeros((1000, 3)), np.zeros(1000)))
+        r = np.linalg.norm(q.astype(float), axis=1)
+        self.assertAlmostEqual(float(np.median(r)) / scene3d_page.QUANT, 1.0, delta=0.01)
+        self.assertEqual(len(q), len(c))
+
+    def test_template_has_no_external_loads(self):
+        html = scene3d_page.TEMPLATE.read_text()
+        self.assertNotIn("http://", html)
+        self.assertNotIn("https://", html)
+        for slot in ("/*THREE*/", "/*ORBIT*/", "/*DATA*/null"):
+            self.assertIn(slot, html)
+
+
+if __name__ == "__main__":
+    unittest.main()

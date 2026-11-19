@@ -17,6 +17,13 @@
 - Use the local GPU through reproducible command workers; start with one GPU worker and reserve output paths. GPU inference is separate from hosted coding model profiles.
 - Minimize repeated calls and unchanged checks. Never silently substitute model IDs or increase model cost.
 
+## Local viewers · 19/11/2026
+
+Owner rule: viewers, reports and previews for this project stay local. Do not
+publish them on claude.ai (artifacts) or any hosted page. Build self-contained
+files or 127.0.0.1 services; vendor or inline pinned libraries instead of loading
+them from a CDN at view time. Publication to Nexo's portal goes through Nexo.
+
 ## Specification-driven development
 
 - Convert requested behavior into a bounded specification under `docs/specs/`

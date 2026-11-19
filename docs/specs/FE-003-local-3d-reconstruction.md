@@ -228,3 +228,53 @@ Local design decisions are the input comparison, static/body separation, sample
 and budget bounds, Rust/upstream-worker boundary and acceptance checks above.
 Fixed-camera observability and player-motion reasoning are geometric deductions,
 not measured model performance. Compatibility with our footage/GPU remains unverified.
+
+## Amendment 2026-11-19: exploratory probe, rotations and local viewer
+
+Owner asks, the same day, for a short exercise "to see if it is promising", a larger
+model, viewing on a local page, and rotations of the corrected camera fed to the model.
+This is an exploratory CPU probe, not the bounded GPU pilot above, which remains as
+specified (Nexo profile, clean pinned HEAD, 8 frames, three input representations).
+
+- Same-center rotations (owner idea). Five80degree rectilinear views of one frame,
+  yaw/pitch (-40,0) (0,-22) (0,0) (0,25) (40,0) about the lens view basis. They add
+  coverage (each zone near some view centre) and an overlap consistency check; they
+  add no parallax. Per-view points are rotated back to the fisheye frame; one scale
+  per view is aligned to the centre on shared rays; the remaining median distance
+  disagreement is the reported metric. It measures self-consistency, not accuracy.
+- Second candidate: Ruicheng/moge-2-vitl-normal revision
+  cb0e8bbd6b1e243589717c78e750b1ba4c093acf, MIT per publisher metadata,
+  model.pt1323815904B, LFS SHA256
+  280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01 (download verified).
+  Small weights: SHA256 matched the inventory. Code: MoGe925b8ed (v2), utils3d at
+  its requirement pin, installed `--no-deps` in an isolated `~/home.codex/tmp` target,
+  huggingface_hub replaced by an offline stub; the project venv was not modified.
+- Results, match37434351 at938s, CPU, lens config from the dirty worktree
+  (lens-cancha3.json SHA256 433816f0…, not an immutable source):
+
+  | View | Small scale / disagreement | ViT-L scale / disagreement |
+  | --- | ---: | ---: |
+  | izquierda | 0.283 / 2.6% | 0.724 / 4.13% |
+  | lejos | 0.509 / 8.24% | 1.781 / 8.66% |
+  | cerca | 0.129 / 13.47% | 0.754 / 2.92% |
+  | derecha | 0.461 / 7.85% | 1.279 / 1.5% |
+
+  Inference per view: Small7–19s, ViT-L24–31s; peak RSS2.3 and3.5GB. ViT-L shows
+  sharper, separated player silhouettes, the ball and the goal frame (visual
+  inspection by Claude, not owner review). Per-view metric scale is unstable for both
+  models; no metre claim. Earlier single-view runs: raw fisheye gives a bowl-shaped
+  field (expected out-of-distribution); the optical-axis view shows only turf.
+- Local viewer. `experiments/scene3d_probe.py` (inference, rotation geometry) and
+  `experiments/scene3d_page.py` build one self-contained HTML file opened from disk:
+  three.js r128 and OrbitControls inlined after SHA256 check, data embedded, no
+  server, no network at view time. Outputs under
+  `$FUTBOL_DATA_DIR/outputs/scene3d-<match>/`. A copy published once on claude.ai
+  during this session was against the owner's rule recorded in AGENTS.md (viewers
+  stay local); it is not a project deliverable.
+- Checks: `experiments/test_scene3d_probe.py` (11 tests: pure rotations, lens-centre
+  axis, FOV span, circle mask, shared-ray scale recovery and no-overlap reporting,
+  vendor hash rejection, quantisation, no external loads in the template). Rerunning
+  Small through the module reproduced the earlier scales and disagreement within
+  0.02 percentage points. Browser rendering awaits owner review.
+- Deviation: Python scripts, not the Rust engine/CLI of the integration boundary
+  above; acceptable for an exploratory probe, to be resolved before the pilot.
