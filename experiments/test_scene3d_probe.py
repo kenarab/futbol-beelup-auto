@@ -50,8 +50,44 @@ class Rotations(unittest.TestCase):
 class Naming(unittest.TestCase):
     def test_fractional_seconds_keep_distinct_files(self):
         folder = Path("out")
-        names = {sp.run_stem(folder, "vitl9", t).name + ".npz" for t in (938.0, 938.5, 939.0)}
-        self.assertEqual(names, {"rot-vitl9-938.npz", "rot-vitl9-938.5.npz", "rot-vitl9-939.npz"})
+        names = {p.name for t in (938.0, 938.5, 939.0) for p in sp.run_files(folder, "vitl9", t)}
+        self.assertEqual(names, {f"rot-vitl9-{t}.{e}" for t in ("938", "938.5", "939") for e in ("npz", "json")})
+
+    def test_page_builds_end_to_end_from_two_fractional_frames(self):
+        rays, _ = sp.view_rays(24, 18, 80)
+        with tempfile.TemporaryDirectory() as d:
+            run, vendor = Path(d) / "run", Path(d) / "vendor"
+            run.mkdir(); vendor.mkdir()
+            for name in scene3d_page.VENDOR:  # fake vendor files with matching pinned hashes
+                (vendor / name).write_text("x")
+            original = dict(scene3d_page.VENDOR)
+            scene3d_page.VENDOR.update({n: __import__("hashlib").sha256(b"x").hexdigest() for n in original})
+            try:
+                for t in (938.0, 938.5):
+                    arrays, views = {}, {}
+                    for n, (y, p) in sp.VIEWS.items():
+                        R = sp.rotation(BASIS, y, p)
+                        arrays.update({f"{n}_R": R, f"{n}_img": np.full((18, 24, 3), 90, np.uint8),
+                                       f"{n}_pts": ((rays @ R.T) * (5 + t - 938)).astype(np.float16),
+                                       f"{n}_mask": np.ones((18, 24), bool), f"{n}_normal": np.zeros((18, 24, 3), np.float16)})
+                        views[n] = {"infer_s": 1.0, "scale_to_centre": 1.0, "median_disagreement_pct": 0.0}
+                    npz, js = sp.run_files(run, "vitl", t)
+                    np.savez_compressed(npz, **arrays)
+                    js.write_text(json.dumps({"fov_x_deg": 80, "load_s": 1, "views": views}))
+                out = Path(d) / "page.html"
+                argv = ["x", "--run-dir", str(run), "--times", "938,938.5", "--tags", "vitl", "--match", "1",
+                        "--vendor", str(vendor), "--output", str(out)]
+                old, sys.argv = sys.argv, argv
+                try:
+                    scene3d_page.main()
+                finally:
+                    sys.argv = old
+            finally:
+                scene3d_page.VENDOR.clear(); scene3d_page.VENDOR.update(original)
+            html = out.read_text()
+            data = json.loads(html.split("const DATA = ", 1)[1].split(";\n", 1)[0])
+            self.assertEqual([f["t"] for f in data["frames"]], [938.0, 938.5])
+            self.assertEqual(data["views"], list(sp.VIEWS))
 
 
 class SharedRays(unittest.TestCase):

@@ -81,10 +81,11 @@ def shared_ray_scale(rays, r_view, r_centre, mask_view, mask_centre, fx, width, 
     return scale, float(np.median(np.abs(np.log(ratio / scale)))), n
 
 
-def run_stem(folder, tag, t):
-    """Output stem for one frame. Seconds may be fractional (938.5): append extensions to the
-    name, never Path.with_suffix, which would read ".5" as an extension and overwrite 938."""
-    return folder / f"rot-{tag}-{t:g}"
+def run_files(folder, tag, t):
+    """(npz, json) paths for one frame. Seconds may be fractional (938.5): extensions are
+    appended to the name, never via Path.with_suffix, which would read ".5" as an extension."""
+    stem = f"rot-{tag}-{t:g}"
+    return folder / f"{stem}.npz", folder / f"{stem}.json"
 
 
 def decode_frame(video, t):
@@ -153,12 +154,12 @@ def run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s):
             scale, entry["note"] = 1.0, "no overlap with centre; unaligned"
         r["scale"] = scale
         report["views"][name] = entry
-    stem = run_stem(a.out, a.tag, t)
+    npz_path, json_path = run_files(a.out, a.tag, t)
     # one compressed block per frame, written once (no per-view files)
-    np.savez_compressed(stem.parent / (stem.name + ".npz"), **{
+    np.savez_compressed(npz_path, **{
         f"{n}_{k}": ((r["pts"] @ r["R"].T) * r["scale"]).astype(np.float16) if k == "pts" else r[k]
         for n, r in res.items() for k in ("R", "img", "pts", "mask", "normal")})
-    stem.parent / (stem.name + ".json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    json_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(json.dumps(report, ensure_ascii=False), flush=True)
 
 
