@@ -628,3 +628,25 @@ a potential use. Source requirements/diagnosis are recorded in
 FE-003-interactive-consensus and its audit's owner-feedback section. No upscaling
 preceded the saved518x388MoGe inference;256x256ray sampling and enlarged display
 sprites are local implementation choices, not proof of underlying depth quality.
+
+## Fluid gameplay demonstration — 2026-11-22
+
+Owner18:48ART requests experiments until an interesting, fluent demonstration,
+accepting pixelated videogame appearance and reduced person detail. Contract:
+docs/specs/FE-003-fluid-gameplay.md. Fluency and coarse presentation take priority
+over detailed person geometry, without introducing an anonymization guarantee.
+Reuses the eight saved consensus clouds and original100native frames. Exact RGB
+matching establishes actual keyframe PTS; output25fps retains all selected frames
+while regularizing native27..51ms intervals. Sparse-depth interpolation/flow are
+local hypotheses, not new25fps depth measurements or validated body reconstruction.
+
+External API sources retrieved2026-11-22:
+https://docs.opencv.org/4.13.0/de/d4f/classcv_1_1DISOpticalFlow.html (DIS presets,
+calc two-image dense correspondence) and
+https://docs.opencv.org/4.13.0/d4/dee/tutorial_optical_flow.html (2D displacement
+convention).4.x redirected to4.13.0; installed4.14.0 interface checked via local
+docstrings and bounded execution. No general version-compatibility inference.
+Rendering, flow confidence thresholds, two camera profiles and style selection
+are explicit local decisions. Native source hashes, exact frame matches, trial
+results, browser presentation counters and publication receipt are recorded in
+docs/audits/2026-11-22-fluid-gameplay.md and.json. No new neural/GPU invocation.

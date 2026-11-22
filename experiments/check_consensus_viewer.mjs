@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-const [browser,url,scratch]=process.argv.slice(2);
+const [browser,url,scratch,mode='3d']=process.argv.slice(2);
 if(!browser||!url||!scratch) throw Error('Usage: node check_consensus_viewer.mjs BROWSER LOOPBACK_URL NEW_SCRATCH');
 if(!['127.0.0.1','localhost'].includes(new URL(url).hostname)) throw Error('Loopback preview only');
 await mkdir(scratch,{recursive:false});
@@ -49,7 +49,25 @@ try {
   session=(await command('Target.attachToTarget',{targetId:target.targetId,flatten:true},false)).sessionId;
   await command('Runtime.enable');await command('Page.enable');
   await command('Emulation.setDeviceMetricsOverride',{width:1400,height:1000,deviceScaleFactor:1,mobile:false});
-  await command('Page.navigate',{url});await until('typeof app!=="undefined" && app?.frame===0');
+  await command('Page.navigate',{url});
+  if(mode==='video') {
+    await until('document.querySelectorAll("video").length>=3 && document.querySelector("video").readyState>=2');
+    const metadata=await evaluate('Array.from(document.querySelectorAll("video")).map(v=>({src:v.getAttribute("src"),duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message??null}))');
+    await evaluate('(()=>{const v=document.querySelector("video");v.muted=true;return v.play().then(()=>true)})()');
+    await delay(700);
+    const before=await evaluate('(()=>{const v=document.querySelector("video"),q=v.getVideoPlaybackQuality();return {time:v.currentTime,frames:q.totalVideoFrames,dropped:q.droppedVideoFrames};})()');
+    await delay(1500);
+    const playback=await evaluate('(()=>{const v=document.querySelector("video"),q=v.getVideoPlaybackQuality();return {time:v.currentTime,frames:q.totalVideoFrames,dropped:q.droppedVideoFrames,paused:v.paused,error:v.error?.message??null};})()');
+    playback.measurement={seconds:playback.time-before.time,total_frames:playback.frames-before.frames,
+      dropped_frames:playback.dropped-before.dropped,presented_frames:playback.frames-before.frames-(playback.dropped-before.dropped)};
+    assert.ok(playback.measurement.seconds>1.2 && playback.measurement.presented_frames>=30 && !playback.paused && !playback.error,'Software video playback below20presented frames/second');
+    assert.equal(exceptions.length,0);await evaluate('document.querySelector("video").pause()');
+    const screenshot=await command('Page.captureScreenshot',{format:'png'});
+    await writeFile(join(scratch,'viewer.png'),Buffer.from(screenshot.data,'base64'));
+    const result={status:'passed',checks:['H264 browser decode','real-time playback','at least30presented frames in1.5s after warmup','no JS exceptions'],metadata,playback};
+    await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else {
+  await until('typeof app!=="undefined" && app?.frame===0');
   await evaluate('app.controls.enableDamping=false');
   const start=await evaluate('app.camera.position.toArray()');
   await command('Input.dispatchMouseEvent',{type:'mousePressed',x:400,y:350,button:'left',buttons:1,clickCount:1});
@@ -87,6 +105,7 @@ try {
   const result={status:'passed',checks:['real WebGL','orbit drag','pan drag','wheel zoom','pose retained across time',
     'playback','point size','all eight frames','reset','one resident geometry','no JS exceptions'],counts,render};
   await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  }
 } finally {
   if(ws)ws.close();chrome.kill('SIGTERM');await writeFile(join(scratch,'browser.log'),logs);
 }

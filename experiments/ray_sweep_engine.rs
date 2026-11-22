@@ -6,6 +6,8 @@ use std::{
     path::Path,
     time::{Duration, Instant},
 };
+#[path = "ray_replay.rs"]
+mod replay;
 #[derive(Clone, Copy, Debug)]
 struct V(f64, f64, f64);
 impl V {
@@ -252,6 +254,9 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if (args.len() == 4 || (args.len() == 5 && args[4] == "--raised")) && args[1] == "--replay" {
+        return replay::run(Path::new(&args[2]), Path::new(&args[3]), args.len() == 5);
+    }
     let points_only = args.len() == 4 && args[3] == "--points-only";
     if args.len() != 3 && !points_only {
         eprintln!("Usage: ray_sweep_engine INPUT_BLOCK NEW_OUTPUT_DIR [--points-only]");

@@ -1,0 +1,531 @@
+{
+  "date": "2026-11-22",
+  "input_head": "dbccf06",
+  "trials": [
+    {
+      "manifest_path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/fluid-gameplay-20261122-v3/manifest.json",
+      "manifest_sha256": "1da3cf00dddd6b90b16dcf38d4b471930854081031c0a264482d008d5207e4b1",
+      "elapsed_seconds": 32.264293325017206,
+      "render_seconds": 19.144128008,
+      "camera": "small",
+      "palette": "coarse",
+      "cloud_sha256": "d00ee53669a5e9534e75b9f6c07ca6cdc02282dd9d98e707955b780cc3af7465",
+      "lens_sha256": "433816f0f792558fccd4ea2d98a56dac08acf6beec7287ea61344d8f9ac06e1b",
+      "input_block_sha256": "a9e049698f23029ab6d5199b466ccaf377642b82c2754d32e713d55610551565",
+      "engine_sha256": "df039e803cd831f2030803f3658f6fbb594bbd7efb2222e526103bea8957f31c",
+      "reused_flow_sha256": null,
+      "unique_source_frames": 100,
+      "native_first_pts": 938.003,
+      "native_last_pts": 941.964,
+      "cadence": {
+        "minimum_step": 0.02699999999992997,
+        "maximum_step": 0.051000000000044565,
+        "max_absolute_cfr_drift": 0.021000000000008345
+      },
+      "key_matches": [
+        {
+          "requested": 938.0,
+          "source_index": 0,
+          "matched_pts": 938.003,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 938.5,
+          "source_index": 13,
+          "matched_pts": 938.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 939.0,
+          "source_index": 25,
+          "matched_pts": 939.013,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 939.5,
+          "source_index": 38,
+          "matched_pts": 939.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 940.0,
+          "source_index": 50,
+          "matched_pts": 940.004,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 940.5,
+          "source_index": 63,
+          "matched_pts": 940.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 941.0,
+          "source_index": 75,
+          "matched_pts": 941.004,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 941.5,
+          "source_index": 88,
+          "matched_pts": 941.534,
+          "rgb_mean_abs_error": 0.0
+        }
+      ],
+      "recovered_key_counts": [
+        41296,
+        41242,
+        41208,
+        41313,
+        41289,
+        41318,
+        41277,
+        41315
+      ],
+      "engine_io": "rchar: 241225699\nwchar: 349933663\nsyscr: 44\nsyscw: 49\nread_bytes: 125673472\nwrite_bytes: 349954048\ncancelled_write_bytes: 0\n",
+      "minimum_rendered_fraction": [
+        0.9986239711934156,
+        0.9984825102880659,
+        1.0
+      ],
+      "videos": [
+        {
+          "file": "fixed.mp4",
+          "sha256": "9be1b314f635586cbe1ffcf472048ed4da8490cfe5783d631af96494644616f6",
+          "bytes": 452569,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        },
+        {
+          "file": "flow.mp4",
+          "sha256": "7d2bfbd695a8a1f42c2b393135c604ff11eb968fb440a0d15848ede7e5acd5fb",
+          "bytes": 458134,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        },
+        {
+          "file": "source.mp4",
+          "sha256": "b7334d7d30ed68e66b5c61d5a1653bb32aa7b72004f93e9f7e27f2c187bf51a4",
+          "bytes": 357769,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        }
+      ]
+    },
+    {
+      "manifest_path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/fluid-gameplay-20261122-raised/manifest.json",
+      "manifest_sha256": "f96afb5347d6390bb2761d06a352b8e75ad86a182a9ca84996c29d3faa26a7c7",
+      "elapsed_seconds": 26.107873978005955,
+      "render_seconds": 16.762699011,
+      "camera": "raised",
+      "palette": "natural",
+      "cloud_sha256": "d00ee53669a5e9534e75b9f6c07ca6cdc02282dd9d98e707955b780cc3af7465",
+      "lens_sha256": "433816f0f792558fccd4ea2d98a56dac08acf6beec7287ea61344d8f9ac06e1b",
+      "input_block_sha256": "296829396f76cbbfe23511c2d960f876cc67cae054c8a7eddbf2d7c7826ba686",
+      "engine_sha256": "6a3a7930a97d1960b2f392f83142241036c654017e5b516ea37d855db83df435",
+      "reused_flow_sha256": "a9e049698f23029ab6d5199b466ccaf377642b82c2754d32e713d55610551565",
+      "unique_source_frames": 100,
+      "native_first_pts": 938.003,
+      "native_last_pts": 941.964,
+      "cadence": {
+        "minimum_step": 0.02699999999992997,
+        "maximum_step": 0.051000000000044565,
+        "max_absolute_cfr_drift": 0.021000000000008345
+      },
+      "key_matches": [
+        {
+          "requested": 938.0,
+          "source_index": 0,
+          "matched_pts": 938.003,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 938.5,
+          "source_index": 13,
+          "matched_pts": 938.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 939.0,
+          "source_index": 25,
+          "matched_pts": 939.013,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 939.5,
+          "source_index": 38,
+          "matched_pts": 939.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 940.0,
+          "source_index": 50,
+          "matched_pts": 940.004,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 940.5,
+          "source_index": 63,
+          "matched_pts": 940.534,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 941.0,
+          "source_index": 75,
+          "matched_pts": 941.004,
+          "rgb_mean_abs_error": 0.0
+        },
+        {
+          "requested": 941.5,
+          "source_index": 88,
+          "matched_pts": 941.534,
+          "rgb_mean_abs_error": 0.0
+        }
+      ],
+      "recovered_key_counts": [
+        41296,
+        41242,
+        41208,
+        41313,
+        41289,
+        41318,
+        41277,
+        41315
+      ],
+      "engine_io": "rchar: 241225727\nwchar: 349933689\nsyscr: 44\nsyscw: 49\nread_bytes: 95502336\nwrite_bytes: 350027776\ncancelled_write_bytes: 0\n",
+      "minimum_rendered_fraction": [
+        0.9980221193415638,
+        0.9977597736625514,
+        1.0
+      ],
+      "videos": [
+        {
+          "file": "fixed.mp4",
+          "sha256": "60f8b581bc4afbe74c23a610514129a3f9eb473a45b80891a5ad52d03d60453b",
+          "bytes": 439932,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        },
+        {
+          "file": "flow.mp4",
+          "sha256": "cabb56369c7e573fd84dc20832e6f092c124ab904d10919dd9e93a6e849b4595",
+          "bytes": 448093,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        },
+        {
+          "file": "source.mp4",
+          "sha256": "f49f7e456faade9b07f658c27cb41128575fb0e99d8aa0ba8f2233aaebbbcd26",
+          "bytes": 346636,
+          "probe": {
+            "width": 720,
+            "height": 540,
+            "r_frame_rate": "25/1",
+            "duration": "4.000000",
+            "nb_read_frames": "100"
+          },
+          "full_decode": "passed"
+        }
+      ]
+    }
+  ],
+  "report_manifest": {
+    "schema": "fluid-gameplay-report/1",
+    "entrypoint": "index.html",
+    "files": [
+      {
+        "name": "comparison.mp4",
+        "bytes": 890518,
+        "sha256": "3f8f7752fe8b2d1da5cd0c3bb435682d4e3f79f8576fdaa5f08d49fd72abc365",
+        "mime": "video/mp4"
+      },
+      {
+        "name": "flow.mp4",
+        "bytes": 448093,
+        "sha256": "cabb56369c7e573fd84dc20832e6f092c124ab904d10919dd9e93a6e849b4595",
+        "mime": "video/mp4"
+      },
+      {
+        "name": "index.html",
+        "bytes": 4012,
+        "sha256": "6cc47efccd119c092eaece961636107184258471b36aef48b23e2adb5bcc6a7d",
+        "mime": "text/html"
+      },
+      {
+        "name": "posterized.mp4",
+        "bytes": 452569,
+        "sha256": "9be1b314f635586cbe1ffcf472048ed4da8490cfe5783d631af96494644616f6",
+        "mime": "video/mp4"
+      },
+      {
+        "name": "principal.jpg",
+        "bytes": 22566,
+        "sha256": "4450dda11606e07172493427c184ba1e34e7c6af71c49c54554d373d5be8d242",
+        "mime": "image/jpeg"
+      },
+      {
+        "name": "principal.mp4",
+        "bytes": 439932,
+        "sha256": "60f8b581bc4afbe74c23a610514129a3f9eb473a45b80891a5ad52d03d60453b",
+        "mime": "video/mp4"
+      },
+      {
+        "name": "reference.mp4",
+        "bytes": 346636,
+        "sha256": "f49f7e456faade9b07f658c27cb41128575fb0e99d8aa0ba8f2233aaebbbcd26",
+        "mime": "video/mp4"
+      },
+      {
+        "name": "toon.jpg",
+        "bytes": 21571,
+        "sha256": "b796acb774ccc365d4077dc89ad55d29752c5589a4cef5f65085c3121daa0168",
+        "mime": "image/jpeg"
+      },
+      {
+        "name": "toon.mp4",
+        "bytes": 476148,
+        "sha256": "7f621b96a515e02769a12246f591e4f151b01b7937529d7dd518d833933ee7be",
+        "mime": "video/mp4"
+      }
+    ],
+    "video_checks": {
+      "comparison.mp4": {
+        "width": 1440,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      },
+      "toon.mp4": {
+        "width": 720,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      },
+      "reference.mp4": {
+        "width": 720,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      },
+      "posterized.mp4": {
+        "width": 720,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      },
+      "flow.mp4": {
+        "width": 720,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      },
+      "principal.mp4": {
+        "width": 720,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "4.000000",
+        "nb_read_frames": "100"
+      }
+    },
+    "source_manifests": [
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/fluid-gameplay-20261122-v3/manifest.json",
+        "sha256": "1da3cf00dddd6b90b16dcf38d4b471930854081031c0a264482d008d5207e4b1"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/fluid-gameplay-20261122-raised/manifest.json",
+        "sha256": "f96afb5347d6390bb2761d06a352b8e75ad86a182a9ca84996c29d3faa26a7c7"
+      }
+    ],
+    "styling": "OpenCV stylization sigma_s40 sigma_r0.25, presentation only, applied once per real-frame render",
+    "elapsed_seconds": 29.822425511025358,
+    "stylization_command": [
+      "ffmpeg",
+      "-nostdin",
+      "-hide_banner",
+      "-v",
+      "error",
+      "-n",
+      "-f",
+      "rawvideo",
+      "-pixel_format",
+      "rgb24",
+      "-video_size",
+      "720x540",
+      "-framerate",
+      "25",
+      "-i",
+      "pipe:0",
+      "-an",
+      "-vf",
+      "scale=360:270:flags=area,scale=720:540:flags=neighbor",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "2",
+      "-preset",
+      "fast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/fluid-gameplay-demo-20261122/toon.mp4"
+    ],
+    "acceptance": "owner visual review pending"
+  },
+  "report_manifest_sha256": "7d83ddf39fd84b29ef0d2b1bc68d8abb0be30c98e12461c1e88fdf9c2a20c7f3",
+  "source_hashes": {
+    "experiments/ray_sweep_engine.rs": "3bc1d11cada234c93a0d887f628ec5ecd22a9bdda8925cc83864968ebf1c42a2",
+    "experiments/ray_replay.rs": "c1895c1e66daa7b6c4d86ef3e394efbd08f77d6cd1773b3165ea03e86cbdbf46",
+    "experiments/fluid_replay.py": "0b5657de26ffd8668da7257613af2f49dd8530b8217fc4c4442fffd01a19da0c",
+    "experiments/fluid_report.py": "8a9374aad0ad3dab57840abcd3943686ff7e21c123e6e40744c76c96e74d6012",
+    "experiments/check_consensus_viewer.mjs": "8fb3ad6df20e3c86c656f1c5856c1d99e63d556faf34d5b38bcee6392f1d2859",
+    "experiments/test_fluid_replay.py": "3f5dca66905d1084821fb260e43c96e1a15133ac0655d360d2af26332ee52cf2"
+  },
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "H264 browser decode",
+      "real-time playback",
+      "at least30presented frames in1.5s after warmup",
+      "no JS exceptions"
+    ],
+    "metadata": [
+      {
+        "src": "principal.mp4",
+        "duration": 4,
+        "width": 720,
+        "height": 540,
+        "error": null
+      },
+      {
+        "src": "toon.mp4",
+        "duration": 4,
+        "width": 720,
+        "height": 540,
+        "error": null
+      },
+      {
+        "src": "comparison.mp4",
+        "duration": 4,
+        "width": 1440,
+        "height": 540,
+        "error": null
+      },
+      {
+        "src": "reference.mp4",
+        "duration": 4,
+        "width": 720,
+        "height": 540,
+        "error": null
+      },
+      {
+        "src": "posterized.mp4",
+        "duration": 4,
+        "width": 720,
+        "height": 540,
+        "error": null
+      }
+    ],
+    "playback": {
+      "time": 2.2049,
+      "frames": 60,
+      "dropped": 4,
+      "paused": false,
+      "error": null,
+      "measurement": {
+        "seconds": 1.5030999999999999,
+        "total_frames": 38,
+        "dropped_frames": 0,
+        "presented_frames": 38
+      }
+    }
+  },
+  "first_motion_diagnostics": {
+    "source": {
+      "frames": 100,
+      "zero_difference_adjacent_frames": 0,
+      "adjacent_rgb_mae_min": 0.370877914951989,
+      "adjacent_rgb_mae_max": 2.802034465020576,
+      "adjacent_rgb_mae_mean": 0.8621808188191933
+    },
+    "fixed": {
+      "frames": 100,
+      "zero_difference_adjacent_frames": 0,
+      "adjacent_rgb_mae_min": 0.4455229766803841,
+      "adjacent_rgb_mae_max": 2.730602709190672,
+      "adjacent_rgb_mae_mean": 1.0699982073824668
+    },
+    "flow": {
+      "frames": 100,
+      "zero_difference_adjacent_frames": 0,
+      "adjacent_rgb_mae_min": 0.48002572016460904,
+      "adjacent_rgb_mae_max": 2.784724794238683,
+      "adjacent_rgb_mae_mean": 1.0982559736597801
+    }
+  },
+  "checks": {
+    "rust_units": 7,
+    "python_source_timing": 3,
+    "full_video_decodes": 6,
+    "owner_perceptual_acceptance": "pending"
+  },
+  "publication": {
+    "url": "https://192.168.1.99:8870/media/futbol-fluid-gameplay-20261122/index.html",
+    "group_index": "https://192.168.1.99:8870/reports",
+    "group": "F\u00fatbol",
+    "nexo_commit": "153bdd7",
+    "source": "Nexo owner thread01a154cf-0aa6-7b30-837c-c77a0cb040db,2026-11-22 19:18ART",
+    "nexo_reported_checks": "9GET200/hash/MIME/staticCSP,TLSCA/hostname,anonymous401,manifest404,POST405,6range206,previousreports200,24tests",
+    "browser_scope": "loopback checked by this project; portal resource checks attributed to Nexo"
+  },
+  "sources": [
+    {
+      "url": "https://docs.opencv.org/4.13.0/de/d4f/classcv_1_1DISOpticalFlow.html",
+      "retrieved": "2026-11-22",
+      "scope": "DIS API/presets/correspondence"
+    },
+    {
+      "url": "https://docs.opencv.org/4.13.0/d4/dee/tutorial_optical_flow.html",
+      "retrieved": "2026-11-22",
+      "scope": "2D displacement convention"
+    }
+  ]
+}
