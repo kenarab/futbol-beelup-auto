@@ -8,6 +8,8 @@ use std::{
 };
 #[path = "ray_replay.rs"]
 mod replay;
+#[path = "ray_shadows.rs"]
+mod shadows;
 #[derive(Clone, Copy, Debug)]
 struct V(f64, f64, f64);
 impl V {
@@ -254,6 +256,9 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if args.len()==4 && args[1]=="--shadow-fixtures" {
+        return shadows::run(Path::new(&args[2]),Path::new(&args[3]));
+    }
     if (args.len() == 4 || (args.len() == 5 && args[4] == "--raised")) && args[1] == "--replay" {
         return replay::run(Path::new(&args[2]), Path::new(&args[3]), args.len() == 5);
     }

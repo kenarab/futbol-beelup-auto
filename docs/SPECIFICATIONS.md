@@ -676,3 +676,10 @@ config/memory-projects.json MemoryHigh2GiB and admission factor1.3 explain why a
 larger honest declaration needs a specific policy change. Proposed High3.25GiB,
 Max4GiB/Swap1GiB retained, RAM2.25GiB and one new600s attempt remain owner-PENDING.
 
+Owner shadow request supports FE-003-shadow-fixtures. External API specification:
+https://docs.opencv.org/4.13.0/d7/d7b/classcv_1_1BackgroundSubtractorMOG2.html,
+retrieved2026-11-22, apply/getShadowThreshold/getShadowValue/getDetectShadows.
+The4.x URL redirected to4.13.0; installed4.14.0 bounded execution is evidence of
+this used interface, not general compatibility. Shadow127/dimmed-background rule
+is external API behavior; manual boxes, ground ROI, thresholds and compositing
+are local candidate decisions. Ground/body/light claims remain unvalidated.

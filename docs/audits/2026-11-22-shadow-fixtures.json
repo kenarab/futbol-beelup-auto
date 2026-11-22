@@ -1,0 +1,256 @@
+{
+  "status": "completed",
+  "elapsed_seconds": 0.059213622,
+  "frames": [
+    {
+      "pts": 1500,
+      "accepted_pixels": 983,
+      "rejected_candidate_pixels": 63988,
+      "protected_changed_pixels": 0
+    },
+    {
+      "pts": 1770.037,
+      "accepted_pixels": 1907,
+      "rejected_candidate_pixels": 85076,
+      "protected_changed_pixels": 0
+    }
+  ],
+  "light_origins_confirmed": false,
+  "wall_seconds": 1.0182203830045182,
+  "peak_rss_bytes": 419246080,
+  "opencv_version": "4.14.0",
+  "source_frames": [
+    {
+      "requested_seconds": 1500,
+      "decoded_pts": 1500.0,
+      "source_sha256": "9837fc3584a794c6d8e521aef8bccb544a3654156d71e70f587b2c981b7be949",
+      "protected_boxes": [
+        [
+          155,
+          217,
+          190,
+          277
+        ],
+        [
+          313,
+          248,
+          370,
+          351
+        ],
+        [
+          500,
+          166,
+          540,
+          216
+        ],
+        [
+          548,
+          249,
+          604,
+          339
+        ],
+        [
+          657,
+          220,
+          695,
+          282
+        ],
+        [
+          745,
+          347,
+          806,
+          419
+        ],
+        [
+          811,
+          327,
+          850,
+          382
+        ],
+        [
+          795,
+          403,
+          856,
+          471
+        ],
+        [
+          427,
+          369,
+          492,
+          490
+        ],
+        [
+          491,
+          428,
+          561,
+          542
+        ],
+        [
+          359,
+          315,
+          385,
+          338
+        ]
+      ],
+      "mog2_shadow_pixels": 64971,
+      "protected_changed_pixels": 0
+    },
+    {
+      "requested_seconds": 1770,
+      "decoded_pts": 1770.037,
+      "source_sha256": "720a7aea3e918176ee74967a359fef7d05073042d6825055fc1dba2551ea8602",
+      "protected_boxes": [
+        [
+          286,
+          310,
+          338,
+          411
+        ],
+        [
+          221,
+          338,
+          279,
+          449
+        ],
+        [
+          169,
+          292,
+          220,
+          379
+        ],
+        [
+          81,
+          288,
+          110,
+          336
+        ],
+        [
+          101,
+          267,
+          134,
+          322
+        ],
+        [
+          133,
+          222,
+          158,
+          275
+        ],
+        [
+          180,
+          210,
+          215,
+          268
+        ],
+        [
+          226,
+          216,
+          267,
+          287
+        ],
+        [
+          257,
+          188,
+          288,
+          246
+        ],
+        [
+          390,
+          153,
+          430,
+          214
+        ],
+        [
+          323,
+          650,
+          348,
+          674
+        ]
+      ],
+      "mog2_shadow_pixels": 86983,
+      "protected_changed_pixels": 0
+    }
+  ],
+  "training_requested": [
+    900,
+    1080,
+    1200,
+    1380,
+    1620,
+    1740
+  ],
+  "engine_sha256": "620bc9a787ab50a5e5347991085060d31f47db431315936fa7e43feb8141a911",
+  "artifacts": [
+    {
+      "name": "1500-original.jpg",
+      "bytes": 229806,
+      "sha256": "1d4d16b72eb3c0786fbde2bf68d78251e2bc07294a4c22066256ea01ce05aae1"
+    },
+    {
+      "name": "1500-clean.jpg",
+      "bytes": 229996,
+      "sha256": "2360115f57e43c8d7b9dd074f59edb0b181b1cbcfa52c661c75c8d50151c487f"
+    },
+    {
+      "name": "1500-mask.jpg",
+      "bytes": 231569,
+      "sha256": "eff4b85e65acc318a52174cadbfc5db1c248e9e4635550fdf922545d08bf5243"
+    },
+    {
+      "name": "1500-clean.png",
+      "bytes": 998391,
+      "sha256": "fdf9ab8befc07ccbeb87a11c15e82eeaf18b7396afd5a0d00e4e8af9ed7c567e"
+    },
+    {
+      "name": "1500-mask.png",
+      "bytes": 5828,
+      "sha256": "6001465d30a8995332cb3b49bb0422bbbf982e61c6ea2a7d6df9d76fcd46147e"
+    },
+    {
+      "name": "1770-original.jpg",
+      "bytes": 220378,
+      "sha256": "52048ea7f29bc3cbd3df70fc0d56a9d4ed51f73abef0946e33dbcb1369ae0a74"
+    },
+    {
+      "name": "1770-clean.jpg",
+      "bytes": 220836,
+      "sha256": "89f79b6134812006749db8a107682cb7a3988be797f23bf810035c4d7fa18212"
+    },
+    {
+      "name": "1770-mask.jpg",
+      "bytes": 223344,
+      "sha256": "3daa848b2daacd6b3c23302336787ab2ecd7880a2decc0386098ba315541b964"
+    },
+    {
+      "name": "1770-clean.png",
+      "bytes": 961032,
+      "sha256": "a071f66e1db2b4fe398bce24cea490687edee597848545330d0c9d15aa97606f"
+    },
+    {
+      "name": "1770-mask.png",
+      "bytes": 6705,
+      "sha256": "f90f05d0d90ca842c9ab23df7c2e42639014256d3f96919e2fbb99d3d9bd50d1"
+    }
+  ],
+  "code_sha256": {
+    "shadow_fixtures.py": "03e8879f265b67c6c1f7e419fa3587835f3677b2a841807a54af00e32e33b200",
+    "ray_shadows.rs": "3958a7d04da30a1a328af95cdc8c48e42addf098fb3a38f358126a5f3182c1b7",
+    "ray_sweep_engine.rs": "60fc2ded5788883c2d9bdde3b582066b4340f6feb371f3962faa051eee100e6c"
+  },
+  "source_manifest_sha256": "7b264629af699b1a67894bf67fd443080acc949d13573fa0b42b7c651a7a0a61",
+  "background_rgb_sha256": "1ef84f429aa957ca16b5bbf621584585a12c1e7c42b461c1633e060f889974e8",
+  "model_settings": {
+    "name": "OpenCV MOG2",
+    "history": 100,
+    "varThreshold": 16,
+    "detectShadows": true,
+    "shadowThreshold": 0.35,
+    "training_passes": 3,
+    "training_rate": 0.12,
+    "median_passes": 8,
+    "median_rate": 0.3,
+    "evaluation_rate": 0
+  },
+  "protection_scope": "Provisional analyst boxes, not owner labels; changes outside boxes require visual review",
+  "process_io": "rchar: 52690300\nwchar: 26397037\nsyscr: 2610\nsyscw: 17\nread_bytes: 16384\nwrite_bytes: 26431488\ncancelled_write_bytes: 0\n"
+}
