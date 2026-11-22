@@ -252,8 +252,9 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
-    if args.len() != 3 {
-        eprintln!("Usage: ray_sweep_engine INPUT_BLOCK NEW_OUTPUT_DIR");
+    let points_only = args.len() == 4 && args[3] == "--points-only";
+    if args.len() != 3 && !points_only {
+        eprintln!("Usage: ray_sweep_engine INPUT_BLOCK NEW_OUTPUT_DIR [--points-only]");
         std::process::exit(2)
     }
     let started = Instant::now();
@@ -307,8 +308,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let out = Path::new(&args[2]);
     fs::create_dir(out)?;
-    let mut optical = output(&out.join("optical.rgb"))?;
-    let mut inspection = output(&out.join("inspection.rgb"))?;
+    let mut optical = if points_only {
+        None
+    } else {
+        Some(output(&out.join("optical.rgb"))?)
+    };
+    let mut inspection = if points_only {
+        None
+    } else {
+        Some(output(&out.join("inspection.rgb"))?)
+    };
+    let mut clouds = if points_only {
+        Some(output(&out.join("consensus.bin"))?)
+    } else {
+        None
+    };
+    if let Some(file) = clouds.as_mut() {
+        file.write_all(b"FSWPC001")?;
+        file.write_all(&(nf as u32).to_le_bytes())?;
+        for column in rotations[centre] {
+            for value in [column.0, column.1, column.2] {
+                file.write_all(&value.to_le_bytes())?;
+            }
+        }
+    }
     let panel_w = 432;
     let panel_h = 324;
     let fx = w as f64 / (2. * (fov.to_radians() / 2.).tan());
@@ -362,6 +385,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut colors = vec![vec![[0; 3]; n]; 3];
         let mut multi = 0;
         let mut residuals = Vec::new();
+        let mut owners = vec![0u8; n];
         for i in 0..n {
             methods[0][i] = ranges[centre][i];
             colors[0][i] = view_colors[centre][i];
@@ -371,6 +395,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if scores[owner][i] < 0. {
                 continue;
             }
+            owners[i] = owner as u8;
             methods[1][i] = ranges[owner][i];
             colors[1][i] = view_colors[owner][i];
             colors[2][i] = view_colors[owner][i];
@@ -402,6 +427,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             median(&mut residuals)
         };
         frame_metrics.push(format!("{{\"requested_seconds\":{},\"source_grid_valid\":{},\"covered\":[{},{},{}],\"multi_contributor_rays\":{},\"consensus_median_abs_log_residual\":{}}}",time,valid.iter().filter(|x|**x).count(),covered[0],covered[1],covered[2],multi,residual));
+        if let Some(file) = clouds.as_mut() {
+            if frame == 0 {
+                file.write_all(&reference.to_le_bytes())?;
+            }
+            file.write_all(&time.to_le_bytes())?;
+            file.write_all(&(covered[2] as u32).to_le_bytes())?;
+            for i in 0..n {
+                let distance = methods[2][i];
+                if !distance.is_finite() {
+                    continue;
+                }
+                let p = rays[i].mul(distance);
+                for value in [p.0, p.1, p.2] {
+                    file.write_all(&(value as f32).to_le_bytes())?;
+                }
+                file.write_all(&colors[2][i])?;
+                file.write_all(&[owners[i]])?;
+            }
+            if last_flush.elapsed() > Duration::from_secs(3) {
+                file.flush()?;
+                last_flush = Instant::now();
+            }
+            continue;
+        }
         for sub in 0..12 {
             let video = frame * 12 + sub;
             let u = video as f64 / (nf * 12 - 1) as f64;
@@ -441,23 +490,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .copy_from_slice(&b[y * panel_w * 3..(y + 1) * panel_w * 3]);
                 }
             }
-            optical.write_all(&row_o)?;
-            inspection.write_all(&row_i)?;
+            optical.as_mut().unwrap().write_all(&row_o)?;
+            inspection.as_mut().unwrap().write_all(&row_i)?;
             if last_flush.elapsed() > Duration::from_secs(3) {
-                optical.flush()?;
-                inspection.flush()?;
+                optical.as_mut().unwrap().flush()?;
+                inspection.as_mut().unwrap().flush()?;
                 last_flush = Instant::now();
             }
         }
     }
-    optical.flush()?;
-    inspection.flush()?;
+    if let Some(file) = optical.as_mut() {
+        file.flush()?;
+    }
+    if let Some(file) = inspection.as_mut() {
+        file.flush()?;
+    }
+    if let Some(file) = clouds.as_mut() {
+        file.flush()?;
+    }
     let mut tail = [0; 1];
     if input.read(&mut tail)? != 0 {
         return Err("Unexpected trailing interchange data".into());
     }
     let mut report = output(&out.join("metrics.json"))?;
-    write!(report,"{{\"status\":\"completed\",\"frames\":8,\"fps_geometry\":2,\"fps_video\":24,\"video_frames\":96,\"width\":1296,\"height\":324,\"graph_edges\":{},\"frozen_scales\":{:?},\"first_central_reference\":{},\"elapsed_seconds\":{},\"frame_metrics\":[{}]}}\n",edges,scales,reference,started.elapsed().as_secs_f64(),frame_metrics.join(","))?;
+    write!(report,"{{\"status\":\"completed\",\"points_only\":{},\"frames\":8,\"fps_geometry\":2,\"fps_video\":24,\"video_frames\":{},\"width\":1296,\"height\":324,\"graph_edges\":{},\"frozen_scales\":{:?},\"first_central_reference\":{},\"elapsed_seconds\":{},\"frame_metrics\":[{}]}}\n",points_only,if points_only {0} else {96},edges,scales,reference,started.elapsed().as_secs_f64(),frame_metrics.join(","))?;
     report.flush()?;
     // Snapshot after the large buffered writes, before exit removes /proc/self/io.
     if let Ok(counters) = fs::read_to_string("/proc/self/io") {

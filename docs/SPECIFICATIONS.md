@@ -600,3 +600,24 @@ Native std-only Rust CLI owns geometry; Python adapts NPZ/FFmpeg/local reports.
 No GPU/inference, new model or installation, hosted publication, hidden-surface
 completion, metric body/score/identity claims. Nexo's clean-root/checkout-profile
 constraint remains unchanged; UniK3D comparison is separate pending work.
+
+## Interactive consensus and runtime estimate — 2026-11-22
+
+Project authority: owner accepts consensus appearance and requests the actual
+3D model with free camera movement plus cost for ten minutes. Contract:
+docs/specs/FE-003-interactive-consensus.md. Appearance acceptance does not certify
+depth accuracy. Reuse the accepted Rust median branch, original-ray samples,
+first-frame graph/reference and saved eight-frame model outputs; no new inference.
+Local decisions: float32 visible-surface clouds rather than a closed/inpainted
+mesh; frontend camera control rather than a predefined video; flat pinned local
+assets per Nexo's group-specific transport contract. No extra agent execution.
+
+Evidence sources: eight CPU per-view inference JSONs(requested938..941.5), SHA256
+in the bundle/audit manifest; comparison metrics at53853d4; existing Three/Orbit
+r128 VENDOR hashes at6c90850. Independently reviewed Nexo transport patch2d62450,
+SHA2562c38921ecaeb905d51683856e969b976f3dd3a37773e957ec0656bf32042e7be, supplied
+as isolated patch plus receipt. This is implementation evidence, not a security
+standard or permission to launch CUDA. Audit paths:
+docs/audits/2026-11-22-interactive-consensus.md and.json. Distinguish measured
+points/export/browser behavior, linear CPU-only54.525h inference extrapolation
+at2fps/ten minutes, unmeasured GPU latency and pending owner3D acceptance.

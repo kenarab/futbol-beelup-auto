@@ -1,0 +1,418 @@
+{
+  "input_head": "6c90850",
+  "date": "2026-11-22",
+  "manifest_sha256": "68251fe0b18209541c6aeb75987183fc00cdebcfcec4fc0a1c1fe9ce4a87cfb4",
+  "bundle_manifest": {
+    "schema": "futbol-consensus-viewer/1",
+    "entrypoint": "index.html",
+    "files": [
+      {
+        "name": "OrbitControls.js",
+        "mime": "text/javascript",
+        "bytes": 26375,
+        "sha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2"
+      },
+      {
+        "name": "frame-000.bin",
+        "mime": "application/octet-stream",
+        "bytes": 660764,
+        "sha256": "549e9408073ea36c9ff17f42e032ed82a6dc5ec5d619750281cf6a8e02ad38cf"
+      },
+      {
+        "name": "frame-001.bin",
+        "mime": "application/octet-stream",
+        "bytes": 659900,
+        "sha256": "9311277e7a56b8f58157821ce54ab1efa6ab1e60dcd4d1ac99916288bb30cd1a"
+      },
+      {
+        "name": "frame-002.bin",
+        "mime": "application/octet-stream",
+        "bytes": 659356,
+        "sha256": "adabedb11a007e87ae02317594c41c4b7ededeea76d66a334e70eef0c927095f"
+      },
+      {
+        "name": "frame-003.bin",
+        "mime": "application/octet-stream",
+        "bytes": 661036,
+        "sha256": "0bfb99144cc7d7c19436ad37256a0585f945b5b8d0566b657fae42d149a50330"
+      },
+      {
+        "name": "frame-004.bin",
+        "mime": "application/octet-stream",
+        "bytes": 660652,
+        "sha256": "82518d1045ad3c3133ae1704d4652de33800556b1657a9c541affce84db37533"
+      },
+      {
+        "name": "frame-005.bin",
+        "mime": "application/octet-stream",
+        "bytes": 661116,
+        "sha256": "f49223d4ba14743aa03fd5e1a7c59399568c11bff65aed539aa5565fc1319da7"
+      },
+      {
+        "name": "frame-006.bin",
+        "mime": "application/octet-stream",
+        "bytes": 660460,
+        "sha256": "04e97be5e75a08dea0d4d8e9027f313e38f7483bb811b128ff61655d871564e1"
+      },
+      {
+        "name": "frame-007.bin",
+        "mime": "application/octet-stream",
+        "bytes": 661068,
+        "sha256": "5412fd6fb6a6795bb4b4ebb1f8dda95d3c0e048fbd1dda04c7b5add5ec65ca0e"
+      },
+      {
+        "name": "index.html",
+        "mime": "text/html",
+        "bytes": 2554,
+        "sha256": "1f299796145b18ab91604643f30e3efa7b3d90f8a9263b64896912e07b15d58f"
+      },
+      {
+        "name": "model-938.bin",
+        "mime": "application/octet-stream",
+        "bytes": 619710,
+        "sha256": "4e4e15511d6b80e10c710889cd77bcccb541c0931e5be6a2cbdca107c65eeed2"
+      },
+      {
+        "name": "three.min.js",
+        "mime": "text/javascript",
+        "bytes": 603445,
+        "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+      },
+      {
+        "name": "viewer.js",
+        "mime": "text/javascript",
+        "bytes": 8967,
+        "sha256": "6b17a004348edf2f839145b9e60c10c51229bb4dab93428ed98699470a0afc73"
+      }
+    ],
+    "cloud_sha256": "d00ee53669a5e9534e75b9f6c07ca6cdc02282dd9d98e707955b780cc3af7465",
+    "config": {
+      "basis_columns": [
+        [
+          0.9648033182038213,
+          0.249603913082161,
+          0.08277948874551463
+        ],
+        [
+          -0.2624478107361499,
+          0.9338044662275709,
+          0.24316736107718812
+        ],
+        [
+          -0.016604331443867564,
+          -0.25633397244125594,
+          0.9664456481094981
+        ]
+      ],
+      "reference": 4.666006565093994,
+      "frames": [
+        {
+          "file": "frame-000.bin",
+          "n": 41296,
+          "time": 938.0,
+          "bytes": 660764,
+          "sha256": "549e9408073ea36c9ff17f42e032ed82a6dc5ec5d619750281cf6a8e02ad38cf"
+        },
+        {
+          "file": "frame-001.bin",
+          "n": 41242,
+          "time": 938.5,
+          "bytes": 659900,
+          "sha256": "9311277e7a56b8f58157821ce54ab1efa6ab1e60dcd4d1ac99916288bb30cd1a"
+        },
+        {
+          "file": "frame-002.bin",
+          "n": 41208,
+          "time": 939.0,
+          "bytes": 659356,
+          "sha256": "adabedb11a007e87ae02317594c41c4b7ededeea76d66a334e70eef0c927095f"
+        },
+        {
+          "file": "frame-003.bin",
+          "n": 41313,
+          "time": 939.5,
+          "bytes": 661036,
+          "sha256": "0bfb99144cc7d7c19436ad37256a0585f945b5b8d0566b657fae42d149a50330"
+        },
+        {
+          "file": "frame-004.bin",
+          "n": 41289,
+          "time": 940.0,
+          "bytes": 660652,
+          "sha256": "82518d1045ad3c3133ae1704d4652de33800556b1657a9c541affce84db37533"
+        },
+        {
+          "file": "frame-005.bin",
+          "n": 41318,
+          "time": 940.5,
+          "bytes": 661116,
+          "sha256": "f49223d4ba14743aa03fd5e1a7c59399568c11bff65aed539aa5565fc1319da7"
+        },
+        {
+          "file": "frame-006.bin",
+          "n": 41277,
+          "time": 941.0,
+          "bytes": 660460,
+          "sha256": "04e97be5e75a08dea0d4d8e9027f313e38f7483bb811b128ff61655d871564e1"
+        },
+        {
+          "file": "frame-007.bin",
+          "n": 41315,
+          "time": 941.5,
+          "bytes": 661068,
+          "sha256": "5412fd6fb6a6795bb4b4ebb1f8dda95d3c0e048fbd1dda04c7b5add5ec65ca0e"
+        }
+      ],
+      "fps_geometry": 2,
+      "source_interval": [
+        938,
+        942
+      ],
+      "timing": {
+        "measured_device": "cpu",
+        "nine_view_seconds_per_source_frame": [
+          162.9,
+          150.9,
+          148.6,
+          169.5,
+          153.4,
+          218.2,
+          156.1,
+          149.0
+        ],
+        "mean_seconds": 163.575,
+        "ten_minutes_at_2fps_hours": 54.525,
+        "ten_minutes_at_1fps_hours": 27.2625,
+        "limits": "Linear inference-only extrapolation from eight frames; excludes decode, load, fusion/export; GPU unmeasured",
+        "sources": [
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.json",
+            "sha256": "5a031fff08e32e3778d29a1f6a8f4713aa04b38c7cfce8efd0833e7d5b9cfa30",
+            "inference_seconds": 162.9
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.5.json",
+            "sha256": "2026c6d21f2f4518a8cf2827adb6fbd292c4001adce956a27608bcfcb1f5ee14",
+            "inference_seconds": 150.9
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.json",
+            "sha256": "a876e260ac1052aebc3eaba872ae79f3f1979af0a5e7497564ce4113399b2768",
+            "inference_seconds": 148.6
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.5.json",
+            "sha256": "f219c13303df0dc4d0b6576f03293fb790afe9073cf7c97f70a58215aa7b862f",
+            "inference_seconds": 169.5
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.json",
+            "sha256": "6462b19cb896526bee9840dbb0761b521a4bfd7ada6aeca848f4c2e255bc3ea7",
+            "inference_seconds": 153.4
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.5.json",
+            "sha256": "d97efb7cb43c4a5165b3acb8409bc91438d1b897b2d9be110f0f7b8d8a33f66b",
+            "inference_seconds": 218.2
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.json",
+            "sha256": "65d844f807732e42bba565395a398e84a627ce2b250041bbf5f20c3edbd45805",
+            "inference_seconds": 156.1
+          },
+          {
+            "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.5.json",
+            "sha256": "940c985323f18cca021983dd0c618672ad2bc58f0b1c65f8231e6d664e528885",
+            "inference_seconds": 149.0
+          }
+        ]
+      }
+    },
+    "download_model": {
+      "file": "model-938.bin",
+      "suggested_name": "model-938.ply",
+      "format": "binary little-endian PLY, xyz:f32 and RGB:u8, stride15 after ASCII header"
+    },
+    "binary_format": {
+      "magic": "PCFRAME1",
+      "endianness": "little",
+      "header_bytes": 28,
+      "header": "magic8,count:u32,requested_seconds:f64,reference_radius:f64",
+      "stride_bytes": 16,
+      "record": "x:f32,y:f32,z:f32,r:u8,g:u8,b:u8,owner_view:u8",
+      "coordinates": "source camera x-right,y-down,z-forward; inherited relative model units"
+    },
+    "client_limits": {
+      "frames_in_gpu": 1,
+      "point_buffer_bytes_max": 2097152,
+      "data_ram_target_bytes": 33554432,
+      "excludes": "browser/Three/WebGL base memory; not measured total process memory"
+    },
+    "limitations": "Eight requested times, actual source PTS unverified; visible-surface point clouds, no closed mesh or hidden-surface completion; visual acceptance pending"
+  },
+  "engine": {
+    "metrics": {
+      "status": "completed",
+      "points_only": true,
+      "frames": 8,
+      "fps_geometry": 2,
+      "fps_video": 24,
+      "video_frames": 0,
+      "width": 1296,
+      "height": 324,
+      "graph_edges": 29,
+      "frozen_scales": [
+        0.9801204040163798,
+        0.9839099938380507,
+        1.0,
+        0.9577086156621346,
+        0.9680348967702229,
+        1.0626841850699398,
+        1.0347902590688152,
+        1.136012567453772,
+        0.9401134697375234
+      ],
+      "first_central_reference": 4.666006565093994,
+      "elapsed_seconds": 0.614969335,
+      "frame_metrics": [
+        {
+          "requested_seconds": 938,
+          "source_grid_valid": 49510,
+          "covered": [
+            14706,
+            41296,
+            41296
+          ],
+          "multi_contributor_rays": 34995,
+          "consensus_median_abs_log_residual": 0.033394748709950475
+        },
+        {
+          "requested_seconds": 938.5,
+          "source_grid_valid": 49510,
+          "covered": [
+            14699,
+            41242,
+            41242
+          ],
+          "multi_contributor_rays": 35027,
+          "consensus_median_abs_log_residual": 0.038232181776005035
+        },
+        {
+          "requested_seconds": 939,
+          "source_grid_valid": 49510,
+          "covered": [
+            14688,
+            41208,
+            41208
+          ],
+          "multi_contributor_rays": 34991,
+          "consensus_median_abs_log_residual": 0.03785098154055601
+        },
+        {
+          "requested_seconds": 939.5,
+          "source_grid_valid": 49510,
+          "covered": [
+            14680,
+            41313,
+            41313
+          ],
+          "multi_contributor_rays": 35061,
+          "consensus_median_abs_log_residual": 0.03418715496471092
+        },
+        {
+          "requested_seconds": 940,
+          "source_grid_valid": 49510,
+          "covered": [
+            14692,
+            41289,
+            41289
+          ],
+          "multi_contributor_rays": 35010,
+          "consensus_median_abs_log_residual": 0.03038416677781667
+        },
+        {
+          "requested_seconds": 940.5,
+          "source_grid_valid": 49510,
+          "covered": [
+            14660,
+            41318,
+            41318
+          ],
+          "multi_contributor_rays": 35092,
+          "consensus_median_abs_log_residual": 0.034833026864634395
+        },
+        {
+          "requested_seconds": 941,
+          "source_grid_valid": 49510,
+          "covered": [
+            14639,
+            41277,
+            41277
+          ],
+          "multi_contributor_rays": 35043,
+          "consensus_median_abs_log_residual": 0.03111683492342068
+        },
+        {
+          "requested_seconds": 941.5,
+          "source_grid_valid": 49510,
+          "covered": [
+            14659,
+            41315,
+            41315
+          ],
+          "multi_contributor_rays": 35035,
+          "consensus_median_abs_log_residual": 0.04048039237736275
+        }
+      ]
+    },
+    "io": "rchar: 115776956\nwchar: 5286105\nsyscr: 29\nsyscw: 3\nread_bytes: 114364416\nwrite_bytes: 5292032\ncancelled_write_bytes: 0\n",
+    "binary_sha256": "2fc8898b88e6c4730fa31b54749069b7c52f6a01f3fc2ff8d99e202cbb3903c4",
+    "source_sha256": "21bb978e1d73a6d5ae7cfa3c56287397bd572257f5b23676475344b3d78da988",
+    "input_sha256": "a2512d6a1f637c44bb376bb7edd35d5cc0401790228aae6ca5932c4db3059ce8"
+  },
+  "checks": {
+    "rust_units": 5,
+    "python_consensus_tests": 3,
+    "python_comparison_tests": 4,
+    "consensus_metrics_scales_reference": "exactly match accepted comparison",
+    "browser": {
+      "status": "passed",
+      "checks": [
+        "real WebGL",
+        "orbit drag",
+        "pan drag",
+        "wheel zoom",
+        "pose retained across time",
+        "playback",
+        "point size",
+        "all eight frames",
+        "reset",
+        "one resident geometry",
+        "no JS exceptions"
+      ],
+      "counts": [
+        41296,
+        41242,
+        41208,
+        41313,
+        41289,
+        41318,
+        41277,
+        41315
+      ],
+      "render": {
+        "geometries": 1,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "points": 41296,
+        "status": "41.296 puntos \u00b7 superficies observadas"
+      }
+    },
+    "owner_interactive_acceptance": "pending"
+  },
+  "nexo_review": {
+    "commit": "2d62450e90b845b319f8bd189a4a5163baaeb8e0",
+    "patch_sha256": "2c38921ecaeb905d51683856e969b976f3dd3a37773e957ec0656bf32042e7be",
+    "review_sha256": "d051ef3a5f97bbff120d32b79c2a0af11cc36c91516539acfeafa3ab6b581991",
+    "scope": "Independent isolated patch/bundle integrity review; no full security audit; Nexo deployment checks separate"
+  }
+}

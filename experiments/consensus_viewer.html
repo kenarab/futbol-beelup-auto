@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fútbol · consenso 3D interactivo</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#253229;background:#f8faf6;max-width:1250px;margin:24px auto;padding:0 18px}
+h1{font-size:1.6rem;margin-bottom:8px}p{max-width:95ch}button,input{font:inherit}button{padding:6px 12px;cursor:pointer}
+#stage{height:min(70vh,760px);min-height:320px;background:#141d19;position:relative}canvas{display:block;touch-action:none}
+#status{padding:8px;color:#e1e9e0;position:absolute;bottom:4px;left:4px;pointer-events:none;background:#141d19c9}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}#time{flex:1;min-width:140px}
+output{font-variant-numeric:tabular-nums}.small{font-size:.9rem;color:#556258}a{color:#48664f}
+</style>
+<h1>Consenso 3D · cámara libre</h1>
+<p>Arrastrá para girar, usá la rueda para acercarte y el botón derecho para desplazar la cámara.
+En pantalla táctil: un dedo gira; dos dedos desplazan y acercan.</p>
+<div id="stage"><span id="status" role="status">Cargando modelo 3D…</span></div>
+<div class="controls"><button id="reset">Cámara original</button><button id="play" aria-pressed="false">Reproducir</button>
+<input id="time" type="range" min="0" max="7" step="1" value="0" aria-label="Cuadro del partido"><output id="clock">938 s</output>
+<label>Puntos <input id="size" type="range" min="1" max="7" step="1" value="4" aria-label="Tamaño de puntos"></label></div>
+<p class="small">Partido 37434351 · 938–942 s solicitados · ocho cuadros, dos por segundo.
+Nube de superficies visibles estimadas con MoGe2 y consenso de nueve vistas; los huecos permanecen vacíos.
+La escala entre cuadros es fija y relativa. No es una malla cerrada ni hay medidas verificadas en metros.</p>
+<p><a href="model-938.bin" download="model-938.ply">Descargar modelo 3D del primer cuadro (PLY)</a></p>
+<details><summary>Tiempo para procesar diez minutos</summary><p id="timing"></p>
+<p class="small">La estimación de CPU usa ocho mediciones de inferencia. No incluye decodificar, cargar el modelo,
+combinar ni exportar. Los 11,7 s de la comparación previa reutilizaban la geometría ya calculada.
+Todavía falta medir la inferencia en la RTX 3060 mediante la cola de Nexo.</p></details>
+<noscript>Este modelo 3D requiere JavaScript y WebGL.</noscript>
+<script src="three.min.js" defer></script><script src="OrbitControls.js" defer></script><script src="viewer.js" defer></script>
+</html>

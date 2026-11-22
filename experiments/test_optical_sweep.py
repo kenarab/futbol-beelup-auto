@@ -106,6 +106,20 @@ class Interchange(unittest.TestCase):
             rerun = subprocess.run([os.environ['RAY_SWEEP_ENGINE'], str(block), str(target)],
                                    capture_output=True, timeout=10)
             self.assertNotEqual(rerun.returncode, 0)
+            # Points-only export must reuse exactly the same consensus and omit raw videos.
+            from consensus_page import read_clouds, RECORD
+            point_dir = folder / 'points'
+            subprocess.run([os.environ['RAY_SWEEP_ENGINE'], str(block), str(point_dir), '--points-only'],
+                           check=True, capture_output=True, timeout=30)
+            _, reference, frames = read_clouds(point_dir / 'consensus.bin')
+            self.assertAlmostEqual(reference, 2.4, places=5)
+            for index, frame in enumerate(frames):
+                self.assertEqual(frame['n'], metrics['frame_metrics'][index]['covered'][2])
+                array = np.frombuffer(frame['records'], dtype=RECORD)
+                np.testing.assert_allclose(np.linalg.norm(array['xyz'], axis=1), 2.4 + .12 * index, atol=1e-5)
+                self.assertTrue((array['rgb'] == [70, 110, 80]).all())
+            self.assertFalse((point_dir / 'optical.rgb').exists())
+            self.assertFalse((point_dir / 'inspection.rgb').exists())
 
 
 if __name__ == '__main__':

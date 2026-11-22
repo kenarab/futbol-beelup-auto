@@ -1,0 +1,92 @@
+// Real offline browser regression, CDP only, no npm dependencies.
+import {spawn} from 'node:child_process';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const [browser,url,scratch]=process.argv.slice(2);
+if(!browser||!url||!scratch) throw Error('Usage: node check_consensus_viewer.mjs BROWSER LOOPBACK_URL NEW_SCRATCH');
+if(!['127.0.0.1','localhost'].includes(new URL(url).hostname)) throw Error('Loopback preview only');
+await mkdir(scratch,{recursive:false});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let logs='', ws, seq=0, session;
+const pending=new Map(), exceptions=[];
+const chrome=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage',
+  '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-networking',
+  '--disable-component-update','--disable-extensions','--disable-sync','--no-first-run','--no-default-browser-check',
+  '--disable-breakpad','--disable-crash-reporter','--password-store=basic','--remote-debugging-port=0',
+  '--user-data-dir='+join(scratch,'profile'),'--disk-cache-dir='+join(scratch,'cache'),'about:blank'],
+  {env:{...process.env,XDG_CONFIG_HOME:join(scratch,'config'),XDG_CACHE_HOME:join(scratch,'xdg-cache')}});
+chrome.stderr.on('data',chunk=>logs+=chunk);
+function command(method,params={},page=true) {
+  const id=++seq;
+  return new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},15000);
+    pending.set(id,{resolve:value=>{clearTimeout(timeout);resolve(value);},reject});
+    ws.send(JSON.stringify({id,method,params,...(page?{sessionId:session}:{})}));
+  });
+}
+const evaluate=async expression=>{
+  const result=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(result.exceptionDetails) throw Error(JSON.stringify(result.exceptionDetails));
+  return result.result.value;
+};
+async function until(expression) {
+  for(let n=0;n<80;n++){if(await evaluate(expression))return;await delay(100);}
+  throw Error('Browser condition not reached: '+expression);
+}
+try {
+  for(let n=0;n<100&&!logs.includes('DevTools listening on ');n++) {if(chrome.exitCode!==null)throw Error(logs);await delay(100);}
+  const endpoint=logs.match(/DevTools listening on (ws:\/\/\S+)/)?.[1];
+  if(!endpoint)throw Error('Browser not ready: '+logs);
+  ws=new WebSocket(endpoint);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+  ws.onmessage=event=>{
+    const data=JSON.parse(event.data);
+    if(data.method==='Runtime.exceptionThrown')exceptions.push(data.params);
+    const item=pending.get(data.id);
+    if(item){pending.delete(data.id);data.error?item.reject(Error(JSON.stringify(data.error))):item.resolve(data.result);}
+  };
+  const target=await command('Target.createTarget',{url:'about:blank'},false);
+  session=(await command('Target.attachToTarget',{targetId:target.targetId,flatten:true},false)).sessionId;
+  await command('Runtime.enable');await command('Page.enable');
+  await command('Emulation.setDeviceMetricsOverride',{width:1400,height:1000,deviceScaleFactor:1,mobile:false});
+  await command('Page.navigate',{url});await until('typeof app!=="undefined" && app?.frame===0');
+  await evaluate('app.controls.enableDamping=false');
+  const start=await evaluate('app.camera.position.toArray()');
+  await command('Input.dispatchMouseEvent',{type:'mousePressed',x:400,y:350,button:'left',buttons:1,clickCount:1});
+  await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:650,y:450,button:'left',buttons:1});
+  await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:650,y:450,button:'left',buttons:0,clickCount:1});
+  const rotated=await evaluate('app.camera.position.toArray()');assert.notDeepEqual(rotated,start);
+  const targetBefore=await evaluate('app.controls.target.toArray()');
+  await command('Input.dispatchMouseEvent',{type:'mousePressed',x:500,y:350,button:'right',buttons:2,clickCount:1});
+  await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:570,y:400,button:'right',buttons:2});
+  await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:570,y:400,button:'right',buttons:0,clickCount:1});
+  assert.notDeepEqual(await evaluate('app.controls.target.toArray()'),targetBefore);
+  const beforeZoom=await evaluate('app.camera.position.distanceTo(app.controls.target)');
+  await command('Input.dispatchMouseEvent',{type:'mouseWheel',x:500,y:350,deltaX:0,deltaY:-150});await delay(100);
+  assert.notEqual(await evaluate('app.camera.position.distanceTo(app.controls.target)'),beforeZoom);
+  const pose=await evaluate('app.camera.position.toArray()');
+  await evaluate('document.getElementById("time").value=7;document.getElementById("time").dispatchEvent(new Event("input"))');
+  await until('app.frame===7');
+  const retained=await evaluate('app.camera.position.toArray()');
+  assert.ok(retained.every((value,index)=>Math.abs(value-pose[index])<1e-10),'Camera pose changed across frames');
+  await evaluate('document.getElementById("play").click()');await until('app.frame!==7');
+  await evaluate('app.stop()');await until('!app.loading');
+  await evaluate('document.getElementById("size").value=6;document.getElementById("size").dispatchEvent(new Event("input"))');
+  assert.equal(await evaluate('app.cloud.material.size'),await evaluate('6*document.getElementById("stage").clientWidth/432'));
+  await evaluate('document.getElementById("size").value=4;document.getElementById("size").dispatchEvent(new Event("input"))');
+  const counts=[];
+  for(let i=0;i<8;i++){await evaluate(`app.load(${i})`);await until(`app.frame===${i}`);counts.push(await evaluate('app.cloud.geometry.attributes.position.count'));}
+  await evaluate('app.load(0)');await until('app.frame===0');await evaluate('document.getElementById("reset").click()');
+  assert.ok((await evaluate('app.camera.position.length()'))<1e-8);await delay(200);
+  const render=await evaluate(`(()=>{const gl=app.renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');return {
+    geometries:app.renderer.info.memory.geometries,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unavailable',
+    points:app.renderer.info.render.points,status:document.getElementById('status').textContent};})()`);
+  assert.equal(render.geometries,1);assert.equal(exceptions.length,0);
+  const screenshot=await command('Page.captureScreenshot',{format:'png'});
+  await writeFile(join(scratch,'viewer.png'),Buffer.from(screenshot.data,'base64'));
+  const result={status:'passed',checks:['real WebGL','orbit drag','pan drag','wheel zoom','pose retained across time',
+    'playback','point size','all eight frames','reset','one resident geometry','no JS exceptions'],counts,render};
+  await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+} finally {
+  if(ws)ws.close();chrome.kill('SIGTERM');await writeFile(join(scratch,'browser.log'),logs);
+}
