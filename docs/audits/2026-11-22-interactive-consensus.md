@@ -104,3 +104,16 @@ no blocking finding within that patch and this fixed bundle. Receipt/review in
 ~/home.codex/tmp/nexo-interactive-review-20261122/. Report explicitly limits the
 review: no full security/vulnerability audit or independent rerun of Nexo's24tests.
 Nexo retains activation/auth/TLS/CSP/resource checks; no inference was requested.
+
+## Confirmed portal delivery
+
+Nexo owner thread01a154cf-0aa6-7b30-837c-c77a0cb040db confirmed at18:11ART:
+https://192.168.1.99:8870/media/futbol-consensus-interactive-20261122/index.html .
+Listed under Fútbol at https://192.168.1.99:8870/reports . Nexo commit5523373.
+Nexo reports final manifest hash matched,13GET200/hash/exact-CSP checks, validated
+TLS CA/hostname, anonymous401, unregistered/manifest404, POST405, binary206 and
+PLY present; static report CSP preserved. Only the new group opted in and
+project-files.service restarted. These deployment checks are attributed to Nexo;
+Chrome was tested by this project on loopback, not repeated on the authenticated
+portal. Independent review preserved by Nexo at
+evidence/futbol-interactive-review-20261122.md. Owner visual acceptance remains pending.
