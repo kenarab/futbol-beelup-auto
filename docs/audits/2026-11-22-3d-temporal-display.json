@@ -1,0 +1,511 @@
+{
+  "diagnostics": {
+    "scope": "CPU arithmetic on existing outputs; no inference",
+    "elapsed_seconds": 4.160667744989041,
+    "frames": [
+      {
+        "requested_source_seconds": 938.0,
+        "display_radius_normalizer": 4.869417190551758,
+        "point_count": 55618,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 0.721,
+            "median_disagreement_pct": 3.98
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 1.781,
+            "median_disagreement_pct": 8.66
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.754,
+            "median_disagreement_pct": 2.92
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.279,
+            "median_disagreement_pct": 1.5
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 0.605,
+            "median_disagreement_pct": 2.9
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.662,
+            "median_disagreement_pct": 9.17
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 1.713,
+            "median_disagreement_pct": 7.67
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 0.953,
+            "median_disagreement_pct": 3.06
+          }
+        },
+        "display_normalizer_change_percent": 0.0,
+        "low_change_median_radial_ratio_to_first": 1.0,
+        "low_change_median_absolute_radial_log_change": 0.0
+      },
+      {
+        "requested_source_seconds": 938.5,
+        "display_radius_normalizer": 4.959875106811523,
+        "point_count": 55520,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 0.958,
+            "median_disagreement_pct": 4.12
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 4.638,
+            "median_disagreement_pct": 8.81
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.727,
+            "median_disagreement_pct": 5.1
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.731,
+            "median_disagreement_pct": 2.83
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 0.732,
+            "median_disagreement_pct": 1.5
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 2.605,
+            "median_disagreement_pct": 6.07
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 2.519,
+            "median_disagreement_pct": 10.83
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 0.879,
+            "median_disagreement_pct": 4.5
+          }
+        },
+        "display_normalizer_change_percent": 1.8576743934630047,
+        "low_change_median_radial_ratio_to_first": 1.0135817527770996,
+        "low_change_median_absolute_radial_log_change": 0.05136535316705704
+      },
+      {
+        "requested_source_seconds": 939.0,
+        "display_radius_normalizer": 5.58528470993042,
+        "point_count": 55435,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 0.776,
+            "median_disagreement_pct": 3.05
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 2.471,
+            "median_disagreement_pct": 7.98
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.895,
+            "median_disagreement_pct": 4.23
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.428,
+            "median_disagreement_pct": 1.18
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 0.731,
+            "median_disagreement_pct": 2.89
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 2.14,
+            "median_disagreement_pct": 8.69
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 2.509,
+            "median_disagreement_pct": 11.29
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 1.029,
+            "median_disagreement_pct": 2.5
+          }
+        },
+        "display_normalizer_change_percent": 14.70129773985429,
+        "low_change_median_radial_ratio_to_first": 1.1496392488479614,
+        "low_change_median_absolute_radial_log_change": 0.13944819569587708
+      },
+      {
+        "requested_source_seconds": 939.5,
+        "display_radius_normalizer": 4.329641819000244,
+        "point_count": 55642,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.216,
+            "median_disagreement_pct": 1.63
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 1.495,
+            "median_disagreement_pct": 6.48
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.656,
+            "median_disagreement_pct": 6.81
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.147,
+            "median_disagreement_pct": 0.95
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.923,
+            "median_disagreement_pct": 1.87
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.758,
+            "median_disagreement_pct": 8.21
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 2.357,
+            "median_disagreement_pct": 12.45
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 0.784,
+            "median_disagreement_pct": 5.29
+          }
+        },
+        "display_normalizer_change_percent": -11.085009774862842,
+        "low_change_median_radial_ratio_to_first": 0.9176840782165527,
+        "low_change_median_absolute_radial_log_change": 0.085902638733387
+      },
+      {
+        "requested_source_seconds": 940.0,
+        "display_radius_normalizer": 3.780843734741211,
+        "point_count": 55672,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 0.598,
+            "median_disagreement_pct": 3.13
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 1.345,
+            "median_disagreement_pct": 4.55
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.556,
+            "median_disagreement_pct": 4.2
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.038,
+            "median_disagreement_pct": 1.04
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.295,
+            "median_disagreement_pct": 2.87
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.226,
+            "median_disagreement_pct": 9.29
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 1.138,
+            "median_disagreement_pct": 2.55
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 0.707,
+            "median_disagreement_pct": 3.0
+          }
+        },
+        "display_normalizer_change_percent": -22.35531303258901,
+        "low_change_median_radial_ratio_to_first": 0.786239743232727,
+        "low_change_median_absolute_radial_log_change": 0.24049347639083862
+      },
+      {
+        "requested_source_seconds": 940.5,
+        "display_radius_normalizer": 5.721214294433594,
+        "point_count": 55672,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.676,
+            "median_disagreement_pct": 2.91
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 3.807,
+            "median_disagreement_pct": 6.74
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.737,
+            "median_disagreement_pct": 6.08
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.669,
+            "median_disagreement_pct": 1.81
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.381,
+            "median_disagreement_pct": 3.1
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 2.4,
+            "median_disagreement_pct": 9.45
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 3.578,
+            "median_disagreement_pct": 13.05
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 1.119,
+            "median_disagreement_pct": 5.55
+          }
+        },
+        "display_normalizer_change_percent": 17.492793707111343,
+        "low_change_median_radial_ratio_to_first": 1.2345285415649414,
+        "low_change_median_absolute_radial_log_change": 0.21068920195102692
+      },
+      {
+        "requested_source_seconds": 941.0,
+        "display_radius_normalizer": 6.116217613220215,
+        "point_count": 55569,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.048,
+            "median_disagreement_pct": 2.09
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 1.316,
+            "median_disagreement_pct": 4.82
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.975,
+            "median_disagreement_pct": 1.71
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.158,
+            "median_disagreement_pct": 5.08
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.46,
+            "median_disagreement_pct": 6.21
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 1.52,
+            "median_disagreement_pct": 12.39
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 3.232,
+            "median_disagreement_pct": 18.99
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 1.079,
+            "median_disagreement_pct": 1.1
+          }
+        },
+        "display_normalizer_change_percent": 25.604715592815765,
+        "low_change_median_radial_ratio_to_first": 1.2913861274719238,
+        "low_change_median_absolute_radial_log_change": 0.25571614503860474
+      },
+      {
+        "requested_source_seconds": 941.5,
+        "display_radius_normalizer": 4.960195064544678,
+        "point_count": 55618,
+        "views": {
+          "izquierda": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.644,
+            "median_disagreement_pct": 2.47
+          },
+          "lejos": {
+            "shared_px": 124824,
+            "scale_to_centre": 5.954,
+            "median_disagreement_pct": 8.66
+          },
+          "centro": {
+            "shared_px": 200984,
+            "scale_to_centre": 1.0,
+            "median_disagreement_pct": 0.0
+          },
+          "cerca": {
+            "shared_px": 116600,
+            "scale_to_centre": 0.81,
+            "median_disagreement_pct": 6.96
+          },
+          "derecha": {
+            "shared_px": 95392,
+            "scale_to_centre": 1.221,
+            "median_disagreement_pct": 2.62
+          },
+          "lejos-izquierda": {
+            "shared_px": 67664,
+            "scale_to_centre": 2.964,
+            "median_disagreement_pct": 4.64
+          },
+          "lejos-derecha": {
+            "shared_px": 67664,
+            "scale_to_centre": 2.066,
+            "median_disagreement_pct": 7.69
+          },
+          "cerca-izquierda": {
+            "shared_px": 63445,
+            "scale_to_centre": 3.547,
+            "median_disagreement_pct": 13.15
+          },
+          "cerca-derecha": {
+            "shared_px": 63445,
+            "scale_to_centre": 0.982,
+            "median_disagreement_pct": 3.36
+          }
+        },
+        "display_normalizer_change_percent": 1.8642451537949523,
+        "low_change_median_radial_ratio_to_first": 1.155289888381958,
+        "low_change_median_absolute_radial_log_change": 0.14435258507728577
+      }
+    ],
+    "low_change_pixel_count": 155658,
+    "low_change_definition": "max RGB range<=8 over8 existing frames, model mask/finite/positive in all; proxy only, not manually verified background",
+    "limitation": "requested_source_seconds are legacy requested times, not verified decoded PTS; per-view scale alignment already exists in saved arrays; no geometric truth or temporal accuracy claimed"
+  },
+  "delivery": {
+    "file": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/cancha3d-938-942.html",
+    "sha256": "68d13219b9d51e338318d526074006b28a285449241303b46b2af6980c794439",
+    "bytes": 9556131,
+    "frames": 8,
+    "views": 9,
+    "normalization_radius": 4.869417190551758,
+    "reference_requested_seconds": 938,
+    "requested_frame_seconds": [
+      938.0,
+      938.5,
+      939.0,
+      939.5,
+      940.0,
+      940.5,
+      941.0,
+      941.5
+    ],
+    "filename_window": "[938,942), samples end941.5; accepted existing viewer filename",
+    "browser_rendering": "not tested; no suitable controlled browser tool",
+    "external_script_loads": 0,
+    "input_files": {
+      "rot-vitl9-938.5.json": "2026c6d21f2f4518a8cf2827adb6fbd292c4001adce956a27608bcfcb1f5ee14",
+      "rot-vitl9-938.5.npz": "d72f915ff5b0faa98d6bfcf45b8460824332206414f37931d25d7e730e84683b",
+      "rot-vitl9-938.json": "5a031fff08e32e3778d29a1f6a8f4713aa04b38c7cfce8efd0833e7d5b9cfa30",
+      "rot-vitl9-938.npz": "c028b840759f79c711469710a1d9d80ddb51a6366cca3a0b3bc25e98e4b469ec",
+      "rot-vitl9-939.5.json": "f219c13303df0dc4d0b6576f03293fb790afe9073cf7c97f70a58215aa7b862f",
+      "rot-vitl9-939.5.npz": "70cf736dbca5126b66ff8d1affe7f647b1fe2ec9469b7423cc2012e971461593",
+      "rot-vitl9-939.json": "a876e260ac1052aebc3eaba872ae79f3f1979af0a5e7497564ce4113399b2768",
+      "rot-vitl9-939.npz": "9ff7cdbe0bb862f9074de2664c325cdc7c2e93c4e83779c393f1641918e8eda6",
+      "rot-vitl9-940.5.json": "d97efb7cb43c4a5165b3acb8409bc91438d1b897b2d9be110f0f7b8d8a33f66b",
+      "rot-vitl9-940.5.npz": "b9046f54ff8d58597f8516a2b186dcc2b9c9785b774f935a45405cc892367806",
+      "rot-vitl9-940.json": "6462b19cb896526bee9840dbb0761b521a4bfd7ada6aeca848f4c2e255bc3ea7",
+      "rot-vitl9-940.npz": "4e03f1f6345382073e0d52aae1150e9dbd36be5f83bd4be37d590f787444e76f",
+      "rot-vitl9-941.5.json": "940c985323f18cca021983dd0c618672ad2bc58f0b1c65f8231e6d664e528885",
+      "rot-vitl9-941.5.npz": "61779d9f80e0d999f8bcd3c89ba132f82c1652c7380e21fdf22de3b5aa56a65a",
+      "rot-vitl9-941.json": "65d844f807732e42bba565395a398e84a627ce2b250041bbf5f20c3edbd45805",
+      "rot-vitl9-941.npz": "3dc4873ffb9a186c4d158f2998dc1fe4781b82418b142acc2e3287093da13127"
+    },
+    "local_viewer_http_status": 200,
+    "local_viewer_listing": [
+      {
+        "time": 938,
+        "end": null,
+        "name": "cancha3d-938.html"
+      },
+      {
+        "time": 938,
+        "end": 941.5,
+        "name": "cancha3d-938-941.5.html"
+      },
+      {
+        "time": 938,
+        "end": 942.0,
+        "name": "cancha3d-938-942.html"
+      }
+    ],
+    "local_url": "http://127.0.0.1:8871/media/scene3d/37434351/cancha3d-938-942.html",
+    "service_scope": "existing viewer started127.0.0.1:8871, no Nexo/LAN/public publication"
+  }
+}

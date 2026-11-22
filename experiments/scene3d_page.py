@@ -47,23 +47,45 @@ def jpg(rgb, quality=78):
     return "data:image/jpeg;base64," + base64.b64encode(buf).decode()
 
 
-def depth_rgb(points, mask):
+def depth_limits(points, mask):
     r = np.linalg.norm(points, axis=-1)
-    lo, hi = np.percentile(r[mask], [2, 98])
+    good = mask & np.isfinite(r) & (r > 0)
+    if not good.any():
+        raise ValueError("No finite positive depth for display")
+    return np.percentile(r[good], [2, 98]).tolist()
+
+
+def depth_rgb(points, mask, limits=None):
+    r = np.linalg.norm(points, axis=-1)
+    lo, hi = depth_limits(points, mask) if limits is None else limits
     d = np.nan_to_num(np.clip((r - lo) / max(hi - lo, 1e-9), 0, 1))
     out = cv2.applyColorMap((255 * (1 - d)).astype(np.uint8), cv2.COLORMAP_TURBO)[:, :, ::-1].copy()
     out[~mask] = 0
     return out
 
 
-def quantise(points, stride=3, keep_pct=99):
-    """Grid-subsample masked pixels; drop the farthest 1 %; normalise median radius to 1."""
+def display_points(points, keep_pct=99):
+    """Validate and trim a display cloud; preserve ties at the percentile boundary."""
     pts, cols, ids = points
     r = np.linalg.norm(pts, axis=1)
-    keep = r < np.percentile(r, keep_pct)
+    good = np.isfinite(pts).all(axis=1) & np.isfinite(r) & (r > 0)
+    if not good.any():
+        raise ValueError("Empty or invalid 3D display cloud")
+    keep = good & (r <= np.percentile(r[good], keep_pct))
     pts, cols, ids = pts[keep], cols[keep], ids[keep]
-    s = float(np.median(np.linalg.norm(pts, axis=1)))
-    q = np.clip(np.round(pts / s * QUANT), -32767, 32767).astype("<i2")
+    return pts, cols, ids
+
+
+def quantise(points, stride=3, keep_pct=99, reference_radius=None):
+    """Use one explicit sequence reference when supplied, never silently saturate."""
+    pts, cols, ids = display_points(points, keep_pct)
+    s = float(np.median(np.linalg.norm(pts, axis=1))) if reference_radius is None else float(reference_radius)
+    if not np.isfinite(s) or s <= 0:
+        raise ValueError("Normalization reference must be finite and positive")
+    encoded = np.round(pts / s * QUANT)
+    if np.abs(encoded).max() > 32767:
+        raise ValueError("Display coordinates exceed int16 range; refusing saturation")
+    q = encoded.astype("<i2")
     return q, cols.astype(np.uint8), ids.astype(np.uint8)
 
 
@@ -94,7 +116,7 @@ def owner_mask(points, rotations, index, fov_x_deg, width, height):
     return owner == index
 
 
-def model_block(npz, report, stride=3):
+def model_block(npz, report, stride=3, reference_radius=None, reference_depth_limits=None):
     allp, allc, allv, views = [], [], [], []
     VIEWS = list(report["views"])
     rotations = [npz[f"{vn}_R"] for vn in VIEWS]
@@ -103,7 +125,9 @@ def model_block(npz, report, stride=3):
     for vi, vn in enumerate(VIEWS):
         pts = npz[f"{vn}_pts"].astype(np.float32)
         m, img = npz[f"{vn}_mask"], npz[f"{vn}_img"]
-        views.append({"name": vn, "img": jpg(img), "depth": jpg(depth_rgb(pts, m)), **report["views"][vn]})
+        limits = (reference_depth_limits or {}).get(vn) or depth_limits(pts, m)
+        views.append({"name": vn, "img": jpg(img), "depth": jpg(depth_rgb(pts, m, limits)),
+                      "depth_display_limits": limits, **report["views"][vn]})
         edge = edge_mask(pts) & m
         own = owner_mask(pts, rotations, vi, fov, m.shape[1], m.shape[0])
         stats["edge_dropped"] += int(edge.sum()); stats["overlap_dropped"] += int((m & ~edge & ~own).sum())
@@ -112,9 +136,15 @@ def model_block(npz, report, stride=3):
         sel[np.arange(sel.shape[0]) % stride != 0] = False
         sel[:, np.arange(sel.shape[1]) % stride != 0] = False
         allp.append(pts[sel]); allc.append(img[sel]); allv.append(np.full(int(sel.sum()), vi, np.uint8))
-    q, c, v = quantise((np.concatenate(allp), np.concatenate(allc), np.concatenate(allv)))
+    points = (np.concatenate(allp), np.concatenate(allc), np.concatenate(allv))
+    selected, _, _ = display_points(points)
+    raw_median = float(np.median(np.linalg.norm(selected, axis=1)))
+    radius = raw_median if reference_radius is None else reference_radius
+    q, c, v = quantise(points, reference_radius=radius)
     enc = lambda a: base64.b64encode(a.tobytes()).decode()
-    return {"n": int(len(q)), "cleanup": stats, "load_s": report["load_s"], "views": views, "p": enc(q), "c": enc(c), "v": enc(v)}
+    return {"n": int(len(q)), "cleanup": stats, "load_s": report["load_s"], "views": views,
+            "normalization_radius": float(radius), "raw_median_radius": raw_median,
+            "p": enc(q), "c": enc(c), "v": enc(v)}
 
 
 def main():
@@ -127,7 +157,7 @@ def main():
     ap.add_argument("--output", required=True, type=Path)
     a = ap.parse_args()
     times = [float(x) for x in a.times.split(",")]
-    frames, view_names = [], None
+    frames, view_names, references = [], None, {}
     for t in times:
         models = {}
         for tag in a.tags.split(","):
@@ -139,7 +169,14 @@ def main():
             if view_names is None or len(names) > len(view_names):
                 view_names = names
             name, sub = MODELS[tag]
-            models[tag] = {"name": name, "sub": sub, **model_block(np.load(npz_path), report)}
+            reference = references.get(tag, {})
+            with np.load(npz_path) as arrays:
+                block = model_block(arrays, report, reference_radius=reference.get("radius"),
+                                    reference_depth_limits=reference.get("depth_limits"))
+            if tag not in references:
+                references[tag] = {"radius": block["normalization_radius"], "time": t,
+                                   "depth_limits": {v["name"]: v["depth_display_limits"] for v in block["views"]}}
+            models[tag] = {"name": name, "sub": sub, "reference_time_s": references[tag]["time"], **block}
         if models:
             frames.append({"t": t, "models": models})
     if not frames:

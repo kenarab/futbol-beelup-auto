@@ -561,3 +561,19 @@ lists model.safetensors141789264B, LFS SHA2569f977d058961146582931c136cf2ce44964
 Metadata only, not downloaded. Pinned source/weight file evidence is in
 `docs/research/unik3d-source-2026-11-22.json`; licence/admission/runtime remain
 separate from paper capability claims.
+
+## Fixed temporal3D display reference — 2026-11-22
+
+Owner continuation request authorizes the bounded FE-003-temporal-viewer-scale
+slice. Existing outputs showed per-frame display normalizer changes-22.355% to
++25.605% against the first; these are not independent3D accuracy measurements.
+Use a first-frame reference per model and fixed per-view depth-color limits to
+avoid hiding temporal changes; per-frame mode is presentation only. Source:
+existing scene3d_page.py/scene3d_viewer.html at2a8920b and saved eight-frame outputs,
+with exact hashes/metrics in docs/audits/2026-11-22-3d-temporal-display.json.
+
+Meaningful CPU regressions, Node syntax and existing loopback server tests passed;
+local generated HTML has no network dependencies and its HTTP hash/listing was
+checked. No browser3D interaction, new model inference or metric/body accuracy
+claim. This is a targeted legacy exporter fix; durable Rust integration remains
+a separate boundary. Originals and unrelated working-tree edits preserved.

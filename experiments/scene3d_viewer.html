@@ -69,6 +69,9 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
     <div class="side">
       <div class="group" id="timegroup"><h2>Tiempo</h2><div class="timebar"><div class="seg"><button id="play" aria-pressed="false">Reproducir</button></div><input type="range" id="time" min="0" max="0" step="1" value="0" aria-label="Cuadro"><output id="timeout"></output></div></div>
       <div class="group"><h2>Modelo</h2><div class="seg" id="models"></div><div class="small" id="modelsub"></div></div>
+      <div class="group"><h2>Escala entre cuadros</h2><div class="seg" id="scales">
+        <button data-scale="fixed" aria-pressed="true">Fija</button>
+        <button data-scale="frame" aria-pressed="false">Por cuadro</button></div><div class="small" id="scaleinfo"></div></div>
       <div class="group"><h2>Color</h2><div class="seg" id="colors">
         <button id="c-img" aria-pressed="true" data-c="img">Imagen</button>
         <button id="c-view" aria-pressed="false" data-c="view">Por vista</button></div></div>
@@ -83,7 +86,7 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
   <section class="group">
     <h2>Acuerdo entre vistas</h2>
     <div class="tablebox"><table id="metrics"></table></div>
-    <p class="small">Cada vista se escala a la central sobre los rayos que comparten. «Desacuerdo» es la diferencia mediana de distancia que queda después de esa escala. Si es bajo, el modelo da la misma geometría aunque la zona caiga en otra parte de la imagen.</p>
+    <p class="small">Cada vista se escala a la central sobre los rayos que comparten. «Desacuerdo» es la diferencia mediana de distancia que queda después de esa escala. Mide acuerdo interno entre vistas; no demuestra profundidad correcta.</p>
   </section>
 
   <section class="group">
@@ -97,7 +100,8 @@ figcaption{font:12px var(--mono);color:var(--muted);display:flex;justify-content
   <section class="notes">
     <h2>Cómo leerlo</h2>
     <p>Las vistas de cada cuadro salen de la misma imagen y comparten el centro óptico: rotar no agrega paralaje. Lo que suma es cobertura, porque cada zona cae en el centro de alguna vista, y un control de consistencia donde las vistas se solapan.</p>
-    <p>La escala es relativa: cada vista se alinea a la central y no se afirma ninguna medida en metros. Las caras de los jugadores que no se ven en el cuadro las inventa el modelo a partir de lo que aprendió; no son observaciones.</p>
+    <p>La escala es relativa y cada vista sigue alineada a la central. «Fija» conserva la referencia del primer cuadro de cada modelo para mostrar cambios temporales. «Por cuadro» normaliza cada cuadro de nuevo y sirve sólo como presentación. Los colores de profundidad usan el rango del primer cuadro. No se afirma ninguna medida en metros.</p>
+    <p>La nube estima superficies visibles. Los lados ocultos y los huecos no están reconstruidos. Una vista agradable no valida la forma completa de los jugadores. Los tiempos son los solicitados al exportar los cuadros; no se verificaron aquí sus PTS exactos.</p>
   </section>
 </div>
 
@@ -112,7 +116,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
 let model = Object.keys(M()).includes("vitl") ? "vitl" : Object.keys(M())[0];
 document.getElementById("meta").textContent = DATA.meta;
-let colorMode = "img", stripMode = "img";
+let colorMode = "img", stripMode = "img", scaleMode = "fixed";
 const visible = new Set(VIEWS);
 
 const stage = document.getElementById("stage");
@@ -153,13 +157,19 @@ function show(){
   Object.values(clouds).flat().forEach(p => p.visible = false);
   const key = fi + ":" + model;
   if (!clouds[key]) { clouds[key] = buildCloud(model); clouds[key].forEach(p => scene.add(p)); }
+  const mm = M()[model], factor = scaleMode === "frame" ? mm.normalization_radius / mm.raw_median_radius : 1;
   clouds[key].forEach((p, i) => {
     p.visible = visible.has(VIEWS[i]);
+    p.scale.setScalar(factor);
     p.geometry.setAttribute("color", colorMode === "img" ? p.userData.ci : p.userData.cv);
   });
-  const mm = M()[model], cl = mm.cleanup || {};
+  const cl = mm.cleanup || {};
   document.getElementById("modelsub").textContent = mm.sub + " · " + mm.n.toLocaleString("es-AR") + " puntos"
     + (mm.cleanup ? " · descartados: " + cl.edge_dropped.toLocaleString("es-AR") + " px de borde, " + cl.overlap_dropped.toLocaleString("es-AR") + " px repetidos entre vistas" : "");
+  const change = 100 * (mm.raw_median_radius / mm.normalization_radius - 1);
+  document.getElementById("scaleinfo").textContent = "Referencia: " + mm.reference_time_s + " s · radio mediano: "
+    + (change >= 0 ? "+" : "") + change.toFixed(1) + " % respecto del inicial"
+    + (scaleMode === "frame" ? " · normalización sólo de presentación" : " · referencia fija, sin recalcular escala temporal");
   renderStrip(); renderMetrics();
   document.querySelectorAll("#models button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === model));
 }
@@ -182,6 +192,8 @@ for (const [tag, m] of Object.entries(M())){
 }
 document.querySelectorAll("#colors button").forEach(b => b.onclick = () => {
   colorMode = b.dataset.c; document.querySelectorAll("#colors button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); });
+document.querySelectorAll("#scales button").forEach(b => b.onclick = () => {
+  scaleMode = b.dataset.scale; document.querySelectorAll("#scales button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); });
 document.querySelectorAll("#cams button").forEach(b => b.onclick = () => setCam(b.dataset.cam));
 document.querySelectorAll("#stripmode button").forEach(b => b.onclick = () => {
   stripMode = b.dataset.s; document.querySelectorAll("#stripmode button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderStrip(); });

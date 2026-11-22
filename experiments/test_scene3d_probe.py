@@ -88,6 +88,13 @@ class Naming(unittest.TestCase):
             data = json.loads(html.split("const DATA = ", 1)[1].split(";\n", 1)[0])
             self.assertEqual([f["t"] for f in data["frames"]], [938.0, 938.5])
             self.assertEqual(data["views"], list(sp.VIEWS))
+            first, second = [f["models"]["vitl"] for f in data["frames"]]
+            self.assertEqual(first["reference_time_s"], 938)
+            self.assertEqual(second["reference_time_s"], 938)
+            self.assertEqual(first["normalization_radius"], second["normalization_radius"])
+            self.assertGreater(second["raw_median_radius"], first["raw_median_radius"])
+            self.assertEqual([v["depth_display_limits"] for v in first["views"]],
+                             [v["depth_display_limits"] for v in second["views"]])
 
 
 class Scripts(unittest.TestCase):
@@ -125,6 +132,36 @@ class SharedRays(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
+    def test_fixed_reference_preserves_known_scale_change(self):
+        rng = np.random.default_rng(12)
+        pts = rng.normal(size=(400, 3)); pts[:, 2] += 5
+        colors, ids = np.zeros((400, 3)), np.zeros(400)
+        first, _, _ = scene3d_page.quantise((pts, colors, ids), reference_radius=5)
+        second, _, _ = scene3d_page.quantise((pts*1.2, colors, ids), reference_radius=5)
+        ratio = np.median(np.linalg.norm(second.astype(float), axis=1) / np.linalg.norm(first.astype(float), axis=1))
+        self.assertAlmostEqual(ratio, 1.2, delta=.001)
+
+    def test_constant_radius_cloud_and_invalid_inputs(self):
+        pts = np.tile([0., 0., 5.], (20, 1))
+        colors, ids = np.zeros((20, 3)), np.zeros(20)
+        encoded, _, _ = scene3d_page.quantise((pts, colors, ids))
+        self.assertEqual(len(encoded), 20)
+        self.assertTrue((encoded[:, 2] == scene3d_page.QUANT).all())
+        for radius in (0, -1, float('nan'), float('inf'), .01):
+            with self.assertRaises(ValueError):
+                scene3d_page.quantise((pts, colors, ids), reference_radius=radius)
+        for broken in (np.zeros_like(pts), np.full_like(pts, np.nan)):
+            with self.assertRaises(ValueError):
+                scene3d_page.quantise((broken, colors, ids))
+
+    def test_fixed_depth_color_limits_do_not_hide_scale_change(self):
+        pts = np.zeros((8, 10, 3)); pts[..., 2] = np.linspace(3, 9, 80).reshape(8, 10)
+        mask = np.ones((8, 10), bool)
+        limits = scene3d_page.depth_limits(pts, mask)
+        first = scene3d_page.depth_rgb(pts, mask, limits)
+        changed = scene3d_page.depth_rgb(pts*1.2, mask, limits)
+        self.assertFalse(np.array_equal(first, changed))
+
     def test_vendor_hash_mismatch_stops(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "three.min.js").write_text("not three")
