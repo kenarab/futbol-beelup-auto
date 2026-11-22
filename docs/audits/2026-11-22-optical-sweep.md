@@ -95,11 +95,29 @@ Detail files: `outputs/scene3d-37434351/optical-sweep-20261122/`.
 Verified localhost HTTP200, exact file hash and listing:
 http://127.0.0.1:8871/media/scene3d/37434351/cancha3d-938-942-barrido.html .
 Only the identified project loopback viewer was restarted; no Nexo service change.
-Nexo received the local report path for portal grouping; Nexo publication is not
-claimed. The existing report and all original inference arrays remain preserved.
+Nexo received the local report path for portal grouping; subsequent confirmed
+delivery is recorded below. The existing report and original arrays remain preserved.
 
 UniK3D is a separate pending comparator. Nexo confirmed no profile-specific
 checkout selector and a strict clean registered-root requirement; no global root,
 project alias, stash or unrelated commit was used to bypass it. Existing per-view
 per-frame model scale alignment is inherited. No temporal rigidity, metric/body
 accuracy, segmentation, hidden-surface completion or score/identity claims.
+
+## Subsequent local portal delivery
+
+Nexo's owner thread01a154cf-0aa6-7b30-837c-c77a0cb040db confirmed delivery at
+16:25ART on2026-11-22. Direct report:
+https://192.168.1.99:8870/media/futbol-optical-sweep-20261122/report.html ;
+grouped under Fútbol at https://192.168.1.99:8870/reports .
+This project did not access Nexo credentials or modify its configuration.
+Nexo extracted the embedded two MP4s/three JPEGs without re-encoding and changed
+only references in a publication copy, retaining its strict CSP and our original.
+Original HTML SHA256:a8e5c498f74beceeb0010ad2d1e2930a137d5c8179f6124f8f0ae08f37bf5735.
+Published HTML SHA256:f6ef07768a0c5cf93851a2060a2b05e9ab7a325483adb0fb72e49159377a7f2a.
+Nexo reported six files HTTP200/hash matches, video ranges206, unauthenticated401,
+unregistered404, POST405, validated TLS hostname/CA and20tests. These are Nexo's
+checks, not independently repeated by this project; browser playback remains
+unobserved. Nexo evidence:specs/project-file-browser/football-optical-sweep-2026-11-22.md,
+Nexo commitsf1834de+b356e50. Only its project-files.service restarted; no GPU or
+change to this project's checkout/loopback viewer. No further acknowledgments requested.
