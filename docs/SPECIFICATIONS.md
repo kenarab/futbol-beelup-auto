@@ -665,3 +665,14 @@ SHA0416fc59d469544b238903d024ba383b0885e5451f1eeceda42bc6a07a221dbf supports
 clean same-project detached worktree, not execution or quota changes. Estimated
 5376MiB reservation/4608MiB Torch allocator cap is not measured total VRAM.
 Full900second production and shadow/light validation remain required work.
+
+## GPU admission result and shadow fixtures — 2026-11-22
+
+Nexo runtime receipt and original pilot-metrics.json are measured implementation
+evidence: one admitted attempt failed on the declared RSS limit before any view
+completed. Model loaded on RTX3060, peak RSS1805705216B; this gives no inference
+latency or15minute forecast. See docs/audits/2026-11-22-gpu-pilot-result.md. Nexo's
+config/memory-projects.json MemoryHigh2GiB and admission factor1.3 explain why a
+larger honest declaration needs a specific policy change. Proposed High3.25GiB,
+Max4GiB/Swap1GiB retained, RAM2.25GiB and one new600s attempt remain owner-PENDING.
+
