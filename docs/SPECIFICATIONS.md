@@ -650,3 +650,18 @@ Rendering, flow confidence thresholds, two camera profiles and style selection
 are explicit local decisions. Native source hashes, exact frame matches, trial
 results, browser presentation counters and publication receipt are recorded in
 docs/audits/2026-11-22-fluid-gameplay.md and.json. No new neural/GPU invocation.
+
+## GPU15minute request and shadows — 2026-11-22
+
+Owner requests current-match20:15–20:30 GPU3D at highest quality, runtime/resource/
+cost registration and cast-shadow/fixed-light validation. Contract:
+docs/specs/FE-003-gpu-2015-2030.md; evidence:
+docs/audits/2026-11-22-gpu-pilot-preparation.md. Source37434351recording20:00 and
+actual decoder PTS establish source900..1800. Start-time advice is not a phase
+label. Highest preset/mixed precision/FP32 output are from local pinned
+MoGe925b8ed835a7a9cdb7578ba15c658a0afc969030,moge/model/v2.py infer, read2026-11-22.
+Existing ViT-L weight revision/hash retained. Independent Nexo checkout review
+SHA0416fc59d469544b238903d024ba383b0885e5451f1eeceda42bc6a07a221dbf supports
+clean same-project detached worktree, not execution or quota changes. Estimated
+5376MiB reservation/4608MiB Torch allocator cap is not measured total VRAM.
+Full900second production and shadow/light validation remain required work.

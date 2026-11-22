@@ -1,0 +1,46 @@
+{
+  "schema": "futbol-gpu-runtime/1",
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+  "modules": {
+    "torch": {
+      "version": "2.11.0+cu128",
+      "sha256": "0387d8b811b289287479c8bfdf4e1dac3a71b246f938d82da1331cf2dc8bf001"
+    },
+    "torchvision": {
+      "version": "0.26.0+cu128",
+      "sha256": "600bded9685ed2210e4b6420925a3f9b18973de196aea11da9a2a0619226b3bf"
+    },
+    "numpy": {
+      "version": "2.5.2",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    "cv2": {
+      "version": "4.14.0",
+      "sha256": "69192904dead3ada37c8b305ee850ac7474924730881a9d5e0b2390944eb5aae"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "sha256": "39ccae300a4739cc53719bd3b39ce3f8f66e736c6eb672006e338a4c5cc3dc76"
+    },
+    "utils3d": {
+      "version": "unversioned",
+      "sha256": "f7a74064dbe92cacf71bc7acba8fd8c5af7e8a32351cd8845f7787e5111351f6"
+    },
+    "huggingface_hub": {
+      "version": "unversioned",
+      "sha256": "2f61ef1a71d8f745a576f161b0761c78468003ff2bce80ab03e1bedde625a812"
+    }
+  },
+  "source_packages": {
+    "moge": "4e528ee3843a35a5b550c88c44dc6d44c4d3c016f6627ab1d517663cf355f471",
+    "utils3d": "28b1cd247b2c45e795ef38a0ac28bde75dbb16c2697b1e29f61c8cb91cacca7f",
+    "huggingface_hub": "52c7d56d91c3b16915596df4d3a02ea06c12aa0dc46eaafac3760e00aa8a1e46"
+  },
+  "project_files": {
+    "gpu_scene3d_worker.py": "a1f795f6746b614f0c44e24c5a9e340b62a731b7d4dd47828ecd2feeb30aca91",
+    "scene3d_probe.py": "0d14656607ed292a36aa521424d5879c6fcb45294ebc92239e15bddd60c67093",
+    "run_gpu_scene3d.sh": "cd00650939faefa38c30ea2eca342f833fc7f476f5c2c9773db9856811c2325a"
+  },
+  "moge_source_revision": "925b8ed835a7a9cdb7578ba15c658a0afc969030",
+  "runtime_method": "Independent copied interpreter/site-packages, no editable project .pth; exact cached MoGe/utils3d/SciPy/offline HF overlay; no shared venv or CUDA preflight"
+}

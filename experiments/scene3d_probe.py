@@ -125,8 +125,8 @@ def main():
         run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s)
 
 
-def run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s):
-    fish = decode_frame(a.video, t)
+def run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s, frame=None):
+    fish = decode_frame(a.video, t) if frame is None else frame
     res = {}
     for name, (yaw, pitch) in views.items():
         R = rotation(lens["view_basis_columns"], yaw, pitch)
@@ -157,7 +157,7 @@ def run_frame(a, model, cv2, torch, lens, views, rays, fx, t, load_s):
     npz_path, json_path = run_files(a.out, a.tag, t)
     # one compressed block per frame, written once (no per-view files)
     np.savez_compressed(npz_path, **{
-        f"{n}_{k}": ((r["pts"] @ r["R"].T) * r["scale"]).astype(np.float16) if k == "pts" else r[k]
+        f"{n}_{k}": ((r["pts"] @ r["R"].T) * r["scale"]).astype(getattr(a, 'storage_dtype', np.float16)) if k == "pts" else r[k]
         for n, r in res.items() for k in ("R", "img", "pts", "mask", "normal")})
     json_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(json.dumps(report, ensure_ascii=False), flush=True)
