@@ -54,3 +54,11 @@ Packaging decision: server model-938.bin contains binary PLY and the HTML downlo
 attribute suggests model-938.ply; this preserves Nexo's existing .bin admission.
 Points scale with viewport width relative to the comparison's432px panels; the
 user can vary their display size. This changes presentation, not geometry.
+
+Owner feedback2026-11-22,18:30ART: the large apparent voxels make the current
+interactive output insufficient as a useful3D reconstruction; slight camera
+motion following a play is only a potential use, not accepted quality yet.
+Do not treat earlier consensus-video appearance acceptance as acceptance of this
+interactive3D result. This pilot used518x388views and256x256common-ray sampling,
+without Real-ESRGAN before inference. Rendering density/point size and inferred
+surface quality must be assessed separately before claiming an improvement.

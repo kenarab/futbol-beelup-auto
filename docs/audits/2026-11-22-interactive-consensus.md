@@ -117,3 +117,21 @@ project-files.service restarted. These deployment checks are attributed to Nexo;
 Chrome was tested by this project on loopback, not repeated on the authenticated
 portal. Independent review preserved by Nexo at
 evidence/futbol-interactive-review-20261122.md. Owner visual acceptance remains pending.
+
+## Owner quality feedback,18:30ART
+
+The owner finds the apparent voxels too large for a useful3D reconstruction and
+asks whether upscaling preceded inference. Answer from pipeline evidence: no.
+The reused MoGe views are518x388; the consensus uses a256x256source-ray grid and
+about41300valid points across the wide scene. The browser draws point sprites,
+not a volumetric voxel model. Default size4 is multiplied by viewport width/432:
+at1250CSSpx this is about11.57CSSpx per sprite. This coarse sampling plus large
+display footprint contributes directly to the blocky appearance; it is not solely
+a neural-depth limitation. Shrinking sprites exposes gaps rather than recovering
+missing detail. Larger sampling alone would reuse the same depth estimates.
+
+The owner suggests slightly rotating replay videos as a possible use. Record this
+as a candidate, not approval of3D shape or replay quality. Previous acceptance of
+consensus appearance concerned the rendered comparison, not the interactive model.
+No new neural model, upscaling, denser reconstruction, GPU run or media publication
+was performed for this feedback; existing source/export files remain unchanged.

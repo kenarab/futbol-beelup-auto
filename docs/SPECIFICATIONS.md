@@ -621,3 +621,10 @@ standard or permission to launch CUDA. Audit paths:
 docs/audits/2026-11-22-interactive-consensus.md and.json. Distinguish measured
 points/export/browser behavior, linear CPU-only54.525h inference extrapolation
 at2fps/ten minutes, unmeasured GPU latency and pending owner3D acceptance.
+
+Owner feedback2026-11-22,18:30ART updates interactive acceptance: large point
+appearance is insufficient for useful3D; slightly rotating replay video is only
+a potential use. Source requirements/diagnosis are recorded in
+FE-003-interactive-consensus and its audit's owner-feedback section. No upscaling
+preceded the saved518x388MoGe inference;256x256ray sampling and enlarged display
+sprites are local implementation choices, not proof of underlying depth quality.
