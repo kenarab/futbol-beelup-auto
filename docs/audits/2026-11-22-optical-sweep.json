@@ -1,0 +1,324 @@
+{
+  "input_head": "231b8ba",
+  "date": "2026-11-22",
+  "manifest": {
+    "schema": "optical-sweep/1",
+    "sources": [
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.npz",
+        "sha256": "c028b840759f79c711469710a1d9d80ddb51a6366cca3a0b3bc25e98e4b469ec"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.json",
+        "sha256": "5a031fff08e32e3778d29a1f6a8f4713aa04b38c7cfce8efd0833e7d5b9cfa30"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.5.npz",
+        "sha256": "d72f915ff5b0faa98d6bfcf45b8460824332206414f37931d25d7e730e84683b"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-938.5.json",
+        "sha256": "2026c6d21f2f4518a8cf2827adb6fbd292c4001adce956a27608bcfcb1f5ee14"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.npz",
+        "sha256": "9ff7cdbe0bb862f9074de2664c325cdc7c2e93c4e83779c393f1641918e8eda6"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.json",
+        "sha256": "a876e260ac1052aebc3eaba872ae79f3f1979af0a5e7497564ce4113399b2768"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.5.npz",
+        "sha256": "70cf736dbca5126b66ff8d1affe7f647b1fe2ec9469b7423cc2012e971461593"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-939.5.json",
+        "sha256": "f219c13303df0dc4d0b6576f03293fb790afe9073cf7c97f70a58215aa7b862f"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.npz",
+        "sha256": "4e03f1f6345382073e0d52aae1150e9dbd36be5f83bd4be37d590f787444e76f"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.json",
+        "sha256": "6462b19cb896526bee9840dbb0761b521a4bfd7ada6aeca848f4c2e255bc3ea7"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.5.npz",
+        "sha256": "b9046f54ff8d58597f8516a2b186dcc2b9c9785b774f935a45405cc892367806"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-940.5.json",
+        "sha256": "d97efb7cb43c4a5165b3acb8409bc91438d1b897b2d9be110f0f7b8d8a33f66b"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.npz",
+        "sha256": "3dc4873ffb9a186c4d158f2998dc1fe4781b82418b142acc2e3287093da13127"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.json",
+        "sha256": "65d844f807732e42bba565395a398e84a627ce2b250041bbf5f20c3edbd45805"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.5.npz",
+        "sha256": "61779d9f80e0d999f8bcd3c89ba132f82c1652c7380e21fdf22de3b5aa56a65a"
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/rot-vitl9-941.5.json",
+        "sha256": "940c985323f18cca021983dd0c618672ad2bc58f0b1c65f8231e6d664e528885"
+      },
+      {
+        "path": "experiments/configs/lens-cancha3.json",
+        "sha256": "433816f0f792558fccd4ea2d98a56dac08acf6beec7287ea61344d8f9ac06e1b"
+      }
+    ],
+    "videos": [
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/optical-sweep-20261122/optical.mp4",
+        "sha256": "dbf1bc9b2c0f285c7f4252a0a2ee174d65e51b370b6b06af767b468bf35aa59c",
+        "bytes": 1818724,
+        "probe": {
+          "codec_name": "h264",
+          "width": 1296,
+          "height": 324,
+          "r_frame_rate": "24/1",
+          "duration": "4.000000",
+          "nb_read_frames": "96"
+        },
+        "full_decode": "passed",
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-n",
+          "-f",
+          "rawvideo",
+          "-pixel_format",
+          "rgb24",
+          "-video_size",
+          "1296x324",
+          "-framerate",
+          "24",
+          "-i",
+          "pipe:0",
+          "-an",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/optical-sweep-20261122/optical.mp4"
+        ]
+      },
+      {
+        "path": "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/optical-sweep-20261122/inspection.mp4",
+        "sha256": "4c4522a53ae6e2fe2c2a0fc3b1050c1a8271dfd79b2c3ffa29bf323c6d708dfd",
+        "bytes": 1230108,
+        "probe": {
+          "codec_name": "h264",
+          "width": 1296,
+          "height": 324,
+          "r_frame_rate": "24/1",
+          "duration": "4.000000",
+          "nb_read_frames": "96"
+        },
+        "full_decode": "passed",
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-n",
+          "-f",
+          "rawvideo",
+          "-pixel_format",
+          "rgb24",
+          "-video_size",
+          "1296x324",
+          "-framerate",
+          "24",
+          "-i",
+          "pipe:0",
+          "-an",
+          "-c:v",
+          "libx264",
+          "-threads",
+          "2",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          "/home/alephbet/home.codex/data/futbol-data/outputs/scene3d-37434351/optical-sweep-20261122/inspection.mp4"
+        ]
+      }
+    ],
+    "engine_sha256": "45783774e01d18cfe6f23cc654d16ffda7cbf042d4faaf810aa48c30ccd290f0",
+    "input_block_sha256": "a2512d6a1f637c44bb376bb7edd35d5cc0401790228aae6ca5932c4db3059ce8",
+    "rust_source_sha256": "5388ef900b3121af411d5696d70ce41ee8acb1b3960380cc06498cbf3ade4d08",
+    "adapter_sha256": "8612d87b55c3e83a4ef6efbe55a7edf367c05f02ad51c4960e923034b019f659",
+    "elapsed_seconds": 10.93320230799145,
+    "engine_io": "rchar: 115776943\nwchar: 241866467\nsyscr: 29\nsyscw: 33\nread_bytes: 8032256\nwrite_bytes: 241893376\ncancelled_write_bytes: 0\n",
+    "scope": "CPU reuse of eight saved MoGe2 outputs; no new inference; manual visual review pending",
+    "report_adapter_sha256": "46518df0159527dd38af3203c89c7de60374408db0b4ddd61c6531ef018b853b",
+    "report_revision": "Clarify coverage rotation versus translated geometry; videos and geometry unchanged"
+  },
+  "metrics": {
+    "status": "completed",
+    "frames": 8,
+    "fps_geometry": 2,
+    "fps_video": 24,
+    "video_frames": 96,
+    "width": 1296,
+    "height": 324,
+    "graph_edges": 29,
+    "frozen_scales": [
+      0.9801204040163798,
+      0.9839099938380507,
+      1.0,
+      0.9577086156621346,
+      0.9680348967702229,
+      1.0626841850699398,
+      1.0347902590688152,
+      1.136012567453772,
+      0.9401134697375234
+    ],
+    "first_central_reference": 4.666006565093994,
+    "elapsed_seconds": 2.025958638,
+    "frame_metrics": [
+      {
+        "requested_seconds": 938,
+        "source_grid_valid": 49510,
+        "covered": [
+          14706,
+          41296,
+          41296
+        ],
+        "multi_contributor_rays": 34995,
+        "consensus_median_abs_log_residual": 0.033394748709950475
+      },
+      {
+        "requested_seconds": 938.5,
+        "source_grid_valid": 49510,
+        "covered": [
+          14699,
+          41242,
+          41242
+        ],
+        "multi_contributor_rays": 35027,
+        "consensus_median_abs_log_residual": 0.038232181776005035
+      },
+      {
+        "requested_seconds": 939,
+        "source_grid_valid": 49510,
+        "covered": [
+          14688,
+          41208,
+          41208
+        ],
+        "multi_contributor_rays": 34991,
+        "consensus_median_abs_log_residual": 0.03785098154055601
+      },
+      {
+        "requested_seconds": 939.5,
+        "source_grid_valid": 49510,
+        "covered": [
+          14680,
+          41313,
+          41313
+        ],
+        "multi_contributor_rays": 35061,
+        "consensus_median_abs_log_residual": 0.03418715496471092
+      },
+      {
+        "requested_seconds": 940,
+        "source_grid_valid": 49510,
+        "covered": [
+          14692,
+          41289,
+          41289
+        ],
+        "multi_contributor_rays": 35010,
+        "consensus_median_abs_log_residual": 0.03038416677781667
+      },
+      {
+        "requested_seconds": 940.5,
+        "source_grid_valid": 49510,
+        "covered": [
+          14660,
+          41318,
+          41318
+        ],
+        "multi_contributor_rays": 35092,
+        "consensus_median_abs_log_residual": 0.034833026864634395
+      },
+      {
+        "requested_seconds": 941,
+        "source_grid_valid": 49510,
+        "covered": [
+          14639,
+          41277,
+          41277
+        ],
+        "multi_contributor_rays": 35043,
+        "consensus_median_abs_log_residual": 0.03111683492342068
+      },
+      {
+        "requested_seconds": 941.5,
+        "source_grid_valid": 49510,
+        "covered": [
+          14659,
+          41315,
+          41315
+        ],
+        "multi_contributor_rays": 35035,
+        "consensus_median_abs_log_residual": 0.04048039237736275
+      }
+    ]
+  },
+  "checks": {
+    "rust_units": "5 passed",
+    "optical_sweep_tests": "4 passed incl. synthetic Rust sequence",
+    "existing_viewer_tests": "8 passed (preserved dirty tree)",
+    "staged_snapshot_report_route": "2 passed, isolated staged viewer/adapter/tests",
+    "diff_whitespace": "staged and working tree passed",
+    "full_video_decodes": "2 passed",
+    "source_hashes_unchanged": true,
+    "browser_playback": "not observed",
+    "owner_visual_acceptance": "pending"
+  },
+  "http": {
+    "url": "http://127.0.0.1:8871/media/scene3d/37434351/cancha3d-938-942-barrido.html",
+    "status": 200,
+    "bytes": 4157464,
+    "sha256": "a8e5c498f74beceeb0010ad2d1e2930a137d5c8179f6124f8f0ae08f37bf5735",
+    "hash_matches": true,
+    "listed": true,
+    "external_src": false
+  },
+  "render_diagnostics": {
+    "optical": {
+      "fraction_pixels_above_10": 0.010565226510067114,
+      "mean_abs_rgb_difference": 0.43889470397644104
+    },
+    "inspection": {
+      "fraction_pixels_above_10": 0.06237312536249896,
+      "mean_abs_rgb_difference": 4.214095070963488
+    }
+  },
+  "decision": "Coverage gain measured; depth/body accuracy and consensus ranking unvalidated; no new inference/CUDA"
+}

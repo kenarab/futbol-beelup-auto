@@ -577,3 +577,26 @@ local generated HTML has no network dependencies and its HTTP hash/listing was
 checked. No browser3D interaction, new model inference or metric/body accuracy
 claim. This is a targeted legacy exporter fix; durable Rust integration remains
 a separate boundary. Originals and unrelated working-tree edits preserved.
+
+## Optical sweep temporal comparison — 2026-11-22
+
+Project authority: owner's2026-11-22 request for two/three alternatives over
+seconds of footage, moving the interpreted camera and using fisheye corners to
+complete scene interpretation. Bounded contract:
+`docs/specs/FE-003-optical-sweep-comparison.md`; ready through proportional local
+review before implementation, no additional approval gate or agent launch.
+Existing specialist source: `docs/research/3d-specialist-fable-2026-11-22.md`,
+at1262c5c; primary360MonoDepth arXiv2111.15669v2 motivates multi-view consistency,
+but the first-frame log-scale graph/ray median is explicitly a local design.
+
+Implementation evidence: saved eight MoGe2 nine-view arrays for match37434351,
+requested938..941.5s, and provisional lens config at code baseline231b8ba plus
+preserved local edits. Exact source/config/output hashes and CPU/video/HTTP
+checks: `docs/audits/2026-11-22-optical-sweep.json` and `.md`. Arrays are existing
+inference evidence, not a ground-truth depth dataset; requested seconds are not
+verified decoded PTS. Distinguish measured sampled-ray coverage from inferred
+depth, model-scale alignment, virtual camera translation and visual acceptance.
+Native std-only Rust CLI owns geometry; Python adapts NPZ/FFmpeg/local reports.
+No GPU/inference, new model or installation, hosted publication, hidden-surface
+completion, metric body/score/identity claims. Nexo's clean-root/checkout-profile
+constraint remains unchanged; UniK3D comparison is separate pending work.
