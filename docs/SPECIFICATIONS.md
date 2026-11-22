@@ -532,3 +532,32 @@ no independent reviewer or implementation validation is claimed.
 - **Local design decisions:** five-view rotation set, shared-ray scale alignment and
   median disagreement metric, and the self-contained viewer. Rotations add coverage
   and consistency checks, not parallax; no metric or accuracy claim.
+
+## Specialist in camera geometry and3D reconstruction — 2026-11-22
+
+Owner requests continuation by @agente_coordinador, a specific specialist role
+using Fable, primary papers as needed, and consideration of local12GiB GPU and
+small AI for questions. Scope/review contract: docs/specs/FE-003-specialist-review.md.
+Role: .agents/roles/geometry-3d.md. Automatic review rejected a private-source
+prompt before launch; actual invocation used only public generic questions and
+WebSearch/WebFetch. Fable5.2 report and unattributed Haiku5.5 usage are recorded
+without substitution claims; one325.324s run, bibliography/source-access limits
+in docs/research/3d-specialist-fable-2026-11-22.md and specialist audit/JSON.
+
+Core primary sources independently read2026-11-22: UniK3D paper arXiv2503.16591
+(universal-camera spherical3D) and official lpiccinelli-eth/UniK3D README/API;
+360MonoDepth arXiv2111.15669v2 (tangent-view depth alignment/blending);
+GVHMR arXiv2409.06662v1 (gravity/world-grounded human motion). They motivate
+candidates/validation, not our measured GPU capacity or recovered player geometry.
+Other report references retain their attributed fetched/memory status. No private
+media uploads, new weights, installation, neural inference or GPU work.
+
+UniK3D follow-up source pin: lpiccinelli-eth/UniK3D commit
+29f7862f3c3ee79c53ef0153dfc901ce511df575, README/LICENSE and
+unik3d/models/unik3d.py read2026-11-22. infer returns radial `distance=norm(points)`
+and z `depth=points[:,-1:]`, with explicit camera/ray conditioning in eval mode.
+Official HF lpiccinelli/unik3d-vits revision80a99bfeb8d983ca6af27125fd83c88b891e75ad
+lists model.safetensors141789264B, LFS SHA2569f977d058961146582931c136cf2ce44964cff3153dae7823dd1209223489bc6.
+Metadata only, not downloaded. Pinned source/weight file evidence is in
+`docs/research/unik3d-source-2026-11-22.json`; licence/admission/runtime remain
+separate from paper capability claims.

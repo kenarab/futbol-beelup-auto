@@ -10,6 +10,7 @@ activate agents or assume any particular integration with Agetor.
 | --- | --- | --- |
 | `planner` | Define scope, interfaces, acceptance criteria, and small tasks. Integrate results and make atomic commits. | GPT-5.6 Sol |
 | `video` | Design or review temporal segmentation, video transforms, detectors, and bounded GPU experiments. Deliver decisions and minimal test cases. | GPT-6 Astra, only when needed |
+| `geometry-3d` | Research camera geometry, monocular/dynamic reconstruction and validation under bounded local resources; public-paper specialist, read-only. See `.agents/roles/geometry-3d.md`. | Fable via Claude CLI, only when explicitly authorized |
 | `implementer` | Implement a task with a clear contract: Python, video CLI, documentation, or local changes. Deliver a diff and relevant checks. | GPT-5.6 Luna; escalate to Sol if design is required |
 | `reviewer` | Review the diff and acceptance criteria; report concrete defects with the file, consequence, and reproduction steps. Read-only. | GPT-5.6 Sol |
 | `executor` | Run agreed commands and return the exit code, summary, and artifact paths. Do not design or modify code. | No model: scripts |

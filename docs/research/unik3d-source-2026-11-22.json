@@ -1,0 +1,64 @@
+{
+  "retrieved": "2026-11-22",
+  "repository": "lpiccinelli-eth/UniK3D",
+  "revision": "29f7862f3c3ee79c53ef0153dfc901ce511df575",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/lpiccinelli-eth/UniK3D/29f7862f3c3ee79c53ef0153dfc901ce511df575/README.md",
+      "sha256": "eb16a548aeac0f77d2a1ffd95f4f2d8a76fec66d70c82d86293971339e24ffd2"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/lpiccinelli-eth/UniK3D/29f7862f3c3ee79c53ef0153dfc901ce511df575/LICENSE",
+      "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+    },
+    {
+      "path": "unik3d/models/unik3d.py",
+      "url": "https://raw.githubusercontent.com/lpiccinelli-eth/UniK3D/29f7862f3c3ee79c53ef0153dfc901ce511df575/unik3d/models/unik3d.py",
+      "sha256": "e8f0c9c413641f181ed5805ad792b0e984ab52c01c6bec7578f55d4e90d38c39"
+    }
+  ],
+  "model": {
+    "id": "lpiccinelli/unik3d-vits",
+    "revision": "80a99bfeb8d983ca6af27125fd83c88b891e75ad",
+    "license": null,
+    "gated": false,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1519,
+        "lfs": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 390,
+        "lfs": null
+      },
+      {
+        "path": "config.json",
+        "bytes": 3672,
+        "lfs": null
+      },
+      {
+        "path": "model.safetensors",
+        "bytes": 141789264,
+        "lfs": {
+          "sha256": "9f977d058961146582931c136cf2ce44964cff3153dae7823dd1209223489bc6",
+          "size": 141789264,
+          "pointerSize": 134
+        }
+      },
+      {
+        "path": "pytorch_model.bin",
+        "bytes": 141867042,
+        "lfs": {
+          "sha256": "078e141c6283608a6c56ee7f0af9293237c65a9da25b79371802c44702a4f46b",
+          "size": 141867042,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "scope": "Documentation/source/metadata read only; no installation, weights or inference"
+}
