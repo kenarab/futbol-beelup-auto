@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib
 import json
+import math
 import os
 from pathlib import Path
 import resource
@@ -57,40 +58,85 @@ class Telemetry:
         self.samples=[];self.running=threading.Event();self.running.set();self.error=None
         self.ram_bytes=ram_bytes;self.process_vram_mib=process_vram_mib
         self.path=path
+        self.ready=threading.Event();self.require_process=threading.Event()
         self.thread=threading.Thread(target=self.sample,daemon=True)
     def sample(self):
-        with self.path.open('x',buffering=1<<20) as stream:self.sample_rows(stream)
+        try:
+            with self.path.open('x',buffering=1<<20) as stream:self.sample_rows(stream)
+        except BaseException as error:
+            self.error=f'Telemetry failed: {type(error).__name__}: {error}'
+            self.samples.append({'monotonic':time.monotonic(),'monitor_error':self.error})
+            self.ready.set()
+            if self.running.is_set():os.kill(os.getpid(),signal.SIGTERM)
     def sample_rows(self,stream):
         last_flush=time.monotonic()
         while self.running.is_set():
             row={'monotonic':time.monotonic(),'rss_bytes':rss_bytes()}
-            try:
-                p=subprocess.run(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw,temperature.gpu',
+            if row['rss_bytes'] is None:raise RuntimeError('RSS measurement unavailable')
+            p=subprocess.run(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw,temperature.gpu',
                                   '--format=csv,noheader,nounits'],capture_output=True,text=True,check=True,timeout=3)
-                values=p.stdout.strip().splitlines()[0].split(',')
-                for name,value in zip(('board_memory_mib','gpu_utilization_pct','board_power_w','temperature_c'),values):
-                    try:row[name]=float(value.strip())
-                    except ValueError:row[name]=None
-                p=subprocess.run(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],
+            lines=p.stdout.strip().splitlines()
+            if len(lines)!=1:raise RuntimeError('Expected exactly one local GPU')
+            values=lines[0].split(',')
+            if len(values)!=4:raise RuntimeError('Invalid GPU telemetry row')
+            for name,value in zip(('board_memory_mib','gpu_utilization_pct','board_power_w','temperature_c'),values):
+                row[name]=float(value.strip())
+                if not math.isfinite(row[name]):raise RuntimeError('Nonfinite GPU telemetry')
+            p=subprocess.run(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],
                                  capture_output=True,text=True,check=True,timeout=3)
-                row['process_vram_mib']=0.
-                for line in p.stdout.splitlines():
-                    parts=[v.strip() for v in line.split(',')]
-                    if len(parts)==2 and parts[0]==str(os.getpid()):
-                        try:row['process_vram_mib']=float(parts[1])
-                        except ValueError:row['process_vram_mib']=None
-            except (OSError,subprocess.SubprocessError):row['nvml_available']=False
+            row['process_vram_mib']=0.;found=False
+            for line in p.stdout.splitlines():
+                parts=[v.strip() for v in line.split(',')]
+                if len(parts)==2 and parts[0]==str(os.getpid()):
+                    row['process_vram_mib']=float(parts[1]);found=True
+                    if not math.isfinite(row['process_vram_mib']):raise RuntimeError('Process VRAM measurement unavailable')
+            row['process_observed']=found
+            if self.require_process.is_set() and not found:raise RuntimeError('CUDA process absent from VRAM monitor')
             self.samples.append(row)
             stream.write(json.dumps(row)+'\n')
             if time.monotonic()-last_flush>=3:stream.flush();last_flush=time.monotonic()
-            if ((row['rss_bytes'] or 0)>self.ram_bytes or (row.get('process_vram_mib') or 0)>self.process_vram_mib):
-                self.error='Declared RAM/VRAM budget exceeded';os.kill(os.getpid(),signal.SIGTERM);return
+            self.ready.set()
+            if row['rss_bytes']>self.ram_bytes or row['process_vram_mib']>self.process_vram_mib:
+                raise RuntimeError('Declared RAM/VRAM budget exceeded')
             # Short interruptible sleep without continuous disk writes.
             for _ in range(10):
                 if not self.running.is_set():return
                 time.sleep(.1)
-    def start(self):self.thread.start()
-    def close(self):self.running.clear();self.thread.join(timeout=7)
+    def start(self):
+        self.thread.start()
+        if not self.ready.wait(timeout=8) or self.error:raise RuntimeError(self.error or 'Telemetry startup timeout')
+    def close(self):
+        self.running.clear()
+        if self.thread.ident is not None:self.thread.join(timeout=8)
+        if self.thread.is_alive():self.error='Telemetry thread did not stop'
+
+
+def load_direct(torch,model_class,weights,device):
+    """Same checkpoint config/state as upstream, allocating model and state on GPU.
+
+    Avoids simultaneously retaining a full CPU model and CPU checkpoint. No dtype,
+    model-config or inference-preset override; mismatch fails instead of proceeding.
+    """
+    checkpoint=torch.load(weights,map_location=device,weights_only=True)
+    with torch.device(device):model=model_class(**checkpoint['model_config'])
+    incompatible=model.load_state_dict(checkpoint['model'],strict=False)
+    if incompatible.missing_keys or incompatible.unexpected_keys:
+        raise RuntimeError(f'Checkpoint state mismatch: {incompatible}')
+    del checkpoint
+    return model.to(device).eval()
+
+
+def validate_paths(contract):
+    input_root=Path(contract['data_root']).resolve()
+    expected_root=Path.home()/'home.codex/experimentos'/contract['project']
+    output_root=Path(contract['output_root']).resolve()
+    output=Path(contract['output']).resolve()
+    if output_root!=expected_root.resolve() or output==output_root or not output.is_relative_to(output_root):
+        raise ValueError('Output outside approved experiment root')
+    if Path(contract['output']).exists():raise ValueError('Output already exists')
+    for item in [contract['weights'],contract['lens'],*contract['frames']]:
+        if not Path(item['file']).resolve().is_relative_to(input_root):raise ValueError('Input outside declared data root')
+    return output
 
 
 def board_wh(samples):
@@ -112,8 +158,7 @@ def run(contract_path,lock_path,preflight=False,contract_sha256=None):
         raise ValueError('Quality settings changed')
     if not 0<contract['resources']['allocator_mib']<contract['resources']['vram_mib']<=10240:raise ValueError('Invalid GPU budget')
     if contract['resources']['ram_bytes']>4*1024**3 or contract['resources']['max_runs']!=1:raise ValueError('Pilot resource scope changed')
-    root=Path(contract['data_root']).resolve();output=Path(contract['output']).resolve()
-    if output==root or not output.is_relative_to(root):raise ValueError('Output outside declared data root')
+    output=validate_paths(contract)
     versions=check_lock(lock)
     for item in [contract['weights'],contract['lens'],*contract['frames']]:
         if sha(item['file'])!=item['sha256']:raise ValueError('Input hash mismatch: '+item['file'])
@@ -127,7 +172,7 @@ def run(contract_path,lock_path,preflight=False,contract_sha256=None):
     import torch
     from moge.model.v2 import MoGeModel
     from scene3d_probe import run_frame,run_files,view_rays,VIEW_SETS
-    output=Path(contract['output']);output.mkdir(parents=True,exist_ok=False)
+    output.mkdir(parents=True,exist_ok=False)
     started=time.monotonic();telemetry=Telemetry(contract['resources']['ram_bytes'],contract['resources']['vram_mib'],output/'resource-samples.jsonl')
     metrics={'status':'started','contract_sha256':sha(contract_path),'lock_sha256':sha(lock_path),
              'versions':versions,'source_frames':contract['frames'],'settings':contract['settings'],'views':[],'frames':[]}
@@ -138,10 +183,13 @@ def run(contract_path,lock_path,preflight=False,contract_sha256=None):
         telemetry.start();torch.set_num_threads(4);cv2.setNumThreads(4)
         if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable; CPU fallback is forbidden')
         device=torch.device('cuda:0');properties=torch.cuda.get_device_properties(device)
+        telemetry.require_process.set()
         torch.cuda.set_per_process_memory_fraction(contract['resources']['allocator_mib']*1024**2/properties.total_memory,device)
         torch.cuda.reset_peak_memory_stats(device)
         metrics['device']={'name':properties.name,'total_memory_bytes':properties.total_memory,'torch_cuda':torch.version.cuda}
-        load=time.monotonic();model=MoGeModel.from_pretrained(contract['weights']['file']).to(device).eval();torch.cuda.synchronize()
+        load=time.monotonic();model=load_direct(torch,MoGeModel,contract['weights']['file'],device)
+        torch.cuda.empty_cache();torch.cuda.synchronize()
+        metrics['loader']='Checkpoint and constructor on CUDA; unchanged config/state/dtype, no missing/unexpected keys'
         metrics['load_seconds']=time.monotonic()-load;metrics['num_tokens_range']=list(model.num_tokens_range)
         class Measured:
             def infer(self,image,**kwargs):
@@ -168,13 +216,19 @@ def run(contract_path,lock_path,preflight=False,contract_sha256=None):
                     'property uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n')
                 with npz.with_suffix('.ply').open('xb',buffering=8<<20) as stream:stream.write(header.encode());stream.write(vertices.tobytes())
             metrics['frames'].append({'pts':frame['decoded_pts'],'wall_seconds':time.monotonic()-before})
+        if telemetry.error:raise RuntimeError(telemetry.error)
         metrics['status']='completed'
     except BaseException as error:
         metrics['status']='interrupted' if isinstance(error,InterruptedError) else 'failed'
         metrics['error']=type(error).__name__+': '+str(error)
         raise
     finally:
-        telemetry.close();signal.signal(signal.SIGTERM,previous)
+        signal.signal(signal.SIGTERM,signal.SIG_IGN)
+        telemetry.close()
+        if telemetry.error:
+            metrics['status']='failed';metrics['monitor_error']=telemetry.error
+        if not any(row.get('process_observed') for row in telemetry.samples):
+            metrics['status']='failed';metrics['monitor_error']=telemetry.error or 'No measured process VRAM'
         metrics.update(wall_seconds=time.monotonic()-started,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
             process_wall_seconds=time.monotonic()-PROCESS_STARTED,
             cpu_user_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_utime,cpu_system_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_stime,
@@ -188,6 +242,8 @@ def run(contract_path,lock_path,preflight=False,contract_sha256=None):
         except OSError:pass
         metrics['files']=[{'name':p.name,'bytes':p.stat().st_size,'sha256':sha(p)} for p in output.iterdir() if p.is_file()]
         with (output/'pilot-metrics.json').open('x') as stream:json.dump(metrics,stream,indent=2);stream.write('\n')
+        signal.signal(signal.SIGTERM,previous)
+        if metrics['status']=='failed' and not sys.exc_info()[0]:raise RuntimeError(metrics.get('monitor_error','Pilot failed'))
 
 
 if __name__=='__main__':
