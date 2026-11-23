@@ -66,3 +66,29 @@ next input. Rust StdoutLock otherwise may retain a pixel suffix in its line
 buffer and deadlock the request/reply stream. This is a pipe-only flush; disk
 logs retain the existing three-second buffering. Validate beyond the observed
 299-frame stall before continuing the full window; retain failed-run evidence.
+
+Execution clarification: the initial1.4GiB RSS estimate failed and is preserved
+in its receipt. Under the existing owner authorization, Nexo admitted a separate
+one-attempt v2 profile with RAM2.25GiB and temporaryHigh3.25/Max4/Swap1, restoring
+2/4/1 afterwards. Full detector completed1800samples/5400views; this establishes
+coverage and resource feasibility, not class/ball accuracy. No further CUDA is
+needed for the export/report stages.
+
+Delivery report must reject any partial/test window, verify frozen export hashes,
+all source/presentation timeline rows,900s/frame count, audio and full FFmpeg decode.
+The browser must decode the single full movie, play it and seek to representative
+middle/end positions including899s. Record measured resources, not only forecasts.
+The report must distinguish CUDA detection from CPU rendering, approximate visible
+surfaces from closed bodies, and preserved shadows from validated shadow removal.
+No Real-ESRGAN or per-frame neural-depth inference is claimed for this full pass.
+
+Nexo publication is limited to the frozen static report/three JPEGs and complete
+MP4. Large-MP4 streaming has an isolated independent review, exact per-file bytes/
+SHA and750000000B ceiling,0400 curated copy, unchanged general8MiB/auth/TLS/CSP/
+roots. Keep raw3D/timeline/appearance archives local. Source originals unchanged.
+
+Measured audio detail: copied8kHzAAC packets are128ms; video track is exactly900s,
+audio/container900.064s. Browser duration may include this64ms audio tail. Require
+video900s and frame count separately, then allow container padding up to one
+measuredAAC packet, rather than re-encoding/truncating original audio to satisfy
+an arbitrary50ms browser tolerance. Local seek checks require byte-range serving.

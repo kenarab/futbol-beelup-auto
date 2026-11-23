@@ -1,0 +1,281 @@
+{
+  "date": "2026-11-23",
+  "source_window": [
+    900,
+    1800
+  ],
+  "wall_clock_label": "20:15-20:30",
+  "match_id": "37434351",
+  "source_video_sha256": "a74b42eac1abc7c50980b7b5cb08da72c67050161a0cf1d70fd85727beb7a8e9",
+  "source_runtime_revision": "ff54a19fbf4a1f75ee11e46a4c0f0660be9a86bd",
+  "export_runtime_revision": "2c73ff29b421b85f8c8c985f14ec1bafd7a4c582",
+  "renderer_binary_sha256": "ac418f6aefdf646e93bc70af7968e69129c552f1974cdf14d4796bed115c015e",
+  "code_hashes": {
+    "experiments/full_match_export.py": "157ee464c1c41d679c7761d4288d50580bc60cc1b2d1f8f7b89c238a8dfac99f",
+    "experiments/ray_match.rs": "4761a955dd5adb38ac384b17a416b2846e4f71430e6ef514f647651e910ea5ca",
+    "experiments/ray_sweep_engine.rs": "99a50a5a11e5f0092ef345f4d47a01555b50fa7bde1e510774090372c73f56d5",
+    "experiments/ray_hybrid.rs": "bf47aec22f07907bd3e6d15f8f1cb567c8dc5ecd604a824abc349929b3f7680f",
+    "experiments/ray_replay.rs": "eaf7c22d60418deb2eb0d4a005d5f3050da40ef4aacde5dd697646667c2e94bc",
+    "experiments/optical_sweep.py": "46518df0159527dd38af3203c89c7de60374408db0b4ddd61c6531ef018b853b"
+  },
+  "compiler": "rustc 1.94.1 (e408947bf 2026-03-25)",
+  "gpu": {
+    "status": "completed",
+    "frames": 1800,
+    "views": 5400,
+    "inference_seconds": 206.46494967644685,
+    "wall_seconds": 222.63485537699307,
+    "peak_rss_bytes": 1809707008,
+    "cuda_peak_allocated_bytes": 568193536,
+    "cuda_peak_reserved_bytes": 696254464,
+    "gpu_board_wh": 8.144964358039534,
+    "contract_sha256": "fc5db70123d6e39379164b3bb129c20c824d8b51cc85acfc01a8a08f0a1253ad",
+    "detections_sha256": "a4ccfa08c9cda089c48b1ba49263acd2aeb89e43fa583830d36c6e345fe9a395",
+    "process_io": "rchar: 6794321535\nwchar: 5676397735\nsyscr: 216173\nsyscw: 219237\nread_bytes: 5287936\nwrite_bytes: 12861440\ncancelled_write_bytes: 770048\n"
+  },
+  "gpu_process_vram_mib_observed": 796.0,
+  "export": {
+    "status": "completed",
+    "frames": 22488,
+    "full_window": true,
+    "duration": 900.0,
+    "source_first_pts": 900.04,
+    "source_last_pts": 1799.99,
+    "package_bytes": 436381359,
+    "movie": "/home/alephbet/home.codex/experimentos/futbol-beelup-auto/full-37434351-20261123/complete-export-v2/package/match-2015-2030.mp4",
+    "probe": {
+      "width": 960,
+      "height": 540,
+      "duration": "900.000000",
+      "nb_read_frames": "22488"
+    },
+    "engine": {
+      "status": "completed",
+      "frames": 22488,
+      "last_source_pts": 1799.99,
+      "min_modeled_people": 1,
+      "max_modeled_people": 26,
+      "frames_with_modeled_people": 22488,
+      "elapsed_seconds": 692.166231026,
+      "retention": "RGB rectangles retained; uncertain/untracked players remain visible in photo layer",
+      "surface": "upright visible photo surfaces, not closed human reconstruction"
+    },
+    "files": [
+      {
+        "name": "actors.jsonl.gz",
+        "bytes": 14492850,
+        "sha256": "35f108dc4b30bd6c13603760d0c019ae02c674648df8b99974a836d9ca0259e2"
+      },
+      {
+        "name": "background.jpg",
+        "bytes": 196618,
+        "sha256": "025b157d8b2668402af395fd54996ff334337acb5d5594a92fa5bf2b0f915f15"
+      },
+      {
+        "name": "match-2015-2030.mp4",
+        "bytes": 274905979,
+        "sha256": "906358e5bd8db6b2891465177a4cd38b33acc6d87eaf547fb1950f1d3ddb96af"
+      },
+      {
+        "name": "timeline.jsonl.gz",
+        "bytes": 256678,
+        "sha256": "c0f5a9a80cdfa849c91b4bdb15f1ea6d7342a31c61fa2ca788d79ec4f8e0bb5f"
+      },
+      {
+        "name": "appearance.mp4",
+        "bytes": 146524093,
+        "sha256": "673c128107a1f597b6b6d6c9c243672a10ac8a53d6cbb27ef59523cba0e78805"
+      },
+      {
+        "name": "scene.json",
+        "bytes": 5141,
+        "sha256": "5ae53715435d880958bcd0b0ba8a583c17fc724c272de34f7091949d21d99504"
+      }
+    ],
+    "wall_seconds": 731.4259195170016,
+    "peak_rss_bytes": 423186432,
+    "process_io": "rchar: 284306083102\nwchar: 283670641821\nsyscr: 5535463\nsyscw: 2778743\nread_bytes: 1593344\nwrite_bytes: 1209896960\ncancelled_write_bytes: 270422016\n"
+  },
+  "process_sampling": {
+    "sampling_seconds": 3,
+    "rss_sum_peak_bytes": 757829632,
+    "rss_note": "Sum of sampled RSS across exporter/render/codec tree, may double-count shared pages; monitoring began after export startup.",
+    "last_process_observations": [
+      {
+        "pid": 325681,
+        "comm": "ffmpeg",
+        "rss_bytes": 161107968,
+        "cpu_seconds": 151.05,
+        "write_bytes": 0,
+        "syscw": 2635369
+      },
+      {
+        "pid": 325683,
+        "comm": "ray-match-engin",
+        "rss_bytes": 104034304,
+        "cpu_seconds": 520.05,
+        "write_bytes": 70660096,
+        "syscw": 47262
+      },
+      {
+        "pid": 325685,
+        "comm": "ffmpeg",
+        "rss_bytes": 240996352,
+        "cpu_seconds": 685.74,
+        "write_bytes": 146100224,
+        "syscw": 558
+      },
+      {
+        "pid": 325687,
+        "comm": "ffmpeg",
+        "rss_bytes": 157351936,
+        "cpu_seconds": 552.13,
+        "write_bytes": 269840384,
+        "syscw": 1030
+      },
+      {
+        "pid": 325671,
+        "comm": "python",
+        "rss_bytes": 98082816,
+        "cpu_seconds": 120.55,
+        "write_bytes": 1200672768,
+        "syscw": 2778739
+      },
+      {
+        "pid": 349105,
+        "comm": "ffprobe",
+        "rss_bytes": 63291392,
+        "cpu_seconds": 32.62,
+        "write_bytes": 0,
+        "syscw": 0
+      }
+    ],
+    "cpu_seconds_observed_last": 2062.14,
+    "write_bytes_observed_last": 1687273472
+  },
+  "io_limit": "Per-process /proc IO counters include pipes and may include reaped-child accounting. Do not sum these as unique device writes. write_bytes differs from wchar; sampling may miss short-lived children.",
+  "visual_review": {
+    "kind": "coordinator inspected nine paired original-Pannini/rendered images",
+    "presentation_seconds": [
+      0,
+      120,
+      240,
+      360,
+      450,
+      540,
+      660,
+      780,
+      899
+    ],
+    "contact_sheet_sha256": "55867126420b2ad6f5fc7bcaf3ebcb917932ce93d1c53f93b06cabae86232239",
+    "finding": "Visible figures retained in these samples; no exhaustive temporal/identity/occlusion accuracy claim."
+  },
+  "publication": "pending Nexo transport checks; immutable bundle authorized",
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "H264 browser decode",
+      "real-time playback",
+      "at least30presented frames in1.5s after warmup",
+      "no JS exceptions",
+      "900s duration",
+      "mid-match and899s seek decoded"
+    ],
+    "metadata": [
+      {
+        "src": "match-2015-2030.mp4",
+        "duration": 900.064,
+        "width": 960,
+        "height": 540,
+        "error": null
+      }
+    ],
+    "playback": {
+      "time": 2.019103,
+      "frames": 55,
+      "dropped": 0,
+      "paused": false,
+      "error": null,
+      "measurement": {
+        "seconds": 1.5028579999999998,
+        "total_frames": 38,
+        "dropped_frames": 0,
+        "presented_frames": 38
+      }
+    },
+    "seeks": [
+      {
+        "time": 120,
+        "ready": 4,
+        "error": null
+      },
+      {
+        "time": 450,
+        "ready": 4,
+        "error": null
+      },
+      {
+        "time": 780,
+        "ready": 4,
+        "error": null
+      },
+      {
+        "time": 899,
+        "ready": 4,
+        "error": null
+      }
+    ]
+  },
+  "report_manifest": {
+    "title": "20:15\u201320:30 \u00b7 quince minutos completos",
+    "group": "F\u00fatbol",
+    "files": [
+      {
+        "name": "frame-120.jpg",
+        "mime": "image/jpeg",
+        "bytes": 60050,
+        "sha256": "07b72da42e623c7861117512cb1ab94a5a41996bfd93cedf34e54defc2399b74"
+      },
+      {
+        "name": "frame-450.jpg",
+        "mime": "image/jpeg",
+        "bytes": 59888,
+        "sha256": "9c2f4a1c3c640ac34df9f05b67abd36e6a3b0ba180a96cf83bc06a37ea872756"
+      },
+      {
+        "name": "frame-780.jpg",
+        "mime": "image/jpeg",
+        "bytes": 57558,
+        "sha256": "789b9a73c4fa0b468b6de77faaad8d148b52f5a5e2d651d97e42c170d649fbbe"
+      },
+      {
+        "name": "index.html",
+        "mime": "text/html",
+        "bytes": 4904,
+        "sha256": "84a12290764dfd40a527d764662119f8b077397caa96fca4372696f15a3e2477"
+      },
+      {
+        "name": "match-2015-2030.mp4",
+        "mime": "video/mp4",
+        "bytes": 274905979,
+        "sha256": "906358e5bd8db6b2891465177a4cd38b33acc6d87eaf547fb1950f1d3ddb96af"
+      }
+    ],
+    "large_files": {
+      "match-2015-2030.mp4": 274905979
+    },
+    "export_metrics_sha256": "0c8b6d683ea1b7e8197279d6cc403c283bcd355e718c897690b1e5721a111c6c",
+    "detector_metrics_sha256": "3d641d7c7056c0002108ca467b9479c94426edfd6d3d3c161c2a3a3bdbfa6ccf",
+    "generator_sha256": "bf0ffc284546d5b8739e89be6a5609586cf212348ad86748fbad669166d450a5",
+    "checks": {
+      "full_decode": "passed",
+      "frames": 22488,
+      "duration_seconds": 900,
+      "audio": true,
+      "timeline_rows": 22488,
+      "appearance_frames": 22488
+    },
+    "publication": "PENDING Nexo registration; browser validation pending"
+  },
+  "report_manifest_sha256": "5fae40c398a514c070c2bc862288d678ef31279104117ecfbf8e58e7142873a5"
+}

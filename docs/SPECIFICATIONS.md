@@ -754,3 +754,27 @@ three calibrated views,2Hz/900s, one queued<=3600s attempt within unchanged quot
 CPU-only model load peak837419008B; RAM1.4GiB remains an explicit estimate.
 Authorized config directories must exist before importingUltralytics to prevent
 its forbidden automatic /tmp fallback. Source and original media unchanged.
+
+## Full-window detector and streaming delivery evidence — 2026-11-23
+
+FE-005 implements the owner's complete900s/player-retention/1GB requirements.
+Nexo completed the detector v2 at runtime revisionff54a19fbf4a1f75ee11e46a4c0f0660be9a86bd:
+1800instants,5400views,222.6349s wall,1809707008B peakRSS,796MiB observed process
+VRAM and8.14496Wh sampled board energy. The earlier1.4GiB estimate is superseded
+by measured failure and separate2.25GiB declared v2; temporaryHigh3.25 restored
+to2/4/1. Nexo073b725 preserves independent receipt/restoration evidence. These
+are execution measurements, not identity/ball/geometry accuracy.
+
+Binary-pipe correction and500frame validation are local implementation evidence
+in docs/audits/2026-11-23-full-export-pipe.md. Complete-video report/browser checks
+derive from FE-005, without a new external dependency. Approximate upright RGB
+surfaces, source-photo fallback and8cm movement are local design decisions; no
+claim of closed-body reconstruction, per-frame neural depth or shadow removal.
+
+Nexo's isolated large-MP4 patch0317d295430f120a1b5943d9f2fea6eb46b9b7fc2c8dc5a60c98d8aaf601e058
+on base073b725 was reviewed by this coordinator;31tests attributed to Nexo, no
+additional model/agent. Commit89e83dc closes its feature; the contract is
+metodologia-ia/specs/project-file-browser/large-mp4-streaming.md. Explicit group/
+name/bytes/SHA,0400 copies,750MB ceiling, bounded streaming and unchanged auth/
+TLS/CSP/general8MiB are publication requirements. Feature review does not prove
+the eventual full-video manifest, playback, transport checks or human acceptance.

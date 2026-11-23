@@ -59,9 +59,12 @@ try {
     await writeFile(join(scratch,'report.png'),Buffer.from(screenshot.data,'base64'));
     const result={status:'passed',checks:['four native1024sample images decoded','same-origin resources','no page scripts','no JS exceptions'],...evidence};
     await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
-  } else if(mode==='video'||mode==='pair') {
-    await until(`document.querySelectorAll("video").length>=${mode==='pair'?2:3} && document.querySelector("video").readyState>=2`);
+  } else if(mode==='video'||mode==='pair'||mode==='full') {
+    await until(`document.querySelectorAll("video").length>=${mode==='full'?1:mode==='pair'?2:3} && document.querySelector("video").readyState>=2`);
     const metadata=await evaluate('Array.from(document.querySelectorAll("video")).map(v=>({src:v.getAttribute("src"),duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message??null}))');
+    // Video is separately frame-counted at exactly900s. Copied8kHz AAC can
+    // extend container duration by at most one1024-sample packet (128ms).
+    if(mode==='full') assert.ok(metadata[0].duration>=900 && metadata[0].duration<=900.128,'900s video with at most one AAC packet of container padding required');
     await evaluate('(()=>{const v=document.querySelector("video");v.muted=true;return v.play().then(()=>true)})()');
     await delay(700);
     const before=await evaluate('(()=>{const v=document.querySelector("video"),q=v.getVideoPlaybackQuality();return {time:v.currentTime,frames:q.totalVideoFrames,dropped:q.droppedVideoFrames};})()');
@@ -71,9 +74,21 @@ try {
       dropped_frames:playback.dropped-before.dropped,presented_frames:playback.frames-before.frames-(playback.dropped-before.dropped)};
     assert.ok(playback.measurement.seconds>1.2 && playback.measurement.presented_frames>=30 && !playback.paused && !playback.error,'Software video playback below20presented frames/second');
     assert.equal(exceptions.length,0);await evaluate('document.querySelector("video").pause()');
+    const seeks=[];
+    if(mode==='full') {
+      for(const target of [120,450,780,899]) {
+        await evaluate(`document.querySelector('video').currentTime=${target}`);
+        await until(`(()=>{const v=document.querySelector('video');return !v.seeking && v.readyState>=2 && Math.abs(v.currentTime-${target})<.1})()`);
+        await delay(150);
+        seeks.push(await evaluate('(()=>{const v=document.querySelector("video");return {time:v.currentTime,ready:v.readyState,error:v.error?.message??null}})()'));
+        assert.equal(seeks.at(-1).error,null);
+        const capture=await command('Page.captureScreenshot',{format:'png'});
+        await writeFile(join(scratch,`seek-${target}.png`),Buffer.from(capture.data,'base64'));
+      }
+    }
     const screenshot=await command('Page.captureScreenshot',{format:'png'});
     await writeFile(join(scratch,'viewer.png'),Buffer.from(screenshot.data,'base64'));
-    const result={status:'passed',checks:['H264 browser decode','real-time playback','at least30presented frames in1.5s after warmup','no JS exceptions'],metadata,playback};
+    const result={status:'passed',checks:['H264 browser decode','real-time playback','at least30presented frames in1.5s after warmup','no JS exceptions',...(mode==='full'?['900s duration','mid-match and899s seek decoded']:[])],metadata,playback,seeks};
     await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   } else {
   await until('typeof app!=="undefined" && app?.frame===0');
