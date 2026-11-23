@@ -1,0 +1,24 @@
+{
+  "schema": "futbol-appearance-feedback/1",
+  "received_date": "2026-11-23",
+  "match_id": "37434351",
+  "match_attribution": "inferred from the currently reviewed demo, not repeated explicitly by the owner",
+  "source": "owner_message",
+  "source_verbatim": "La interpretacion de los jugadores esta mal. En negro hay uno remera verde, creo.",
+  "observations": [
+    {
+      "shirt_color": "green",
+      "possible_team": "B",
+      "team_label": "Negro",
+      "status": "owner_tentative",
+      "player_id": null,
+      "track_id": null,
+      "source_seconds": null
+    }
+  ],
+  "constraints": [
+    "Do not identify a person or assign all green pixels to this team.",
+    "Green shirts are valid foreground; pasture hue alone cannot exclude player pixels.",
+    "Existing automatic teams/tracks are unvalidated and must not override owner feedback."
+  ]
+}

@@ -1,6 +1,8 @@
 # Continue the accepted consensus/illustration, remove cast shadows
 
-Status: ready for bounded correction,2026-11-23. Authority: owner feedback14:05–
+Status: corrective100frame regression implemented/tested2026-11-23; global shadow
+removal, full900s application and owner visual acceptance remain pending.
+Authority: owner feedback14:05–
 14:07ART: rejects stick/mannequin players, liked the illustrated finish and the
 earlier sweep-with-consensus, repeatedly requested shadow removal. Player/team
 interpretation is wrong; owner thinks a green-shirt player belongs to black.
@@ -30,6 +32,13 @@ on an estimated consensus ground plane. Original RGB/range outside the accepted
 mask must remain unchanged. Unknown pixels stay untouched. Do not claim measured
 lamp origins or global shadow removal from this local test; multiple lights and
 occlusions remain an evaluation requirement.
+
+Trial correction: flattening accepted shadow depths produced unwanted boundaries.
+Compare a color-only path that freezes ALL consensus ranges, matches reference
+exposure, and removes isolated mask speckles. The selected color-only variant
+must prove zero range changes across all100frames, in addition to protected/
+outside-mask RGB invariants. This more strictly preserves the owner's geometry;
+do not silently describe it as corrected shadow geometry or a calibrated light model.
 
 Do not identify pasture by green hue alone: green jerseys are valid player color.
 Never delete green body pixels to obtain cleaner masks or label every green crop
@@ -65,3 +74,12 @@ Coordinator decision: returning to the accepted representation is mandatory.
 The previous schematic viewer can remain as an unaccepted diagnostic; it is not
 the main visual output. Only publish a useful corrective comparison through Nexo
 after technical and visual checks; owner acceptance remains separate.
+
+Selected result: image-only correction, all consensus ranges bit-identical over
+100frames; protected/outside-mask RGB/ranges unchanged. BeforeMP4 SHA matches the
+old publishedtoon.mp4 exactly (7f621b96…7be). Mask cleanup removes <6pixel speckles;
+reference RGB is exposure-matched from unchanging ground. Lower-band shadows use
+semantic person protection; upper125source rows stay untouched in this regression.
+Old near-person detector boxes enclosed shadows and were rejected as body truth.
+Current result reduces shadows but retains some edges/shadows; not a production
+claim or a substitute for complete temporal/court-position validation.

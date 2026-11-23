@@ -2,6 +2,10 @@
 
 Status: implemented and browser-verified2026-11-23; tracking/team accuracy and
 good-play prediction remain unvalidated. Coordinator review recorded below.
+Owner feedback14:05–14:07ART rejects the schematic/mannequin representation as
+the main visual result. Retain only as a historical diagnostic. FE-006 restores
+the accepted sweep-with-consensus and illustrated finish; do not resume schematic
+bodies as a substitute for that output. Top view remains an auxiliary request.
 Authority: owner feedback2026-11-23: the full export does not visibly demonstrate
 3D; show a simultaneous vertical/top view with the players of each team and
 analyze formation structure as a possible signal of good plays. This supersedes
