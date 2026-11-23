@@ -88,3 +88,14 @@ binary build; production Rust functions unchanged. Source/binary hashes retained
 Nexo preflight confirmed contract already supports this bundle without server-code
 change. Publication goes through Nexo's existing registry/auth/TLS/CSP, no new
 service or root. Publication receipt and owner acceptance remain pending here.
+
+Nexo confirmed publication at10:22ART:
+https://192.168.1.99:8870/media/futbol-team-structure-20261123/index.html
+Index:Fútbol at https://192.168.1.99:8870/reports. Nexo reports fiveGET200/hash/
+MIME, exact per-resource script/binaryCSP, TLSCA+hostname, anonymous401,
+unregistered404,POST405, binary206. Existing movie reused withHEAD200/range206/
+anonymous401, original staticCSP unchanged, no extra media copy. Only viewer
+restart; no infrastructure code, GPU or quota change. Transport checks attributed
+to Nexo, not repeated by this coordinator. Nexo evidence/commit closure follows
+separately; the served link and checks are already confirmed. Human acceptance
+and tracking/team accuracy remain pending.

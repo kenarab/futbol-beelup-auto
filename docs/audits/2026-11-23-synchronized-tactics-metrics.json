@@ -506,7 +506,30 @@
   },
   "review": "coordinator, no extra agent/model",
   "gpu_new_inference": false,
-  "publication": "pending Nexo receipt",
+  "publication": {
+    "status": "published",
+    "reported_at": "2026-11-23 10:22 ART",
+    "provider": "Nexo existing coordinator thread",
+    "url": "https://192.168.1.99:8870/media/futbol-team-structure-20261123/index.html",
+    "group": "F\u00fatbol",
+    "files": 5,
+    "manifest_sha256": "4307ad36e3ef2ec2b071d1ec27abf038352539a17aa60722904197d6af708100",
+    "checks_reported": [
+      "five200/hash/MIME",
+      "exact script/binary CSP",
+      "TLS CA and hostname",
+      "anonymous401",
+      "unregistered404",
+      "POST405",
+      "binary206",
+      "reused video HEAD200/range206/anonymous401",
+      "previous static CSP unchanged"
+    ],
+    "gpu_or_quota_changes": false,
+    "independently_repeated_by_root": false,
+    "nexo_commit": "closing, not yet reported",
+    "human_acceptance": "pending"
+  },
   "accuracy": "unvalidated; assignments are availability, not correctness; no complete5v5frames/candidate good plays",
   "io_note": "Counters are per-process, include IPC and potentially reaped children; not unique SSD writes"
 }
