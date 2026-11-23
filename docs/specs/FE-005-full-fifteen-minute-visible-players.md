@@ -1,0 +1,46 @@
+# Full fifteen-minute photographic-background export
+
+Authority2026-11-23: owner accepts up to1000000000B, reports players erased in
+the3s demo, explicitly asks to see the full15min at once. This supersedes the
+500MB hard budget and the FE-004 disappearing/sparse-mask acceptance. Expected
+400–800MB is an estimate, not a measured result. Target source[900,1800) of the
+current demo match37434351, recording20:00, keeps the whole20:15–20:30 window.
+
+Mandatory output: one complete900s viewing export plus sparse actor/motion data,
+photo background, static goals, metadata and report, <=1GB derived total. No
+another tiny sample as the deliverable. Originals/native timestamps preserved;
+phases/goals/identities remain unverified. No foreground player may be silently
+removed by hue, alpha confidence or missing neural depth. Prefer conservative
+visible RGB support and flag uncertainty over erasing a player.
+
+Detection phase: existing football-player-detection checkpoint, GPU only through
+new Nexo profile, <=3600s/one attempt, estimated hostRAM1.4GiB/VRAM4096MiB pending
+CPU baseline/review, unchangedHigh2/Max4/Swap1/headroom. Three calibrated80deg
+views yaw-40/0/+40,1024x768, sampled at2Hz over900s. Preserve selected actual PTS,
+raw view-space boxes/classes/confidence, code/runtime/weight/input hashes,
+timing/RSS/VRAM/IO. No identity claim or silent model/quality fallback. Model
+classes ball/goalkeeper/player/referee do not establish detection accuracy.
+
+CPU/video/Rust stage: foreground silhouette/tracking initialized repeatedly from
+detector observations, photographic background reprojection, separate3D actors/
+goals/ball candidates, native timing or explicitly recorded presentation cadence.
+Scene/actor projection/render/packing belongs in existing Rust CLI; Python remains
+codec/OpenCV/model adapter. Conservative rectangular/photo-surface fallback must
+keep source players visible when segmentation fails. Do not retain only a small
+torso subset as FE-004 did. Low-detail3D is acceptable; vanished players are not.
+
+Full campaign stays below existing one-job budgets. Stream decoded/rendered
+frames to encoder, use bounded chunks/log buffers1–5s, no full-match raw-RGB files.
+Store final artifacts on existing experiment disk with10GiB safety margin; hard
+stop before1GBfinal overflow, explicit partial state on failure. Sampling is not
+kernel resource enforcement. Scratch/output declarations correspond to actual
+filesystems and retained data. No automatic retries or old-profile budget reset.
+
+Checks before long inference: CPU-only model/runtime preflight and exact hashes;
+guard authorized temporary config directories BEFORE importingUltralytics (its
+automatic /tmp fallback is forbidden); existing geometry/codec regressions plus
+real detector boxes/visibility sanity. Before delivery: full-duration frame/PTS/
+decode checks, no omitted selected source interval, output<=1GB, player retention
+review at regular timestamps and throughout representative plays, report actual
+resource/time/size and remaining shadow/ball/3D accuracy limitations. Publish full
+video/report under Fútbol through Nexo; source originals remain untouched.

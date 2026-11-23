@@ -742,3 +742,15 @@ Codec/projection unit checks, real motion decode and browser/video evidence:
 docs/audits/2026-11-23-photo-actors.md and adjacent JSON. Published static previews
 through Nexo770f64a, not raw geometry.947295B measured package and223757909B
 nominal full-duration forecast are distinct;900s conversion remains pending.
+
+## Full900s delivery and player retention — 2026-11-23
+
+Owner at01:49ART accepts1GB and explicitly requests the complete fifteen minutes,
+reporting vanished players in FE-004. FE-005-full-fifteen-minute-visible-players
+supersedes its500MB budget and tiny-demo scope. Retain source player pixels when
+segmentation/3D is uncertain; no hue/alpha erasure as a quality shortcut. Full CUDA
+detector pass uses existing checkpoint75b09c…7fffaf, pinned installedUltralytics,
+three calibrated views,2Hz/900s, one queued<=3600s attempt within unchanged quotas.
+CPU-only model load peak837419008B; RAM1.4GiB remains an explicit estimate.
+Authorized config directories must exist before importingUltralytics to prevent
+its forbidden automatic /tmp fallback. Source and original media unchanged.
