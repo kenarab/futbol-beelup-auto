@@ -18,9 +18,18 @@ def config_guard():
     tmp=Path.home()/'home.codex/tmp'
     if any(Path(os.environ.get(k,''))!=tmp for k in ('TMPDIR','TMP','TEMP')):raise ValueError('Authorized TMP required')
     for name in ('YOLO_CONFIG_DIR','MPLCONFIGDIR'):
-        p=Path(os.environ[name]);p.mkdir(parents=True,exist_ok=True)
-        if not p.resolve().is_relative_to(tmp.resolve()) or not os.access(p,os.W_OK):raise ValueError('Unauthorized/unwritable model config')
+        p=Path(os.environ[name])
+        if not p.resolve().is_relative_to(tmp.resolve()):raise ValueError('Unauthorized model config')
+        p.mkdir(parents=True,exist_ok=True)
+        if not os.access(p,os.W_OK):raise ValueError('Unwritable model config')
     (Path(os.environ['YOLO_CONFIG_DIR'])/'Ultralytics').mkdir(parents=True,exist_ok=True)
+
+def stop_decoder(decoder):
+    if decoder is None or decoder.poll() is not None:return
+    decoder.terminate()
+    try:decoder.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        decoder.kill();decoder.wait(timeout=3)
 
 def run(contract_file,contract_hash,lock_file,preflight):
     config_guard()
@@ -44,7 +53,7 @@ def run(contract_file,contract_hash,lock_file,preflight):
     if output.resolve()==approved.resolve() or not output.resolve().is_relative_to(approved.resolve()):raise ValueError('Wrong output root')
     output.mkdir(parents=True,exist_ok=False)
     metrics={'status':'started','contract_sha256':contract_hash,'versions':versions,'frames':0,'inference_seconds':0.,'views':0}
-    started=time.monotonic();monitor=Telemetry(c['ram_bytes'],c['vram_mib'],output/'resources.jsonl');decoder=None;thread=None
+    started=time.monotonic();monitor=Telemetry(c['ram_bytes'],c['vram_mib'],output/'resources.jsonl');decoder=None;thread=None;logs=[]
     previous=signal.getsignal(signal.SIGTERM)
     def stop(signum,frame):raise InterruptedError('Interrupted/resource budget exceeded')
     signal.signal(signal.SIGTERM,stop)
@@ -64,7 +73,7 @@ def run(contract_file,contract_hash,lock_file,preflight):
              '-frames:v','1800','-an','-sn','-dn','-vf',"select='gte(t,900+selected_n/2)*lt(t,1800)',showinfo",
              '-pix_fmt','rgb24','-fps_mode','passthrough','-f','rawvideo','pipe:1']
         decoder=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-        timestamps=queue.Queue();logs=[]
+        timestamps=queue.Queue()
         def stderr_reader():
             for raw in decoder.stderr:
                 line=raw.decode(errors='replace');logs.append(line)
@@ -99,7 +108,12 @@ def run(contract_file,contract_hash,lock_file,preflight):
         metrics['status']='failed';metrics['error']=type(error).__name__+': '+str(error);raise
     finally:
         signal.signal(signal.SIGTERM,signal.SIG_IGN)
-        if decoder is not None and decoder.poll() is None:decoder.terminate();decoder.wait(timeout=10)
+        if decoder is not None and decoder.poll() is None:
+            try:
+                stop_decoder(decoder)
+            except BaseException as cleanup_error:metrics['decoder_cleanup_error']=type(cleanup_error).__name__+': '+str(cleanup_error)
+        if thread is not None:thread.join(timeout=2)
+        if logs:(output/'decode.log').write_text(''.join(logs))
         monitor.close()
         if monitor.error:metrics['status']='failed';metrics['monitor_error']=monitor.error
         metrics.update(wall_seconds=time.monotonic()-started,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
