@@ -60,3 +60,9 @@ in timeline.jsonl.gz; local source timestamp jitter is not silently labelled as
 verified physical timing. Both appearance and viewing encoders stream RGB pipes,
 not full raw-video files. ABR targets1300/2400kbps bound expected total around
 400–800MB, with actual1GB check and final900s/frame-count verification.
+
+Binary video IPC must flush each complete rendered frame before waiting for the
+next input. Rust StdoutLock otherwise may retain a pixel suffix in its line
+buffer and deadlock the request/reply stream. This is a pipe-only flush; disk
+logs retain the existing three-second buffering. Validate beyond the observed
+299-frame stall before continuing the full window; retain failed-run evidence.

@@ -116,6 +116,10 @@ pub fn run(config:&Path,out:&Path)->Result<(),Box<dyn std::error::Error>> {
         }
         writeln!(motion,"{{\"index\":{},\"source_pts\":{},\"people\":[{}],\"ball_candidates\":[{}]}}",index,pts,entries.join(","),key.balls.iter().map(|(u,v,c)|format!("[{}, {}, {}]",u,v,c)).collect::<Vec<_>>().join(","))?;
         video.write_all(&image)?;
+        // StdoutLock is line buffered: binary pixels may leave an arbitrary
+        // suffix buffered. Release the complete frame before awaiting input.
+        // This flush targets the IPC pipe, never a disk log or output file.
+        video.flush()?;
         if last_flush.elapsed()>Duration::from_secs(3){motion.flush()?;eprintln!("progress {index}/{nf} pts{pts}");last_flush=Instant::now();}
     }
     video.flush()?;motion.flush()?;let mut metrics=output(&out.join("metrics.json"))?;

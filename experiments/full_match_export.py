@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import gzip
+import faulthandler
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -9,6 +10,7 @@ import queue
 import re
 import resource
 import shutil
+import signal
 import struct
 import subprocess
 import threading
@@ -146,6 +148,7 @@ def run(video,detections,inputs,fit,background,engine,out,test_frames=0):
     print(json.dumps(metrics))
 
 if __name__=='__main__':
+    faulthandler.register(signal.SIGUSR1, all_threads=True)
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('video','detections','inputs','fit','background','engine','output'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--test-frames',type=int,default=0);a=p.parse_args();cv2.setNumThreads(2)
