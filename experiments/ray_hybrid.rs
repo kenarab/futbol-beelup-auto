@@ -3,10 +3,10 @@ use super::{f64r,u32r,unproject,project,mt,mv,look,output,median,Mat,V};
 use super::replay::{Vertex,triangle};
 use std::{fs::{self,File},io::{Read,Write,BufReader},path::Path,time::Instant};
 
-fn mat(r:&mut impl Read)->std::io::Result<Mat> {
+pub(super) fn mat(r:&mut impl Read)->std::io::Result<Mat> {
     Ok([V(f64r(r)?,f64r(r)?,f64r(r)?),V(f64r(r)?,f64r(r)?,f64r(r)?),V(f64r(r)?,f64r(r)?,f64r(r)?)])
 }
-fn ground(uv:(f64,f64),lens:[f64;6],r:Mat,c:V)->Option<(V,f64)> {
+pub(super) fn ground(uv:(f64,f64),lens:[f64;6],r:Mat,c:V)->Option<(V,f64)> {
     let d=mt(r,unproject(uv.0,uv.1,lens));
     if d.2>=-0.015 {return None;}
     let distance=-c.2/d.2;
@@ -26,12 +26,12 @@ fn sample_depth(depth:&[f32],x:f64,y:f64)->f64 {
 fn palette(c:[u8;3])->u8 {(c[0]&224)|((c[1]>>3)&28)|(c[2]>>6)}
 fn color(c:u8)->[u8;3] {[(c&224)+16,((c&28)<<3)+16,((c&3)<<6)+32]}
 fn quantize(v:f64,origin:f64,step:f64)->u16 {((v-origin)/step).round().clamp(0.,65535.) as u16}
-fn pixel(p:V,camera:Mat,pos:V,f:f64,w:usize,h:usize,c:[u8;3])->Vertex {
+pub(super) fn pixel(p:V,camera:Mat,pos:V,f:f64,w:usize,h:usize,c:[u8;3])->Vertex {
     let q=mt(camera,p.sub(pos));
     let denominator=(q.2+q.0.hypot(q.2))/2.;
     Vertex{x:q.0/denominator*f+w as f64/2.,y:q.1/denominator*f+h as f64/2.,z:q.2,c,range:q.dot(q).sqrt()}
 }
-fn dot(v:Vertex,radius:i32,image:&mut[u8],zbuf:&mut[f64],w:usize,h:usize) {
+pub(super) fn dot(v:Vertex,radius:i32,image:&mut[u8],zbuf:&mut[f64],w:usize,h:usize) {
     if !v.z.is_finite()||v.z<=0.01{return;}
     for y in -radius..=radius {for x in -radius..=radius {
         if x*x+y*y>radius*radius{continue;}

@@ -44,3 +44,19 @@ decode checks, no omitted selected source interval, output<=1GB, player retentio
 review at regular timestamps and throughout representative plays, report actual
 resource/time/size and remaining shadow/ball/3D accuracy limitations. Publish full
 video/report under Fútbol through Nexo; source originals remain untouched.
+
+Renderer decision: opaque RGB photo surfaces replace the erasing sparse-alpha
+meshes. Untracked/uncertain source people stay visible in the photo layer. This
+retains appearance rather than claiming every person has verified3D. Approximate
+upright surfaces/grounded foot positions, not closed body volumes. The shared
+appearance.mp4 stores photographic source frames; actors.jsonl.gz stores3D foot
+positions/source boxes/tracks. No background depth archive. Main viewing export
+uses Pannini160degrees and modest8cm camera translation. Goals are stored as
+parametric3D metadata; ball candidates/flight heights remain unvalidated.
+
+Every native source packet/frame in[900,1800) is inventoried and retained. Viewing
+CFR is globally normalized to900s, with originalPTS/presentation mapping retained
+in timeline.jsonl.gz; local source timestamp jitter is not silently labelled as
+verified physical timing. Both appearance and viewing encoders stream RGB pipes,
+not full raw-video files. ABR targets1300/2400kbps bound expected total around
+400–800MB, with actual1GB check and final900s/frame-count verification.
