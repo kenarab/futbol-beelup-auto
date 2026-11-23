@@ -27,5 +27,30 @@ Daily Git references: git fetch origin completed successfully(exit0),2026-11-23
 Existing main-checkout modifications preserved. Pilot checkout remains trackedclean.
 No quota-query tool available in this session; no percentage/budget inferred.
 
-Result, actual resource measurements and restoration evidence will be recorded
-after Nexo reports terminal state. Full900s conversion is not complete.
+## Result and restoration
+
+Nexo key futbol-beelup-auto:moge-max-two-frames-20261123-v3 completed/exit0.
+Queue start1795405273.1996086/end1795405325.793007,52.5934s. Model process44.2004s;
+monitored work28.7200s, cold load1.3011s, frames14.7277/12.2944s. All18views
+completed at the frozen maximum preset. Nine-view inference on second frame
+2.6715989s; per-view warm times about0.294s, first cold inference1.8727s.
+
+Observed GPU process max2778MiB, Torch allocated peak2650735616B/reserved
+2728394752B. RUSAGE RSS2188591104B; sampled RSS2189049856B. Whole-board sampled
+energy0.454584Wh, excludes CPU/system and includes unrelated board activity;
+not a monetary or marginal-model cost. No monitor failure or CPU fallback.
+
+Eight files total339712764B: two NPZ, two central PLY, two view metadata, resource
+samples and final metrics. All recorded seven output hashes/lengths verified;
+final metrics hash61e792e22fc648edebbd7c49e3c72951a90bdefe440775acbcbcce4aa1134bee.
+All18NPZ views have1024x768FP32 points, uint8RGB, expected masks and finite valid
+points/normals with orthonormal rotations. PLY framing/count/finites verified.
+Validation report is retained in adjacent gpu-pilot-validation.json; original
+useful metrics in gpu-pilot-metrics.json. These checks do not prove3D accuracy.
+
+Nexo confirmed restoration2/4/1, empty slice, restore_requiredFalse and kernel
+values2147483648/4294967296/1073741824. Evidence commitca3fcc7:
+evidence/futbol-moge-second-pilot-result-20261123.json and
+evidence/futbol-moge-v3-temporary-memory-20261123.json in Nexo. No extra GPU runs.
+Full900s conversion is not complete; raw diagnostic output is unsuitable for
+scaling. Lossless fused native-depth feasibility is a separate CPU-only slice.

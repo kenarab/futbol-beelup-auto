@@ -694,3 +694,13 @@ and previous failure evidence remain unchanged. Contract and Nexo-owned apply/
 restore constraints: FE-003-gpu-2015-2030; evidence:
 docs/audits/2026-11-23-gpu-pilot-retry.md. This is owner authority, not a resource
 measurement or blanket approval for quota increases/additional retries.
+
+## Successful GPU pilot — 2026-11-23
+
+Execution evidence: Nexo key futbol-beelup-auto:moge-max-two-frames-20261123-v3,
+completed exit0, metrics SHA61e792e22fc648edebbd7c49e3c72951a90bdefe440775acbcbcce4aa1134bee.
+Original source/code/inputs unchanged. Two frames/eighteen views, measured timings,
+resources, output-hash/geometry checks and2/4/1 kernel restoration in
+docs/audits/2026-11-23-gpu-pilot-retry.md and its metrics/validation JSON evidence.
+This establishes bounded CUDA execution, not completed900s, verified3D accuracy,
+shadow removal or a production resource grant. Nexo restoration evidence ca3fcc7.

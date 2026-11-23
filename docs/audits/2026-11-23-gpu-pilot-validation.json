@@ -1,0 +1,159 @@
+{
+  "status": "completed",
+  "verified_file_hashes": [
+    "rot-gpu-vitl-max-1500.ply",
+    "rot-gpu-vitl-max-1500.npz",
+    "resource-samples.jsonl",
+    "rot-gpu-vitl-max-900.04.npz",
+    "rot-gpu-vitl-max-900.04.ply",
+    "rot-gpu-vitl-max-1500.json",
+    "rot-gpu-vitl-max-900.04.json"
+  ],
+  "view_validation": [
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "centro",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "cerca",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "cerca-derecha",
+      "valid_pixels": 693384,
+      "valid_fraction": 0.881683349609375,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "cerca-izquierda",
+      "valid_pixels": 616441,
+      "valid_fraction": 0.7838452657063802,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "derecha",
+      "valid_pixels": 782713,
+      "valid_fraction": 0.9952710469563802,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "izquierda",
+      "valid_pixels": 720201,
+      "valid_fraction": 0.9157829284667969,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "lejos",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "lejos-derecha",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-1500.npz",
+      "view": "lejos-izquierda",
+      "valid_pixels": 746544,
+      "valid_fraction": 0.94927978515625,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "centro",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "cerca",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "cerca-derecha",
+      "valid_pixels": 693384,
+      "valid_fraction": 0.881683349609375,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "cerca-izquierda",
+      "valid_pixels": 616441,
+      "valid_fraction": 0.7838452657063802,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "derecha",
+      "valid_pixels": 782713,
+      "valid_fraction": 0.9952710469563802,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "izquierda",
+      "valid_pixels": 720201,
+      "valid_fraction": 0.9157829284667969,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "lejos",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "lejos-derecha",
+      "valid_pixels": 786432,
+      "valid_fraction": 1,
+      "geometry_dtype": "float32"
+    },
+    {
+      "file": "rot-gpu-vitl-max-900.04.npz",
+      "view": "lejos-izquierda",
+      "valid_pixels": 746544,
+      "valid_fraction": 0.94927978515625,
+      "geometry_dtype": "float32"
+    }
+  ],
+  "total_bytes": 339712764,
+  "seconds": {
+    "wall_seconds": 28.720040485000936,
+    "process_wall_seconds": 44.200374656997155,
+    "load_seconds": 1.3010647189803421
+  },
+  "nine_view_warm_inference_seconds": 2.6715988630021457,
+  "warm_frame_including_export_seconds": 12.294412174000172,
+  "peak_rss_bytes": 2188591104,
+  "sampled_peak_rss_bytes": 2189049856,
+  "sampled_peak_process_vram_mib": 2778,
+  "gpu_board_wh": 0.45458378356421086,
+  "nominal_900s_25fps_projection": {
+    "frames": 22500,
+    "inference_hours": 16.69749289376341,
+    "prototype_hours": 76.84007608750107,
+    "prototype_npz_TB": 3.55606707375,
+    "limits": "Linear from two sampled frames, warm second frame. No compact campaign implemented or measured; nominal frame count."
+  }
+}
