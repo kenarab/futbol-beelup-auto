@@ -778,3 +778,32 @@ metodologia-ia/specs/project-file-browser/large-mp4-streaming.md. Explicit group
 name/bytes/SHA,0400 copies,750MB ceiling, bounded streaming and unchanged auth/
 TLS/CSP/general8MiB are publication requirements. Feature review does not prove
 the eventual full-video manifest, playback, transport checks or human acceptance.
+
+## Simultaneous top view, schematic3D and formation structure — 2026-11-23
+
+Owner feedback at09:52ART rejects the FE-005 movie as a useful3D demonstration and
+requests a simultaneous vertical view of both teams and formation analysis as a
+possible indicator of good plays. TA-001-synchronized-team-structure is the bounded
+contract: cached full900s, genuine orbitable schematic geometry plus synchronized
+video/top view, provisional teams/unknowns, descriptive spatial metrics and gated
+review candidates. This is not authority for new reviewers or unqueued CUDA.
+
+Research sources retrieved2026-11-23: Somers et al., SoccerNet Game State
+Reconstruction, CVPRW2024 pp3293–3305,
+https://openaccess.thecvf.com/content/CVPR2024W/CVsports/html/Somers_SoccerNet_Game_State_Reconstruction_End-to-End_Athlete_Tracking_and_Identification_on_CVPRW_2024_paper.html
+and https://www.soccer-net.org/tasks/game-state-reconstruction support localization/
+team affiliation on a minimap and explicit evaluation, not compatibility/accuracy
+on amateur fisheye. Reuses the already cataloged SoccerNet source; no new model.
+Fernandez and Bornn, Wide Open Spaces2018, sections2–3,
+https://static.capabiliaserver.com/frontend/clients/barca/wp/wp-content/uploads/2018/05/Wide-Open-Spaces.pdf
+supports studying off-ball space creation; its model includes player movement,
+ball location and spatial value. Position geometry alone does not reproduce that
+model or establish predictive success. These are research references, not standards.
+
+Local design decisions: cached foot/source-box observations, torso color evidence
+in calibrated detector views, neutral uncertain teams, generic anonymous bodies,
+Rust-only tracking/descriptors, graphical views of the same timeline. Reported
+kickoff1080s comes from the existing owner roster, not new automatic detection.
+Court dimensions inherit the existing approximate calibration. Geometric teammate
+links with1m opponent clearance/2..12m length and exact5+5coverage gating are local
+heuristics, not learned pass/goal probabilities. No reliable ball/possession claim.

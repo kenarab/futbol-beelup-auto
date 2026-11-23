@@ -14,6 +14,8 @@ mod shadows;
 mod hybrid;
 #[path = "ray_match.rs"]
 mod match_video;
+#[path = "ray_tactics.rs"]
+mod tactics;
 #[derive(Clone, Copy, Debug)]
 struct V(f64, f64, f64);
 impl V {
@@ -260,6 +262,12 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if args.len()==4 && args[1]=="--shirt-maps" {
+        return tactics::shirt_maps(Path::new(&args[2]),Path::new(&args[3]));
+    }
+    if args.len()==4 && args[1]=="--tactics" {
+        return tactics::run(Path::new(&args[2]),Path::new(&args[3]));
+    }
     if args.len()==4 && args[1]=="--match-stream" {
         return match_video::run(Path::new(&args[2]),Path::new(&args[3]));
     }

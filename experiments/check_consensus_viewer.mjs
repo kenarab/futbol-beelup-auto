@@ -50,7 +50,41 @@ try {
   await command('Runtime.enable');await command('Page.enable');
   await command('Emulation.setDeviceMetricsOverride',{width:1400,height:1000,deviceScaleFactor:1,mobile:false});
   await command('Page.navigate',{url});
-  if(mode==='report') {
+  if(mode==='tactics') {
+    await until('typeof app!=="undefined" && app?.data?.frames?.length===1800');
+    await until('document.querySelector("video").readyState>=2');
+    assert.ok(await evaluate('Math.abs(app.video.duration-900)<.129'));
+    await evaluate('app.controls.enableDamping=false;app.video.pause();app.video.currentTime=450');
+    await until('!app.video.seeking && Math.abs(app.video.currentTime-450)<.1 && app.frame===app.frameAt(450)');
+    const counts=await evaluate('({top:app.topPeople.length,three:app.renderedPeople.length,triangles:app.renderer.info.render.triangles,groups:app.scene.children.filter(x=>x.type==="Group"&&x.visible).length})');
+    assert.ok(counts.top>=4&&counts.top===counts.three&&counts.groups===counts.top&&counts.triangles>100);
+    const start=await evaluate('app.camera.position.toArray()');
+    const rect=await evaluate('(()=>{const r=document.getElementById("stage").getBoundingClientRect();return {x:r.x+r.width*.4,y:r.y+r.height*.45}})()');
+    await command('Input.dispatchMouseEvent',{type:'mousePressed',x:rect.x,y:rect.y,button:'left',buttons:1,clickCount:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:rect.x+100,y:rect.y+30,button:'left',buttons:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:rect.x+100,y:rect.y+30,button:'left',buttons:0,clickCount:1});
+    const rotated=await evaluate('app.camera.position.toArray()');assert.notDeepEqual(rotated,start);
+    const checks=[];
+    for(const t of [120,450,780,899]) {
+      await evaluate(`app.video.currentTime=${t}`);
+      await until(`!app.video.seeking && Math.abs(app.video.currentTime-${t})<.1 && app.frame===app.frameAt(${t})`);
+      await delay(120);
+      const value=await evaluate('({time:app.video.currentTime,source:app.source,frame:app.frame,top:app.topPeople.map(p=>[p.id,p.x,p.y]),three:app.renderedPeople.map(p=>[p.id,p.x,p.y]),camera:app.camera.position.toArray(),coverage:document.getElementById("coverage").textContent})');
+      assert.deepEqual(value.top,value.three);assert.ok(Math.abs(value.source-(900+t))<1);
+      assert.ok(value.camera.every((v,i)=>Math.abs(v-rotated[i])<1e-8));checks.push(value);
+    }
+    await evaluate('app.video.currentTime=450');await until('!app.video.seeking');
+    const before=await evaluate('app.source');await evaluate('app.video.muted=true;app.video.play()');await delay(1400);
+    assert.ok((await evaluate('app.source'))>before+1);await evaluate('app.video.pause()');
+    assert.equal(exceptions.length,0);
+    await evaluate('app.video.currentTime=CONFIG.initial_time;app.view("oblique")');
+    await until('!app.video.seeking && Math.abs(app.video.currentTime-CONFIG.initial_time)<.1 && app.frame===app.frameAt(app.video.currentTime)');
+    await delay(150);
+    const screenshot=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});
+    await writeFile(join(scratch,'tactics.png'),Buffer.from(screenshot.data,'base64'));
+    const result={status:'passed',checks:['real3D triangles/player meshes','orbit changes camera','1800geometry instants/900s video','synchronized top/3D positions','seek120/450/780/899','source/presentation mapping','camera retained after seek','play advances geometry','no JS exception'],counts,samples:checks};
+    await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else if(mode==='report') {
     await until('document.querySelectorAll("img").length===4 && Array.from(document.images).every(i=>i.complete&&i.naturalWidth===1024)');
     const evidence=await evaluate('({title:document.title,images:Array.from(document.images).map(i=>({file:i.getAttribute("src"),width:i.naturalWidth,height:i.naturalHeight})),scripts:document.scripts.length,resources:performance.getEntriesByType("resource").map(e=>e.name)})');
     assert.equal(evidence.scripts,0);assert.equal(exceptions.length,0);

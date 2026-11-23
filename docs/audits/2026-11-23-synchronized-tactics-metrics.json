@@ -1,0 +1,512 @@
+{
+  "date": "2026-11-23",
+  "authority": "owner feedback on FE-005, TA-001",
+  "base_revision": "eb95c3b1cf9b84e93b56f02f5876844254e43356",
+  "preparation": {
+    "status": "completed",
+    "wall_seconds": 27.787087643984705,
+    "peak_rss_bytes": 423186432,
+    "source_movie_sha256": "906358e5bd8db6b2891465177a4cd38b33acc6d87eaf547fb1950f1d3ddb96af",
+    "input_scene_sha256": "5ae53715435d880958bcd0b0ba8a583c17fc724c272de34f7091949d21d99504",
+    "input_actor_sha256": "35f108dc4b30bd6c13603760d0c019ae02c674648df8b99974a836d9ca0259e2",
+    "observations_sha256": "070e99e75a1d6dde8e56a69b9e3050cfda43953296cdc48303eb4b418051ef34",
+    "engine_sha256": "085901d503ea1fe87944c8eadd0213f4309f9ce160d2a9a592fa56b97767155d",
+    "adapter_sha256": "7b749037376c8024b5b748c940ca39f46d2e0e2abb0a0a020631feb35c71534b",
+    "summary": {
+      "frames": 1800,
+      "tracks": 3018,
+      "known_team_observations": 11033,
+      "total_observations": 15649,
+      "complete_5v5_frames_after_kickoff": 0,
+      "candidate_windows": 0,
+      "duplicates_removed": 1433,
+      "low_confidence_or_outside_rejected": 5787,
+      "wall_seconds": 0.033949709,
+      "team_method": "retrospective shirt color evidence per provisional track; no verified identities",
+      "candidate_method": "increase of at least2 geometric links, exact5+5coverage,15s separation; unvalidated"
+    },
+    "photometry": "Torso18..50%height in matched calibrated detector view,28..72%width,8x10samples; whiteV>145/S<65,darkV<115,exclude greenH32..100/S>35; no body-height assumption for shirt",
+    "process_io": "rchar: 5879043116\nwchar: 5685176738\nsyscr: 176033\nsyscw: 172955\nread_bytes: 11313152\nwrite_bytes: 27254784\ncancelled_write_bytes: 73728\n",
+    "new_bytes": 22013746
+  },
+  "analysis": {
+    "frames": 1800,
+    "tracks": 3025,
+    "known_team_observations": 10420,
+    "total_observations": 15649,
+    "complete_5v5_frames_after_kickoff": 0,
+    "candidate_windows": 0,
+    "duplicates_removed": 1433,
+    "low_confidence_or_outside_rejected": 5787,
+    "wall_seconds": 0.03077776,
+    "team_method": "retrospective shirt color evidence per provisional track; no verified identities",
+    "candidate_method": "increase of at least2 geometric links, exact5+5coverage,15s separation; unvalidated"
+  },
+  "analysis_engine_sha256": "7779a095db6dd16099c8e1b28233e22414f9500cf6c4359db9cbb05e229cda7b",
+  "source_hashes": {
+    "ray_tactics.rs": "0e31e8249df518b2b683c5d0a96b02bec76487501d011fb708ec24a0a0d008ad",
+    "prepare_tactics.py": "7b749037376c8024b5b748c940ca39f46d2e0e2abb0a0a020631feb35c71534b",
+    "tactics_page.py": "9bf5b40269ecbb87f9c68fa48a92b122b2b8bb07520f33dbfa748674d4f624da",
+    "tactics_viewer.js": "fdd90053c71bfaf66e43548b5452115b74aae9f7266c155724070dc872f7ad13",
+    "tactics_viewer.html": "038fc49604b37d27977b383c11c9073e36eb052bf1f4bb5de711a4ce0bc956d7",
+    "check_consensus_viewer.mjs": "1f493e3f8be18768d8b89814c54ca1e8fa658a113363365c2aa18707aa37eb96",
+    "test_tactics_page.py": "8c4cb4f4936a610bd08d808c11a21efa7993f5d7f9f456b0dbcacd9039b31f50"
+  },
+  "source_note": "Final cfg(test)-only case added after analysis runtime build; production core unchanged. Binary/data hashes pin the executed artifacts.",
+  "manifest": {
+    "title": "Jugada, vista vertical y escena3D \u00b7 equipos y formaci\u00f3n provisionales",
+    "group": "F\u00fatbol",
+    "entrypoint": "index.html",
+    "files": [
+      {
+        "name": "OrbitControls.js",
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 26375,
+        "sha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2"
+      },
+      {
+        "name": "index.html",
+        "mime": "text/html; charset=utf-8",
+        "bytes": 5646,
+        "sha256": "038fc49604b37d27977b383c11c9073e36eb052bf1f4bb5de711a4ce0bc956d7"
+      },
+      {
+        "name": "tactics.bin",
+        "mime": "application/octet-stream",
+        "bytes": 659200,
+        "sha256": "156ae6d77bc23ff6455dd52502173d2b78c1e45b5f1f9cc791fb69a79fab7912"
+      },
+      {
+        "name": "three.min.js",
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 603445,
+        "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+      },
+      {
+        "name": "viewer.js",
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 13115,
+        "sha256": "e457ee681bb699535318a84184ae958a3ee149a140e0de001193e61c3bca9ada"
+      }
+    ],
+    "interactive": {
+      "scripts": [
+        "three.min.js",
+        "OrbitControls.js",
+        "viewer.js"
+      ],
+      "binaries": [
+        "tactics.bin"
+      ]
+    },
+    "binary_format": {
+      "magic": "TACTOUT1",
+      "endianness": "little",
+      "header": "8magic,u32frames,5f32pitch(L,W,goalCenter,goalWidth,goalHeight)",
+      "frame": "f64sourcePTS,f64presentationSeconds,u32count,u32complete5v5,16f32metrics",
+      "player_stride": 32,
+      "player": "u32track,u32team(0unknown/1white/2dark),6f32(x,y,vx,vy,confidence,teamEvidence)",
+      "metrics": "two teams of8f32:count,centerX,centerY,length,width,hullArea,meanNearestOpponent,unblockedLinks",
+      "coordinates": "approximate pitch meters, x long axis,y short axis,z=0 at feet; generic avatar height assumed"
+    },
+    "validation": {
+      "frames": 1800,
+      "pitch": [
+        27.286800384521484,
+        13.563300132751465,
+        6.8796000480651855,
+        2.5,
+        2.0
+      ],
+      "known": 10420,
+      "observations": 15649,
+      "full_5v5": 0,
+      "source_first": 900.04,
+      "source_last": 1799.551,
+      "time_first": 0.0,
+      "time_last": 899.5197438633938,
+      "max_source_gap_seconds": 0.6910000000000309,
+      "initial_time": 643.0229455709712
+    },
+    "preparation_sha256": "441fa98caac0b05ecd25d3ab8258bb13e43f29a3c83c8420f6c39d308cad8531",
+    "analysis_summary_sha256": "75c4ee428915d695884037d90f9bb89c9d2bb524985a979ef078fdc18d022654",
+    "analysis_source_sha256": "37e8f38c97b84881aed7f311bb84aab63f2c96dd872cc63ce11a9d1ea10ed03c",
+    "analysis_team_thresholds": "white_fraction>0.75; dark_fraction>0.25 and white_fraction<0.4; aggregate per track, unknown otherwise",
+    "client_limits": {
+      "frames_in_gpu": 1,
+      "max_player_mesh_groups": 64,
+      "data_ram_target_bytes": 33554432,
+      "excludes": "browser/Three base RAM; generic shared mesh buffers; no measured total client-process guarantee"
+    },
+    "existing_movie": {
+      "url": "../futbol-full-match-20261123/match-2015-2030.mp4",
+      "sha256": "906358e5bd8db6b2891465177a4cd38b33acc6d87eaf547fb1950f1d3ddb96af",
+      "reuse": "same-origin video element only, not fetch, no duplicate or large_files entry"
+    },
+    "limitations": "Approximate feet/fragmented tracks/provisional teams; schematic bodies not recovered anatomy; no ball/possession/success prediction; acceptance pending"
+  },
+  "manifest_sha256": "4307ad36e3ef2ec2b071d1ec27abf038352539a17aa60722904197d6af708100",
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "real3D triangles/player meshes",
+      "orbit changes camera",
+      "1800geometry instants/900s video",
+      "synchronized top/3D positions",
+      "seek120/450/780/899",
+      "source/presentation mapping",
+      "camera retained after seek",
+      "play advances geometry",
+      "no JS exception"
+    ],
+    "counts": {
+      "top": 7,
+      "three": 7,
+      "triangles": 1314,
+      "groups": 7
+    },
+    "samples": [
+      {
+        "time": 120,
+        "source": 1020.1070461538461,
+        "frame": 239,
+        "top": [
+          [
+            286,
+            9.166434992276704,
+            6.221073906238264
+          ],
+          [
+            298,
+            10.232526559096119,
+            8.177671593886155
+          ],
+          [
+            301,
+            24.466582224919243,
+            4.32893838882446
+          ],
+          [
+            288,
+            4.977004065880404,
+            7.3798136564401515
+          ]
+        ],
+        "three": [
+          [
+            286,
+            9.166434992276704,
+            6.221073906238264
+          ],
+          [
+            298,
+            10.232526559096119,
+            8.177671593886155
+          ],
+          [
+            301,
+            24.466582224919243,
+            4.32893838882446
+          ],
+          [
+            288,
+            4.977004065880404,
+            7.3798136564401515
+          ]
+        ],
+        "camera": [
+          19.136102826645065,
+          19.723257570227297,
+          14.16386054233178
+        ],
+        "coverage": "Equipos provisionales: blanco 2, negro/colorido 0, inciertos 2. Cobertura parcial o incierta: no se clasifica como formaci\u00f3n completa ni buena jugada."
+      },
+      {
+        "time": 450,
+        "source": 1350.095,
+        "frame": 900,
+        "top": [
+          [
+            1401,
+            10.585799217224121,
+            9.57702922821045
+          ],
+          [
+            1399,
+            8.221375465393066,
+            5.864511966705322
+          ],
+          [
+            1405,
+            15.93597412109375,
+            10.307265281677246
+          ],
+          [
+            1396,
+            21.33415412902832,
+            5.683058738708496
+          ],
+          [
+            1406,
+            4.964746475219727,
+            7.8224592208862305
+          ],
+          [
+            1403,
+            22.975812911987305,
+            6.904341220855713
+          ],
+          [
+            1404,
+            25.203283309936523,
+            8.122581481933594
+          ]
+        ],
+        "three": [
+          [
+            1401,
+            10.585799217224121,
+            9.57702922821045
+          ],
+          [
+            1399,
+            8.221375465393066,
+            5.864511966705322
+          ],
+          [
+            1405,
+            15.93597412109375,
+            10.307265281677246
+          ],
+          [
+            1396,
+            21.33415412902832,
+            5.683058738708496
+          ],
+          [
+            1406,
+            4.964746475219727,
+            7.8224592208862305
+          ],
+          [
+            1403,
+            22.975812911987305,
+            6.904341220855713
+          ],
+          [
+            1404,
+            25.203283309936523,
+            8.122581481933594
+          ]
+        ],
+        "camera": [
+          19.136102826645065,
+          19.723257570227297,
+          14.16386054233178
+        ],
+        "coverage": "Equipos provisionales: blanco 4, negro/colorido 0, inciertos 3. Cobertura parcial o incierta: no se clasifica como formaci\u00f3n completa ni buena jugada."
+      },
+      {
+        "time": 780,
+        "source": 1680.102,
+        "frame": 1559,
+        "top": [
+          [
+            2570,
+            18.86112276713049,
+            9.102050431569376
+          ],
+          [
+            2558,
+            13.172235171000166,
+            11.59067707061779
+          ],
+          [
+            2559,
+            20.737431716919012,
+            3.3808475414912627
+          ],
+          [
+            2575,
+            12.334508514404286,
+            6.250286928812671
+          ],
+          [
+            2561,
+            15.168417898813898,
+            9.944754250844253
+          ],
+          [
+            2568,
+            20.179080136617102,
+            3.41535933017718
+          ],
+          [
+            2566,
+            21.53631865183512,
+            6.82855459849035
+          ],
+          [
+            2577,
+            4.213809490203857,
+            6.014915466308594
+          ],
+          [
+            2563,
+            12.687503814697266,
+            6.994047164916992
+          ]
+        ],
+        "three": [
+          [
+            2570,
+            18.86112276713049,
+            9.102050431569376
+          ],
+          [
+            2558,
+            13.172235171000166,
+            11.59067707061779
+          ],
+          [
+            2559,
+            20.737431716919012,
+            3.3808475414912627
+          ],
+          [
+            2575,
+            12.334508514404286,
+            6.250286928812671
+          ],
+          [
+            2561,
+            15.168417898813898,
+            9.944754250844253
+          ],
+          [
+            2568,
+            20.179080136617102,
+            3.41535933017718
+          ],
+          [
+            2566,
+            21.53631865183512,
+            6.82855459849035
+          ],
+          [
+            2577,
+            4.213809490203857,
+            6.014915466308594
+          ],
+          [
+            2563,
+            12.687503814697266,
+            6.994047164916992
+          ]
+        ],
+        "camera": [
+          19.136102826645065,
+          19.723257570227297,
+          14.16386054233178
+        ],
+        "coverage": "Equipos provisionales: blanco 7, negro/colorido 1, inciertos 1. Cobertura parcial o incierta: no se clasifica como formaci\u00f3n completa ni buena jugada."
+      },
+      {
+        "time": 899,
+        "source": 1799.0312164102563,
+        "frame": 1797,
+        "top": [
+          [
+            3007,
+            8.100617203345664,
+            6.444105187440531
+          ],
+          [
+            3017,
+            5.547090069208371,
+            5.908333022288839
+          ],
+          [
+            3019,
+            17.270322019136756,
+            2.3108368003062068
+          ],
+          [
+            3021,
+            7.7840098185417315,
+            10.403871852189996
+          ],
+          [
+            3013,
+            5.523913235786614,
+            10.131229548331982
+          ],
+          [
+            3014,
+            13.721561431884766,
+            6.219974994659424
+          ],
+          [
+            3011,
+            9.262662198971492,
+            10.71520724174314
+          ]
+        ],
+        "three": [
+          [
+            3007,
+            8.100617203345664,
+            6.444105187440531
+          ],
+          [
+            3017,
+            5.547090069208371,
+            5.908333022288839
+          ],
+          [
+            3019,
+            17.270322019136756,
+            2.3108368003062068
+          ],
+          [
+            3021,
+            7.7840098185417315,
+            10.403871852189996
+          ],
+          [
+            3013,
+            5.523913235786614,
+            10.131229548331982
+          ],
+          [
+            3014,
+            13.721561431884766,
+            6.219974994659424
+          ],
+          [
+            3011,
+            9.262662198971492,
+            10.71520724174314
+          ]
+        ],
+        "camera": [
+          19.136102826645065,
+          19.723257570227297,
+          14.16386054233178
+        ],
+        "coverage": "Equipos provisionales: blanco 4, negro/colorido 1, inciertos 2. Cobertura parcial o incierta: no se clasifica como formaci\u00f3n completa ni buena jugada."
+      }
+    ]
+  },
+  "tests": {
+    "rust": 21,
+    "python": 4,
+    "browser_checks": 9,
+    "syntax_and_diff": "passed"
+  },
+  "review": "coordinator, no extra agent/model",
+  "gpu_new_inference": false,
+  "publication": "pending Nexo receipt",
+  "accuracy": "unvalidated; assignments are availability, not correctness; no complete5v5frames/candidate good plays",
+  "io_note": "Counters are per-process, include IPC and potentially reaped children; not unique SSD writes"
+}
