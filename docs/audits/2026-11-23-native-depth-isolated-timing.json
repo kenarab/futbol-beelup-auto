@@ -1,0 +1,8 @@
+{
+  "fusion_seconds": 1.6651072620006744,
+  "gzip_seconds": 0.22749909400590695,
+  "engine_peak_rss_bytes": 341565440,
+  "engine_io": "rchar: 113256283\nwchar: 10486641\nsyscr: 29\nsyscw: 3\nread_bytes: 67629056\nwrite_bytes: 10493952\ncancelled_write_bytes: 0\n",
+  "roundtrip": "identical raw and gzip to first trial",
+  "scope": "CPU check after own verification processes ended; no uncontrolled-host isolation guarantee"
+}

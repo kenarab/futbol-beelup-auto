@@ -262,7 +262,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if (args.len() == 4 || (args.len() == 5 && args[4] == "--raised")) && args[1] == "--replay" {
         return replay::run(Path::new(&args[2]), Path::new(&args[3]), args.len() == 5);
     }
-    let points_only = args.len() == 4 && args[3] == "--points-only";
+    let dense_depth = args.len()==4 && args[3]=="--dense-depth";
+    let points_only = dense_depth || (args.len() == 4 && args[3] == "--points-only");
     if args.len() != 3 && !points_only {
         eprintln!("Usage: ray_sweep_engine INPUT_BLOCK NEW_OUTPUT_DIR [--points-only]");
         std::process::exit(2)
@@ -272,7 +273,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut input = BufReader::with_capacity(8 << 20, File::open(&args[1])?);
     let mut magic = [0; 8];
     input.read_exact(&mut magic)?;
-    if &magic != b"FSWEEP01" {
+    if &magic != if dense_depth {b"FSWEEP02"} else {b"FSWEEP01"} {
         return Err("Wrong interchange version".into());
     }
     let nf = u32r(&mut input)?;
@@ -281,7 +282,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let h = u32r(&mut input)?;
     let grid = u32r(&mut input)?;
     let centre = u32r(&mut input)?;
-    if nf != 8 || nv != 9 || w > 1024 || h > 1024 || w < 4 || h < 4 || grid != 256 || centre >= nv {
+    if (dense_depth && (nf!=2 || w!=1024 || h!=768 || grid!=1024)) ||
+       (!dense_depth && (nf!=8 || grid!=256)) || nv != 9 || w > 1024 || h > 1024 || w < 4 || h < 4 || centre >= nv {
         return Err("Pilot bounds changed".into());
     }
     let mut lens = [0.; 6];
@@ -329,13 +331,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(output(&out.join("inspection.rgb"))?)
     };
     let mut clouds = if points_only {
-        Some(output(&out.join("consensus.bin"))?)
+        Some(output(&out.join(if dense_depth {"depth.bin"} else {"consensus.bin"}))?)
     } else {
         None
     };
     if let Some(file) = clouds.as_mut() {
-        file.write_all(b"FSWPC001")?;
+        file.write_all(if dense_depth {b"FSDEP001"} else {b"FSWPC001"})?;
         file.write_all(&(nf as u32).to_le_bytes())?;
+        if dense_depth {
+            file.write_all(&(grid as u32).to_le_bytes())?;
+            for value in lens {file.write_all(&value.to_le_bytes())?;}
+        }
         for column in rotations[centre] {
             for value in [column.0, column.1, column.2] {
                 file.write_all(&value.to_le_bytes())?;
@@ -396,6 +402,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut multi = 0;
         let mut residuals = Vec::new();
         let mut owners = vec![0u8; n];
+        let mut contributors=vec![0u8;n];
         for i in 0..n {
             methods[0][i] = ranges[centre][i];
             colors[0][i] = view_colors[centre][i];
@@ -421,6 +428,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if values.len() > 1 {
                 multi += 1;
             }
+            contributors[i]=values.len() as u8;
             let m = median(&mut values);
             for d in &values {
                 residuals.push((d / m).ln().abs());
@@ -442,6 +450,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 file.write_all(&reference.to_le_bytes())?;
             }
             file.write_all(&time.to_le_bytes())?;
+            if dense_depth {
+                for distance in &methods[2] {file.write_all(&(*distance as f32).to_le_bytes())?;}
+                file.write_all(&contributors)?;
+                if last_flush.elapsed()>Duration::from_secs(3) {file.flush()?;last_flush=Instant::now();}
+                continue;
+            }
             file.write_all(&(covered[2] as u32).to_le_bytes())?;
             for i in 0..n {
                 let distance = methods[2][i];
@@ -523,7 +537,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("Unexpected trailing interchange data".into());
     }
     let mut report = output(&out.join("metrics.json"))?;
-    write!(report,"{{\"status\":\"completed\",\"points_only\":{},\"frames\":8,\"fps_geometry\":2,\"fps_video\":24,\"video_frames\":{},\"width\":1296,\"height\":324,\"graph_edges\":{},\"frozen_scales\":{:?},\"first_central_reference\":{},\"elapsed_seconds\":{},\"frame_metrics\":[{}]}}\n",points_only,if points_only {0} else {96},edges,scales,reference,started.elapsed().as_secs_f64(),frame_metrics.join(","))?;
+    if dense_depth {
+        writeln!(report,"{{\"status\":\"completed\",\"mode\":\"native-ray-depth\",\"frames\":{},\"grid\":{},\"graph_edges\":{},\"frozen_scales\":{:?},\"first_central_reference\":{},\"elapsed_seconds\":{},\"frame_metrics\":[{}]}}",nf,grid,edges,scales,reference,started.elapsed().as_secs_f64(),frame_metrics.join(","))?;
+    } else {
+        write!(report,"{{\"status\":\"completed\",\"points_only\":{},\"frames\":8,\"fps_geometry\":2,\"fps_video\":24,\"video_frames\":{},\"width\":1296,\"height\":324,\"graph_edges\":{},\"frozen_scales\":{:?},\"first_central_reference\":{},\"elapsed_seconds\":{},\"frame_metrics\":[{}]}}\n",points_only,if points_only {0} else {96},edges,scales,reference,started.elapsed().as_secs_f64(),frame_metrics.join(","))?;
+    }
     report.flush()?;
     // Snapshot after the large buffered writes, before exit removes /proc/self/io.
     if let Ok(counters) = fs::read_to_string("/proc/self/io") {

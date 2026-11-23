@@ -704,3 +704,21 @@ resources, output-hash/geometry checks and2/4/1 kernel restoration in
 docs/audits/2026-11-23-gpu-pilot-retry.md and its metrics/validation JSON evidence.
 This establishes bounded CUDA execution, not completed900s, verified3D accuracy,
 shadow removal or a production resource grant. Nexo restoration evidence ca3fcc7.
+
+## Native archive and GPU benchmark report — 2026-11-23
+
+Owner900s/max-quality/cost/size/local-report requirements support the bounded
+CPU-only FE-003-native-depth-archive. Local decisions:1024native rays, existing
+overlap/edge/median fusion, FP32 fused depth with contributor count, original RGB
+reference and lossless gzip. This changes the stored representation; it does not
+retain all nine neural predictions/normals/textures or establish temporal accuracy.
+Geometry implementation remains Rust CLI; Python adapts NPZ/codecs/reporting.
+Native-grid and byte roundtrip evidence, isolated CPU timing and nominal25fps
+projection are in docs/audits/2026-11-23-native-depth-archive.md and adjacent JSON.
+No new external dependency, GPU run, precision reduction or source modification.
+
+Static browser evidence/manifest/publication receipt:
+docs/audits/2026-11-23-gpu-benchmark-publication.md. Nexo receipt2a5b1c3 reports
+five allowlisted files published under Fútbol; Chromium rendering checks are from
+this project. Neither structural/browser checks nor measured resource feasibility
+constitute owner acceptance of3D accuracy or completion of the requested900s.

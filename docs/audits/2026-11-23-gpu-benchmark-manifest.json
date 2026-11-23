@@ -1,0 +1,42 @@
+{
+  "group": "F\u00fatbol",
+  "title": "Reconstrucci\u00f3n 3D en GPU \u00b7 tiempo y tama\u00f1o",
+  "files": [
+    {
+      "name": "depth-0.jpg",
+      "mime": "image/jpeg",
+      "bytes": 124323,
+      "sha256": "831b83d08753ab739d0b518934070ca234fd9487335e410d4645a9bc7edfdb7c"
+    },
+    {
+      "name": "depth-1.jpg",
+      "mime": "image/jpeg",
+      "bytes": 126863,
+      "sha256": "0c171b05783a4f2fdb94b4697fbc159cfd524aab00ab74f83e77085c00725877"
+    },
+    {
+      "name": "index.html",
+      "mime": "text/html",
+      "bytes": 5704,
+      "sha256": "c35591668fb772c27602a0382f7253ec127662cead06f0d5a096bc2d7ca3d5d8"
+    },
+    {
+      "name": "source-0.jpg",
+      "mime": "image/jpeg",
+      "bytes": 238243,
+      "sha256": "a857a3410e748a1d4f1008e039092b2699f4f3796297bd04981feb10eec5b046"
+    },
+    {
+      "name": "source-1.jpg",
+      "mime": "image/jpeg",
+      "bytes": 229806,
+      "sha256": "1d4d16b72eb3c0786fbde2bf68d78251e2bc07294a4c22066256ea01ce05aae1"
+    }
+  ],
+  "source": "/home/alephbet/home.codex/experimentos/futbol-beelup-auto/native-depth-final-20261123",
+  "pilot_metrics_sha256": "61e792e22fc648edebbd7c49e3c72951a90bdefe440775acbcbcce4aa1134bee",
+  "archive_summary_sha256": "67719a77b8c50eb477f19bf452c38884a91fe354269e695aa35cafbbcce6da84",
+  "restoration_receipt": "Nexo commitca3fcc7,2/4/1 verified; no policy change in this report",
+  "publication": "PENDING Nexo registration, not published by this adapter",
+  "code_sha256": "a07297b4649b1ce226d9b0d0056a8ec1070565026e25fc2711d6ff63ed54c2d2"
+}

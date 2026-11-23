@@ -50,7 +50,16 @@ try {
   await command('Runtime.enable');await command('Page.enable');
   await command('Emulation.setDeviceMetricsOverride',{width:1400,height:1000,deviceScaleFactor:1,mobile:false});
   await command('Page.navigate',{url});
-  if(mode==='video') {
+  if(mode==='report') {
+    await until('document.querySelectorAll("img").length===4 && Array.from(document.images).every(i=>i.complete&&i.naturalWidth===1024)');
+    const evidence=await evaluate('({title:document.title,images:Array.from(document.images).map(i=>({file:i.getAttribute("src"),width:i.naturalWidth,height:i.naturalHeight})),scripts:document.scripts.length,resources:performance.getEntriesByType("resource").map(e=>e.name)})');
+    assert.equal(evidence.scripts,0);assert.equal(exceptions.length,0);
+    assert.ok(evidence.resources.every(resource=>new URL(resource).origin===new URL(url).origin));
+    const screenshot=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});
+    await writeFile(join(scratch,'report.png'),Buffer.from(screenshot.data,'base64'));
+    const result={status:'passed',checks:['four native1024sample images decoded','same-origin resources','no page scripts','no JS exceptions'],...evidence};
+    await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else if(mode==='video') {
     await until('document.querySelectorAll("video").length>=3 && document.querySelector("video").readyState>=2');
     const metadata=await evaluate('Array.from(document.querySelectorAll("video")).map(v=>({src:v.getAttribute("src"),duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message??null}))');
     await evaluate('(()=>{const v=document.querySelector("video");v.muted=true;return v.play().then(()=>true)})()');

@@ -1,0 +1,112 @@
+{
+  "status": "completed",
+  "pilot_source": "/home/alephbet/home.codex/experimentos/futbol-beelup-auto/gpu-moge-37434351-20261122/pilot-run-02",
+  "pilot_metrics_sha256": "61e792e22fc648edebbd7c49e3c72951a90bdefe440775acbcbcce4aa1134bee",
+  "format": "FSDEP001+gzip, native1024square rays,FP32 radial depth,u8 contributor counts; original source RGB referenced",
+  "frames": [
+    {
+      "pts": 900.04,
+      "finite_pixels": 661946,
+      "multi_view_pixels": 564667
+    },
+    {
+      "pts": 1500.0,
+      "finite_pixels": 662087,
+      "multi_view_pixels": 564315
+    }
+  ],
+  "raw_bytes": 10485920,
+  "gzip_bytes": 4577438,
+  "gzip_sha256": "12eceea1c9e5e605ff7c293b117151000f8306fbcd063ac8b183d9e2f3e555e5",
+  "roundtrip": "byte-identical",
+  "fusion_seconds": 1.7547070749860723,
+  "compression_seconds": 0.2532729350205045,
+  "wall_seconds": 5.151088282989804,
+  "peak_adapter_rss_bytes": 419246080,
+  "engine_metrics": {
+    "status": "completed",
+    "mode": "native-ray-depth",
+    "frames": 2,
+    "grid": 1024,
+    "graph_edges": 33,
+    "frozen_scales": [
+      0.9677538163213252,
+      1.0429411826775519,
+      1.0,
+      0.926017068426975,
+      1.0089824605153435,
+      1.0449834384816785,
+      1.0482757602385162,
+      1.039255827347338,
+      0.9775419081292132
+    ],
+    "first_central_reference": 5.968432903289795,
+    "elapsed_seconds": 1.747370844,
+    "frame_metrics": [
+      {
+        "requested_seconds": 900.04,
+        "source_grid_valid": 792323,
+        "covered": [
+          235899,
+          661946,
+          661946
+        ],
+        "multi_contributor_rays": 564667,
+        "consensus_median_abs_log_residual": 0.04314524254252094
+      },
+      {
+        "requested_seconds": 1500,
+        "source_grid_valid": 792323,
+        "covered": [
+          234662,
+          662087,
+          662087
+        ],
+        "multi_contributor_rays": 564315,
+        "consensus_median_abs_log_residual": 0.040185376857301426
+      }
+    ]
+  },
+  "engine_io": "rchar: 113256283\nwchar: 10486634\nsyscr: 29\nsyscw: 3\nread_bytes: 53997568\nwrite_bytes: 10493952\ncancelled_write_bytes: 0\n",
+  "adapter_io": "rchar: 644917559\nwchar: 129030423\nsyscr: 2840\nsyscw: 29\nread_bytes: 195162112\nwrite_bytes: 129060864\ncancelled_write_bytes: 0\n",
+  "engine_sha256": "e6699163d4a42f6a35d580a46318e8f439fe475d6df4d9cadf1dbb0f65772f63",
+  "code_sha256": {
+    "native_depth_archive.py": "4dc9a9bd0ae546c5f2fb3417a38e345a75b401eb690b5e87bbd3e28f035fcbd5",
+    "ray_sweep_engine.rs": "c1f41bc3913a67f8bbd9a32cc989d4f4247911dc0499bb3f95c80bf56d0c93f9"
+  },
+  "lens_sha256": "433816f0f792558fccd4ea2d98a56dac08acf6beec7287ea61344d8f9ac06e1b",
+  "images": [
+    {
+      "name": "depth-0.jpg",
+      "bytes": 124323,
+      "sha256": "831b83d08753ab739d0b518934070ca234fd9487335e410d4645a9bc7edfdb7c",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "source-0.jpg",
+      "bytes": 238243,
+      "sha256": "a857a3410e748a1d4f1008e039092b2699f4f3796297bd04981feb10eec5b046",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "depth-1.jpg",
+      "bytes": 126863,
+      "sha256": "0c171b05783a4f2fdb94b4697fbc159cfd524aab00ab74f83e77085c00725877",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "source-1.jpg",
+      "bytes": 229806,
+      "sha256": "1d4d16b72eb3c0786fbde2bf68d78251e2bc07294a4c22066256ea01ce05aae1",
+      "mime": "image/jpeg"
+    }
+  ],
+  "nominal_15min_25fps": {
+    "frames": 22500,
+    "depth_gzip_GB": 51.4961775,
+    "inference_hours": 16.69749289376341,
+    "fusion_hours": 5.483459609331476,
+    "gzip_hours": 0.7914779219390766
+  },
+  "limits": "Extrapolated from2frames; original video/metadata extra; frozen alignment/temporal3D accuracy/shadows unvalidated; no full campaign."
+}
