@@ -832,3 +832,22 @@ new3D/player representation. Download7071756B, SHAa7cd8f929e1903d78a12a48efecab4
 existing Ultralytics runtime/AGPL-3.0, no package installation. No pretrained
 mask/shadow accuracy on this footage is assumed. A new queued profile/lock/contract
 is required beforeCUDA; no previous receipt or one-attempt allowance is reset.
+
+## Interactive accepted consensus and owner team corrections — 2026-11-23
+
+Authority: owner message in this session: yellow-shirt player belongs to Negro;
+another female player belongs to Negro but is unidentified; ten active players,
+five per team, is the consistency check. The owner reiterates that an MP4 does
+not satisfy the requested interactive3D. FE-007 records this correction; the
+appearance-feedback JSON retains observations independently of unknown tracks.
+Green-to-Negro remains tentative. The rejected TA-001 assignments are not reused.
+
+Implementation evidence, not a new standard: accepted replay cache SHA256
+296829396f76cbbfe23511c2d960f876cc67cae054c8a7eddbf2d7c7826ba686,
+FE-006 protected color-only shadow adapter, existing Rust replay depth/triangle
+rules, pinned Three/Orbit r128. Local design:256-square sampling of the existing
+512-square ray grid, same1.15 range-ratio boundary rejection,100 indexed meshes
+in25 four-frame chunks, current512-square illustrated source texture, one fixed
+scale/reference and independently orbitable client camera. No new inference,
+metric claim, hidden-surface reconstruction or validated team identification.
+Checks and measured limitations: docs/audits/2026-11-23-interactive-consensus.md.

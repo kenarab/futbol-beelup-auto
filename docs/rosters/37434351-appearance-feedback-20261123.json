@@ -4,8 +4,36 @@
   "match_id": "37434351",
   "match_attribution": "inferred from the currently reviewed demo, not repeated explicitly by the owner",
   "source": "owner_message",
+  "active_player_consistency": {
+    "expected_total": 10,
+    "expected_per_team": {"A": 5, "B": 5},
+    "validation_status": "not_evaluated_on_verified_active_player_tracks",
+    "reject": ["duplicate_player", "missing_player", "more_than_five_on_one_team", "unknown_team"],
+    "scope": "active play; do not count sidelines or force warm-up observations into active-player slots"
+  },
   "source_verbatim": "La interpretacion de los jugadores esta mal. En negro hay uno remera verde, creo.",
   "observations": [
+    {
+      "shirt_color": "yellow",
+      "confirmed_team": "B",
+      "team_label": "Negro",
+      "status": "owner_confirmed_team_unlinked_player",
+      "source_verbatim": "El jugador amarillo es negro en ese partido.",
+      "player_id": null,
+      "track_id": null,
+      "source_seconds": null
+    },
+    {
+      "shirt_color": null,
+      "owner_description": "una jugadora que no identifico la remera",
+      "confirmed_team": "B",
+      "team_label": "Negro",
+      "status": "owner_confirmed_team_unidentified_player",
+      "source_verbatim": "Tambien hay una jugadora que no identifico la remera que es negro.",
+      "player_id": null,
+      "track_id": null,
+      "source_seconds": null
+    },
     {
       "shirt_color": "green",
       "possible_team": "B",
@@ -17,6 +45,7 @@
     }
   ],
   "constraints": [
+    "Owner consistency rule: ten active players, five per team. Flag missing/duplicate/unknown observations; never invent identities or force warm-up/sideline people into ten slots.",
     "Do not identify a person or assign all green pixels to this team.",
     "Green shirts are valid foreground; pasture hue alone cannot exclude player pixels.",
     "Existing automatic teams/tracks are unvalidated and must not override owner feedback."

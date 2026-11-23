@@ -211,15 +211,18 @@ fn render(
     (image, triangles, filled)
 }
 pub fn run(input_path: &Path, out: &Path, raised: bool) -> Result<(), Box<dyn std::error::Error>> {
-    run_inner(input_path,out,raised,None)
+    run_inner(input_path,out,raised,None,false)
 }
 pub fn run_shadow(input_path:&Path, shadow:&Path, out:&Path)->Result<(),Box<dyn std::error::Error>> {
-    run_inner(input_path,out,true,Some((shadow,true)))
+    run_inner(input_path,out,true,Some((shadow,true)),false)
 }
 pub fn run_shadow_color(input_path:&Path, shadow:&Path, out:&Path)->Result<(),Box<dyn std::error::Error>> {
-    run_inner(input_path,out,true,Some((shadow,false)))
+    run_inner(input_path,out,true,Some((shadow,false)),false)
 }
-fn run_inner(input_path:&Path,out:&Path,raised:bool,shadow_path:Option<(&Path,bool)>)->Result<(),Box<dyn std::error::Error>> {
+pub fn run_mesh(input_path:&Path,shadow:&Path,out:&Path)->Result<(),Box<dyn std::error::Error>> {
+    run_inner(input_path,out,true,Some((shadow,false)),true)
+}
+fn run_inner(input_path:&Path,out:&Path,raised:bool,shadow_path:Option<(&Path,bool)>,mesh:bool)->Result<(),Box<dyn std::error::Error>> {
     let started = Instant::now();
     let mut input = BufReader::with_capacity(8 << 20, fs::File::open(input_path)?);
     let mut magic = [0; 8];
@@ -308,6 +311,7 @@ fn run_inner(input_path:&Path,out:&Path,raised:bool,shadow_path:Option<(&Path,bo
     let mut guided = output(&out.join("flow.rgb"))?;
     let mut original = output(&out.join("source.rgb"))?;
     let mut shadows=match shadow_path {Some((path,flatten))=>Some(super::shadows::Sequence::open(path,&out.join("accepted-shadow-masks.bin"),flatten)?),None=>None};
+    let mut mesh_export=if mesh {Some(super::replay_mesh::Export::new(out,reference,basis)?)}else{None};
     let mut measurements = Vec::new();
     let mut previous = f64::NEG_INFINITY;
     let mut last_flush = Instant::now();
@@ -372,6 +376,11 @@ fn run_inner(input_path:&Path,out:&Path,raised:bool,shadow_path:Option<(&Path,bo
                 })
                 .collect();
             if let Some(clean)=shadows.as_mut(){clean.apply(pts,&rays,&mut ranges,&mut rgb,reference)?;}
+            if let Some(export)=mesh_export.as_mut(){
+                export.frame(frame,pts,&rays,&ranges,&rgb)?;
+                triangle_count[0]=*export.counts.last().unwrap();
+                continue;
+            }
             let (image, triangles, pixels) = render(
                 &rays,
                 &ranges,
@@ -400,6 +409,7 @@ fn run_inner(input_path:&Path,out:&Path,raised:bool,shadow_path:Option<(&Path,bo
     fixed.flush()?;
     guided.flush()?;
     original.flush()?;
+    if let Some(export)=mesh_export.as_mut(){export.finish()?;}
     if let Some(clean)=shadows.as_mut(){clean.finish(&out.join("shadow-metrics.json"))?;}
     let mut tail = [0; 1];
     if input.read(&mut tail)? != 0 {

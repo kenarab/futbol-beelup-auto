@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-23",
+  "scope": "FE-007 interactive accepted consensus;4s, not full900s",
+  "runtime": "CPU export; existing inferred depths and person masks reused; client WebGL, no new CUDA",
+  "manifest_sha256": "24d83d2e17bf09802fa7aa11dbc74cad9de0b88801383dd17a88ab7667991030",
+  "artifact_root": "/home/alephbet/home.codex/experimentos/futbol-beelup-auto/consensus-mesh-20261123/release-01",
+  "files": 30,
+  "bundle_bytes": 128150613,
+  "mesh_chunks": 25,
+  "frames": 100,
+  "source_pts": [
+    938.003,
+    941.964
+  ],
+  "triangles_range": [
+    79774,
+    80665
+  ],
+  "export_seconds": 3.012028359,
+  "packaging_seconds": 16.602163324016146,
+  "engine_io": "rchar: 295551373\nwchar: 231654238\nsyscr: 257\nsyscw: 45\nread_bytes: 323125248\nwrite_bytes: 231714816\ncancelled_write_bytes: 0\n",
+  "geometry_covariance_eigenvalues": [
+    0.06792118982210937,
+    0.5779392275847992,
+    0.6633250649375617
+  ],
+  "source_geometry_range_changes": 0,
+  "conditional_protected_rgb_changes": 0,
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "65536vertex indexed nonplanar observed-surface mesh",
+      "orbit/pan/zoom independently changes camera",
+      "25/50/75/99 seek advances geometry and sourcePTS",
+      "camera retained across time changes",
+      "one GPU geometry and at most2decoded chunks",
+      "illustrated texture plays with geometry",
+      "wireframe inspection",
+      "no JS exceptions"
+    ],
+    "initial": {
+      "triangles": 80015,
+      "vertices": 65536,
+      "geometryType": "Mesh",
+      "camera": [
+        0.027573127589124367,
+        0.07287372882745669,
+        0.10163238795647866
+      ],
+      "source": 938.003,
+      "renderer": 80015
+    },
+    "samples": [
+      {
+        "frame": 25,
+        "source": 939.013,
+        "triangles": 79774,
+        "camera": [
+          -0.549195776405045,
+          0.41651818056592843,
+          -0.0975745674360291
+        ],
+        "resident": 2,
+        "geometries": 1,
+        "position": 0.4485241770744324
+      },
+      {
+        "frame": 50,
+        "source": 940.004,
+        "triangles": 80251,
+        "camera": [
+          -0.5491957764050451,
+          0.4165181805659285,
+          -0.0975745674360291
+        ],
+        "resident": 2,
+        "geometries": 1,
+        "position": 0.3037843406200409
+      },
+      {
+        "frame": 75,
+        "source": 941.004,
+        "triangles": 79793,
+        "camera": [
+          -0.5491957764050451,
+          0.4165181805659285,
+          -0.0975745674360291
+        ],
+        "resident": 2,
+        "geometries": 1,
+        "position": 0.5258922576904297
+      },
+      {
+        "frame": 99,
+        "source": 941.964,
+        "triangles": 79916,
+        "camera": [
+          -0.5491957764050451,
+          0.4165181805659285,
+          -0.0975745674360291
+        ],
+        "resident": 2,
+        "geometries": 1,
+        "position": 0.40484705567359924
+      }
+    ]
+  },
+  "browser_sha256": "e4bc72b69fff2bff07d9d5ca1d24074f3c894a0a6b8dce3400d8da8c2bfe4a48",
+  "screenshot_sha256": "b6570f7963cb8952537a65a04ca41d1ea45e2b7ab281455c35ab34a63f062eb0",
+  "test_results": {
+    "rust": 25,
+    "python_interchange": 3,
+    "node_syntax": 2,
+    "mp4_full_decode_exit": 0,
+    "mp4_frames": 100,
+    "mp4_duration": 4.0
+  },
+  "first_browser_attempt": "Failed seek on Python SimpleHTTP server without ranges; unchanged bundle passed on manifest-scoped range preview equivalent to portal delivery.",
+  "owner_acceptance": "pending",
+  "limitations": [
+    "Four seconds before reported kickoff; not the requested full900s consensus reconstruction.",
+    "Observed surface mesh with inferred/interpolated depth; no unseen backs or complete bodies.",
+    "Teams/tracks unvalidated; yellow belongs to Negro, another woman belongs to Negro but is unidentified; ten active players/five per side is a consistency rule, not an automatic assignment.",
+    "Protected color-only shadow reduction remains partial; segmentation not manually validated."
+  ],
+  "publication": {
+    "status": "published_delivery_verified_by_Nexo",
+    "url": "https://192.168.1.99:8870/media/futbol-consensus-mesh-20261123/index.html",
+    "group": "F\u00fatbol",
+    "evidence": "Nexo:evidence/futbol-consensus-mesh-publication-20261123.json",
+    "checks": "30HTTPS200/hash/MIME,401anonymous,exactCSP3JS/25bins,206ranges,404unregistered,405POST",
+    "https_browser_playback": "not re-run; local Chromium evidence separate"
+  }
+}

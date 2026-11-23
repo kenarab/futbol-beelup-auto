@@ -41,6 +41,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [FE-001](FE-001-fisheye-correction.md) | Library camera model, corrected viewer image, Lean proofs and metric calibration |
 | [FE-003](FE-003-local-3d-reconstruction.md) | Local 3D reconstruction: MoGe2 over same-center rotations, local self-contained viewer |
 | [TA-001](TA-001-synchronized-team-structure.md) | Synchronized video, top view, orbitable schematic 3D and provisional team-structure descriptors |
+| [FE-007](FE-007-interactive-consensus-illustration.md) | Orbitable observed consensus surfaces with illustrated current-frame appearance; owner team corrections |
 
 ## Review and execution ownership
 

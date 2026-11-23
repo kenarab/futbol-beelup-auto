@@ -8,6 +8,8 @@ use std::{
 };
 #[path = "ray_replay.rs"]
 mod replay;
+#[path = "ray_replay_mesh.rs"]
+mod replay_mesh;
 #[path = "ray_shadows.rs"]
 mod shadows;
 #[path = "ray_hybrid.rs"]
@@ -262,6 +264,9 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if args.len()==5 && args[1]=="--replay-mesh" {
+        return replay::run_mesh(Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]));
+    }
     if args.len()==5 && args[1]=="--replay-shadow-color" {
         return replay::run_shadow_color(Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]));
     }

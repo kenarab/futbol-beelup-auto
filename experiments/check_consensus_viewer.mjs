@@ -32,7 +32,8 @@ const evaluate=async expression=>{
 };
 async function until(expression) {
   for(let n=0;n<80;n++){if(await evaluate(expression))return;await delay(100);}
-  throw Error('Browser condition not reached: '+expression);
+  const detail=mode==='mesh'?await evaluate('({frame:app?.frame,time:app?.video?.currentTime,seeking:app?.video?.seeking,error:app?.error,status:document.getElementById("status")?.textContent})'):null;
+  throw Error('Browser condition not reached: '+expression+' '+JSON.stringify(detail));
 }
 try {
   for(let n=0;n<100&&!logs.includes('DevTools listening on ');n++) {if(chrome.exitCode!==null)throw Error(logs);await delay(100);}
@@ -50,7 +51,42 @@ try {
   await command('Runtime.enable');await command('Page.enable');
   await command('Emulation.setDeviceMetricsOverride',{width:1400,height:1000,deviceScaleFactor:1,mobile:false});
   await command('Page.navigate',{url});
-  if(mode==='tactics') {
+  if(mode==='mesh') {
+    await until('typeof app!=="undefined" && app?.frame===0 && app.video.readyState>=2');
+    await evaluate('app.controls.enableDamping=false');
+    const initial=await evaluate('({triangles:app.mesh.geometry.drawRange.count/3,vertices:app.mesh.geometry.attributes.position.count,geometryType:app.mesh.type,camera:app.camera.position.toArray(),source:app.source,renderer:app.renderer.info.render.triangles})');
+    assert.equal(initial.geometryType,'Mesh');assert.equal(initial.vertices,65536);assert.ok(initial.triangles>10000&&initial.renderer>10000);
+    const rect=await evaluate('(()=>{const r=document.getElementById("stage").getBoundingClientRect();return {x:r.x+r.width*.45,y:r.y+r.height*.5}})()');
+    async function drag(button,dx,dy){
+      await command('Input.dispatchMouseEvent',{type:'mousePressed',...rect,button,buttons:button==='left'?1:2,clickCount:1});
+      await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:rect.x+dx,y:rect.y+dy,button,buttons:button==='left'?1:2});
+      await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:rect.x+dx,y:rect.y+dy,button,buttons:0,clickCount:1});
+    }
+    await drag('left',65,10);const orbit=await evaluate('app.camera.position.toArray()');assert.notDeepEqual(orbit,initial.camera);
+    const target=await evaluate('app.controls.target.toArray()');await drag('right',15,10);assert.notDeepEqual(await evaluate('app.controls.target.toArray()'),target);
+    const distance=await evaluate('app.camera.position.distanceTo(app.controls.target)');
+    await command('Input.dispatchMouseEvent',{type:'mouseWheel',...rect,deltaX:0,deltaY:-100});await delay(100);
+    assert.notEqual(await evaluate('app.camera.position.distanceTo(app.controls.target)'),distance);
+    const retained=await evaluate('app.camera.position.toArray()'),samples=[];
+    for(const frame of [25,50,75,99]){
+      await evaluate(`app.seek(${frame})`);await until(`app.frame===${frame}&&!app.video.seeking`);await delay(80);
+      const s=await evaluate('({frame:app.frame,source:app.source,triangles:app.mesh.geometry.drawRange.count/3,camera:app.camera.position.toArray(),resident:app.cache.size,geometries:app.renderer.info.memory.geometries,position:app.mesh.geometry.attributes.position.array[45000]})');
+      assert.ok(s.camera.every((v,i)=>Math.abs(v-retained[i])<1e-8));assert.ok(s.resident<=2&&s.geometries===1);samples.push(s);
+    }
+    assert.equal(new Set(samples.map(s=>s.source)).size,4);assert.ok(new Set(samples.map(s=>s.position)).size>1);
+    await evaluate('app.seek(0);app.reset()');await until('app.frame===0&&!app.video.seeking');
+    await evaluate('app.video.muted=true;app.video.play()');await delay(1500);
+    assert.ok(await evaluate('app.video.currentTime>.8&&app.frame>15'));await evaluate('app.pause()');
+    await evaluate('app.seek(40);app.reset()');await until('app.frame===40&&!app.video.seeking');await delay(150);
+    let capture=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await writeFile(join(scratch,'mesh.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.getElementById("side").click()');await delay(150);
+    capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,'mesh-side.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.getElementById("wire").click()');assert.ok(await evaluate('app.mesh.material.wireframe&&app.mesh.material.map===null'));await delay(150);
+    capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,'mesh-wire.png'),Buffer.from(capture.data,'base64'));
+    assert.equal(exceptions.length,0);
+    const result={status:'passed',checks:['65536vertex indexed nonplanar observed-surface mesh','orbit/pan/zoom independently changes camera','25/50/75/99 seek advances geometry and sourcePTS','camera retained across time changes','one GPU geometry and at most2decoded chunks','illustrated texture plays with geometry','wireframe inspection','no JS exceptions'],initial,samples};
+    await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else if(mode==='tactics') {
     await until('typeof app!=="undefined" && app?.data?.frames?.length===1800');
     await until('document.querySelector("video").readyState>=2');
     assert.ok(await evaluate('Math.abs(app.video.duration-900)<.129'));
