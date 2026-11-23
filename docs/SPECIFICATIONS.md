@@ -683,3 +683,14 @@ The4.x URL redirected to4.13.0; installed4.14.0 bounded execution is evidence of
 this used interface, not general compatibility. Shadow127/dimmed-background rule
 is external API behavior; manual boxes, ground ROI, thresholds and compositing
 are local candidate decisions. Ground/body/light claims remain unvalidated.
+
+## Owner GPU retry authorization — 2026-11-23
+
+Direct owner statements at00:37ART authorize up to6GB GPU memory and, after
+clarification, temporary host-RAM MemoryHigh2to3.25GiB for the prepared second
+pilot with restoration afterwards. Owner repeats "Intenta usar la gpu". This
+supersedes the previous PENDING authority only; exact code/model/inputs/quality
+and previous failure evidence remain unchanged. Contract and Nexo-owned apply/
+restore constraints: FE-003-gpu-2015-2030; evidence:
+docs/audits/2026-11-23-gpu-pilot-retry.md. This is owner authority, not a resource
+measurement or blanket approval for quota increases/additional retries.
