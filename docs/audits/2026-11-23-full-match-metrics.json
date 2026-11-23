@@ -170,7 +170,33 @@
     "contact_sheet_sha256": "55867126420b2ad6f5fc7bcaf3ebcb917932ce93d1c53f93b06cabae86232239",
     "finding": "Visible figures retained in these samples; no exhaustive temporal/identity/occlusion accuracy claim."
   },
-  "publication": "pending Nexo transport checks; immutable bundle authorized",
+  "publication": {
+    "status": "published",
+    "reported_at": "2026-11-23 02:50 ART",
+    "provider": "Nexo, existing coordinator thread",
+    "commit": "676f7e4",
+    "report_url": "https://192.168.1.99:8870/media/futbol-full-match-20261123/index.html",
+    "movie_url": "https://192.168.1.99:8870/media/futbol-full-match-20261123/match-2015-2030.mp4",
+    "group_index": "https://192.168.1.99:8870/reports",
+    "files": 5,
+    "complete_stream_bytes": 274905979,
+    "complete_stream_sha256": "906358e5bd8db6b2891465177a4cd38b33acc6d87eaf547fb1950f1d3ddb96af",
+    "head_local_seconds": 0.1844,
+    "full_get_local_seconds": 0.53,
+    "checks_reported": [
+      "200 hash MIME all five files",
+      "start middle end ranges206 exact bytes",
+      "invalid416",
+      "anonymous401",
+      "manifest geometry404",
+      "POST405",
+      "TLS CA and hostname",
+      "original CSP",
+      "RAM quotas2/4/1 unchanged"
+    ],
+    "independently_repeated_by_root": false,
+    "human_acceptance": "pending"
+  },
   "browser": {
     "status": "passed",
     "checks": [

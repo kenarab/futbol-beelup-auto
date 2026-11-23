@@ -93,3 +93,17 @@ No unrelated application suite or extra model/reviewer agent was launched.
 
 Publication is still pending the Nexo transport checks at02:46; no raw geometry,
 appearance texture, credentials or model weights are included in the public bundle.
+
+At02:50 Nexo confirmed publication, commit676f7e4:
+https://192.168.1.99:8870/media/futbol-full-match-20261123/index.html
+Direct completeMP4:
+https://192.168.1.99:8870/media/futbol-full-match-20261123/match-2015-2030.mp4
+Grouped under Fútbol at https://192.168.1.99:8870/reports.
+
+Nexo evidence/futbol-full-match-publication-20261123.json reports five200/hash/MIME,
+full274905979B streaming response with matching906358e5…96afSHA, localHEAD0.1844s
+and fullGET0.5300s, exact beginning/middle/end206ranges, invalid416, anonymous401,
+manifest/geometry404,POST405,TLSCA+hostname and originalCSP. Only viewer restart;
+RAM2/4/1 unchanged, no extraGPU. These transport checks are attributed to Nexo,
+not independently rerun by this coordinator. Root's Chrome evidence is separate.
+Frozen bundle remained unchanged. Human visual acceptance remains pending.
