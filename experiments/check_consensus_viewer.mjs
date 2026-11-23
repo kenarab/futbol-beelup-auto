@@ -59,8 +59,8 @@ try {
     await writeFile(join(scratch,'report.png'),Buffer.from(screenshot.data,'base64'));
     const result={status:'passed',checks:['four native1024sample images decoded','same-origin resources','no page scripts','no JS exceptions'],...evidence};
     await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
-  } else if(mode==='video') {
-    await until('document.querySelectorAll("video").length>=3 && document.querySelector("video").readyState>=2');
+  } else if(mode==='video'||mode==='pair') {
+    await until(`document.querySelectorAll("video").length>=${mode==='pair'?2:3} && document.querySelector("video").readyState>=2`);
     const metadata=await evaluate('Array.from(document.querySelectorAll("video")).map(v=>({src:v.getAttribute("src"),duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message??null}))');
     await evaluate('(()=>{const v=document.querySelector("video");v.muted=true;return v.play().then(()=>true)})()');
     await delay(700);

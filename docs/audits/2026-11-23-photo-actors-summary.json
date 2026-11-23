@@ -1,0 +1,370 @@
+{
+  "status": "completed",
+  "engine_seconds": 4.053486696997425,
+  "wall_seconds": 7.604682626988506,
+  "peak_rss_bytes": 544096256,
+  "scene": {
+    "status": "completed",
+    "frames": 75,
+    "vertices": 669,
+    "triangles": 949,
+    "players": 10,
+    "vertices_per_player": [
+      102,
+      80,
+      77,
+      63,
+      36,
+      42,
+      29,
+      54,
+      98,
+      88
+    ],
+    "elapsed_seconds": 4.047630074,
+    "quantization_max_error_m": 0.00015668370910937313,
+    "rejected_warps": 0,
+    "ball_visible_frames": 73,
+    "background": "photograph with orientation/ground-plane image warp, no stored background depth",
+    "ball_height": "Grounded assumption, no measured flight height",
+    "goals_L_W_g_width_height": [
+      27.2868,
+      13.5633,
+      6.8796,
+      2.5,
+      2
+    ],
+    "camera": {
+      "lens": {
+        "model": "OpenCV fisheye: r = f*(theta + k1*theta^3 + k2*theta^5), k3=k4=0",
+        "status": "provisional: fitted to goals, painted marks and lines with approximate owner measures",
+        "image_size": [
+          1024,
+          1024
+        ],
+        "circle_radius": 504.2,
+        "params": {
+          "cx": 514.68859,
+          "cy": 508.16028,
+          "f": 421.8295,
+          "k1": -0.0778,
+          "k2": 0.0
+        },
+        "level_basis_columns": [
+          [
+            0.9648033182038213,
+            -0.19116684063641962,
+            0.18058182694829933
+          ],
+          [
+            0.249603913082161,
+            0.4495448580801314,
+            -0.8576755255618453
+          ],
+          [
+            0.08277948874551463,
+            0.872562123642096,
+            0.48143836223158093
+          ]
+        ],
+        "view_basis_columns": [
+          [
+            0.9648033182038213,
+            -0.2624478107361499,
+            -0.016604331443867564
+          ],
+          [
+            0.249603913082161,
+            0.9338044662275709,
+            -0.25633397244125594
+          ],
+          [
+            0.08277948874551463,
+            0.24316736107718812,
+            0.9664456481094981
+          ]
+        ]
+      },
+      "world_to_source_camera": [
+        [
+          0.9648033182038213,
+          0.18058182694829933,
+          0.19116684063641962
+        ],
+        [
+          0.249603913082161,
+          -0.8576755255618453,
+          -0.4495448580801314
+        ],
+        [
+          0.08277948874551463,
+          0.48143836223158093,
+          -0.872562123642096
+        ]
+      ],
+      "world_position": [
+        13.8001,
+        -0.3446,
+        4.0
+      ]
+    },
+    "background_file": "background.jpg",
+    "actors_file": "actors.bin.gz",
+    "source_pts": [
+      1500.0,
+      1500.04,
+      1500.079,
+      1500.12,
+      1500.16,
+      1500.19,
+      1500.23,
+      1500.27,
+      1500.31,
+      1500.361,
+      1500.39,
+      1500.431,
+      1500.48,
+      1500.52,
+      1500.56,
+      1500.6,
+      1500.8,
+      1500.839,
+      1500.88,
+      1500.92,
+      1500.96,
+      1501.0,
+      1501.04,
+      1501.08,
+      1501.12,
+      1501.16,
+      1501.192,
+      1501.24,
+      1501.28,
+      1501.32,
+      1501.36,
+      1501.4,
+      1501.44,
+      1501.48,
+      1501.52,
+      1501.56,
+      1501.6,
+      1501.641,
+      1501.671,
+      1501.72,
+      1501.77,
+      1501.81,
+      1501.83,
+      1501.87,
+      1501.911,
+      1501.97,
+      1501.99,
+      1502.04,
+      1502.08,
+      1502.12,
+      1502.16,
+      1502.2,
+      1502.231,
+      1502.28,
+      1502.32,
+      1502.36,
+      1502.4,
+      1502.44,
+      1502.48,
+      1502.52,
+      1502.56,
+      1502.6,
+      1502.64,
+      1502.68,
+      1502.72,
+      1502.762,
+      1502.81,
+      1502.85,
+      1502.89,
+      1502.911,
+      1502.95,
+      1503.0,
+      1503.051,
+      1503.071,
+      1503.13
+    ],
+    "fps_presentation": 25,
+    "actor_annotations": [
+      [
+        [
+          155,
+          217,
+          190,
+          277
+        ],
+        [
+          174,
+          268
+        ]
+      ],
+      [
+        [
+          313,
+          248,
+          370,
+          351
+        ],
+        [
+          335,
+          345
+        ]
+      ],
+      [
+        [
+          500,
+          166,
+          540,
+          216
+        ],
+        [
+          515,
+          210
+        ]
+      ],
+      [
+        [
+          548,
+          249,
+          604,
+          339
+        ],
+        [
+          568,
+          329
+        ]
+      ],
+      [
+        [
+          657,
+          220,
+          695,
+          282
+        ],
+        [
+          677,
+          271
+        ]
+      ],
+      [
+        [
+          745,
+          347,
+          806,
+          419
+        ],
+        [
+          766,
+          410
+        ]
+      ],
+      [
+        [
+          811,
+          327,
+          850,
+          382
+        ],
+        [
+          834,
+          369
+        ]
+      ],
+      [
+        [
+          795,
+          403,
+          856,
+          471
+        ],
+        [
+          813,
+          460
+        ]
+      ],
+      [
+        [
+          427,
+          369,
+          492,
+          490
+        ],
+        [
+          447,
+          478
+        ]
+      ],
+      [
+        [
+          491,
+          428,
+          561,
+          542
+        ],
+        [
+          503,
+          529
+        ]
+      ]
+    ],
+    "annotation_author": "agent, provisional; not owner/detector labels",
+    "mask_annotations": "GrabCut rectangles plus two analyst foreground polygons for distant players0and2; not validated automatic segmentation",
+    "motion": "One existing1500s neural shape; sparse DIS correspondences at native RGB frames, no new3D inference",
+    "surface_model": "Upright visible actor plane anchored to calibrated feet, with at most15cm existing neural depth relief; no closed-body reconstruction",
+    "goal_radius_m": 0.035,
+    "ball_radius_m": 0.11,
+    "photo_removal": "Median+inpainting viewing layer; synthesized, originals preserved",
+    "video_camera": "0.35m lateral sine,0.15m backward; target12m along initial view",
+    "projection": "Pannini d1, horizontal136degrees; photographic background reprojected with the same rays",
+    "source_gpu_metrics_sha256": "61e792e22fc648edebbd7c49e3c72951a90bdefe440775acbcbcce4aa1134bee"
+  },
+  "actor_data_raw_bytes": 359235,
+  "actor_data_gzip_bytes": 257598,
+  "preview_bytes": 487588,
+  "total_package_bytes": 947295,
+  "nominal900s_projection_bytes": 223757909,
+  "within500MB_projection": true,
+  "projection_limit": "Only3s; topology/color/motion/bitrate variation and full-duration stability unverified",
+  "source_cadence": {
+    "max_timestamp_step": 0.20000000000004547,
+    "note": "Native0.2s timestamp jump preserved; no claim about missing source images"
+  },
+  "probe": {
+    "width": 720,
+    "height": 540,
+    "duration": "3.170000",
+    "nb_read_frames": "75"
+  },
+  "ball_visible_frames": 73,
+  "engine_sha256": "7ffa96abc242c05415f7807133ebb975d92f38817792cc78a79740d308abd129",
+  "code_sha256": {
+    "photo_actor_pilot.py": "206059dfc342b698a87ff3392f4a9927f7bb1eae4c1194dc6570ff6d807601c7",
+    "ray_hybrid.rs": "a2c1549b04e388f9615d9dba49de98bcb7b0f2c85baf9498ef126086086013f3"
+  },
+  "process_io": "rchar: 368512880\nwchar: 341190637\nsyscr: 10937\nsyscw: 8927\nread_bytes: 8523776\nwrite_bytes: 104779776\ncancelled_write_bytes: 0\n",
+  "files": [
+    {
+      "name": "preview.mp4",
+      "bytes": 487588,
+      "sha256": "84b8f890acd5119317a3a12b302c627709c674a90ff1247e496dc29bb6c39744"
+    },
+    {
+      "name": "background.jpg",
+      "bytes": 196618,
+      "sha256": "025b157d8b2668402af395fd54996ff334337acb5d5594a92fa5bf2b0f915f15"
+    },
+    {
+      "name": "actors.bin.gz",
+      "bytes": 257598,
+      "sha256": "08d9c39e70a3f282e5f65ef8d8e0f8b66547e6621e240b3c325f75e57d3dcb2c"
+    },
+    {
+      "name": "scene.json",
+      "bytes": 5491,
+      "sha256": "6b93074c03e0312e03b6b7a7690aa8211f494ce446d06ba16d83a03098dd74a6"
+    }
+  ]
+}

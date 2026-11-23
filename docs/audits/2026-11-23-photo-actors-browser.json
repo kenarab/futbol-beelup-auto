@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checks": [
+    "H264 browser decode",
+    "real-time playback",
+    "at least30presented frames in1.5s after warmup",
+    "no JS exceptions"
+  ],
+  "metadata": [
+    {
+      "src": "replay.mp4",
+      "duration": 3.17,
+      "width": 720,
+      "height": 540,
+      "error": null
+    },
+    {
+      "src": "original.mp4",
+      "duration": 3.16,
+      "width": 512,
+      "height": 512,
+      "error": null
+    }
+  ],
+  "playback": {
+    "time": 2.202,
+    "frames": 57,
+    "dropped": 6,
+    "paused": false,
+    "error": null,
+    "measurement": {
+      "seconds": 1.5028,
+      "total_frames": 37,
+      "dropped_frames": 0,
+      "presented_frames": 37
+    }
+  }
+}

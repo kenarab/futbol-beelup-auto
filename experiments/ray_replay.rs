@@ -70,17 +70,17 @@ fn blend(a: f64, b: f64, t: f64) -> f64 {
     }
 }
 #[derive(Clone, Copy)]
-struct Vertex {
-    x: f64,
-    y: f64,
-    z: f64,
-    c: [u8; 3],
-    range: f64,
+pub(super) struct Vertex {
+    pub(super) x: f64,
+    pub(super) y: f64,
+    pub(super) z: f64,
+    pub(super) c: [u8; 3],
+    pub(super) range: f64,
 }
 fn edge(a: Vertex, b: Vertex, x: f64, y: f64) -> f64 {
     (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x)
 }
-fn triangle(v: [Vertex; 3], image: &mut [u8], zbuffer: &mut [f64], w: usize, h: usize) -> usize {
+pub(super) fn triangle(v: [Vertex; 3], image: &mut [u8], zbuffer: &mut [f64], w: usize, h: usize) -> usize {
     if v.iter().any(|p| !p.z.is_finite() || p.z <= 0.001) {
         return 0;
     }

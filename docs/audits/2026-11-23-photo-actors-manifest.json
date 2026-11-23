@@ -1,0 +1,39 @@
+{
+  "title": "Fondo fotogr\u00e1fico y actores3D \u00b7 ensayo compacto",
+  "group": "F\u00fatbol",
+  "files": [
+    {
+      "name": "background.jpg",
+      "mime": "image/jpeg",
+      "bytes": 196618,
+      "sha256": "025b157d8b2668402af395fd54996ff334337acb5d5594a92fa5bf2b0f915f15"
+    },
+    {
+      "name": "index.html",
+      "mime": "text/html",
+      "bytes": 4339,
+      "sha256": "4dbb9ca22c42e9b1fff3e81d889b65ea8a8e396beb99a0c58a787861118f789a"
+    },
+    {
+      "name": "masks.jpg",
+      "mime": "image/jpeg",
+      "bytes": 29142,
+      "sha256": "9931a53af0b159e591b4b21fa819319814252d208b35dadf8f2997d3d9a2c96e"
+    },
+    {
+      "name": "original.mp4",
+      "mime": "video/mp4",
+      "bytes": 204859,
+      "sha256": "82b02f8b868522c9e221cd285358385e5d1c06f00358c02da283ba7f66408cc3"
+    },
+    {
+      "name": "replay.mp4",
+      "mime": "video/mp4",
+      "bytes": 487588,
+      "sha256": "84b8f890acd5119317a3a12b302c627709c674a90ff1247e496dc29bb6c39744"
+    }
+  ],
+  "summary_sha256": "e25f8297c15590682602311f07762dbaeb52b5852d0b05565d055f4f0ddb961b",
+  "code_sha256": "38c66c71e6c8cf7fed693d13648a4bd4f2626d5c05fafdf476bd3ed604e8a852",
+  "publication": "PENDING Nexo registration"
+}

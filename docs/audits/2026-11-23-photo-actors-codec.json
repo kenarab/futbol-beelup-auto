@@ -1,0 +1,23 @@
+{
+  "frames": 75,
+  "vertices": 669,
+  "triangles": 949,
+  "vertices_per_actor": [
+    102,
+    80,
+    77,
+    63,
+    36,
+    42,
+    29,
+    54,
+    98,
+    88
+  ],
+  "first_pts": 1500.0,
+  "last_pts": 1503.13,
+  "ball_visible_frames": 73,
+  "bytes": 359235,
+  "gzip_bytes": 257598,
+  "roundtrip": "byte-identical actor stream"
+}

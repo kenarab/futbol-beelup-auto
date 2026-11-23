@@ -722,3 +722,23 @@ docs/audits/2026-11-23-gpu-benchmark-publication.md. Nexo receipt2a5b1c3 reports
 five allowlisted files published under Fútbol; Chromium rendering checks are from
 this project. Neither structural/browser checks nor measured resource feasibility
 constitute owner acceptance of3D accuracy or completion of the requested900s.
+
+## Photograph background,3D actors and500MB target — 2026-11-23
+
+Direct owner correction: keep about1% of the52GB forecast and store background
+photos adjusted to angle,3D only for players/ball/goals. This overrides dense
+background archival as production direction. Contract FE-004-photo-background-
+sparse-actors:500MB derived total target, bounded75frame pilot, visible surfaces,
+quantized temporal data/photo layer and explicit assisted-segmentation limits.
+Upright body surfaces with15cm neural relief, grounded ball, approximate goals,
+RGB332 and camera path are local experimental choices, not source ground truth.
+
+External API source retrieved2026-11-23:
+https://docs.opencv.org/4.13.0/d8/d83/tutorial_py_grabcut.html, rectangle/mask init,
+foreground/background labels and manual corrections.4.x redirected to4.13.0;
+installed4.14.0 exercised locally. GrabCut alone does not imply shadow/identity
+accuracy. Reuses documented DIS flow and existing pinned GPU1500s geometry.
+Codec/projection unit checks, real motion decode and browser/video evidence:
+docs/audits/2026-11-23-photo-actors.md and adjacent JSON. Published static previews
+through Nexo770f64a, not raw geometry.947295B measured package and223757909B
+nominal full-duration forecast are distinct;900s conversion remains pending.
