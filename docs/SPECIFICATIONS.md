@@ -851,3 +851,10 @@ in25 four-frame chunks, current512-square illustrated source texture, one fixed
 scale/reference and independently orbitable client camera. No new inference,
 metric claim, hidden-surface reconstruction or validated team identification.
 Checks and measured limitations: docs/audits/2026-11-23-interactive-consensus.md.
+
+## Standing connected players across900s — 2026-11-23
+
+Owner20:36ART requests joined bodies/limbs, standing contact, no body/shadow floor duplicates, and the complete900s window. FE-008 separates static photographic background, body segmentation/pose and standing visible surfaces; FE-007 mixed-scene geometry is not a complete900s result. Source: current owner turn; authority: explicit project requirement.
+Official Ultralytics pose/model docs retrieved2026-11-23, https://docs.ultralytics.com/tasks/pose and https://docs.ultralytics.com/models/yolov8, support17-keypoint pose task availability, not accuracy on this camera. Official v8.3.0/yolov8n-pose.pt6832633B, SHA c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212; existing AGPL/runtime.
+Liu etal., CVPR2023, What You Can Reconstruct From a Shadow, https://openaccess.thecvf.com/content/CVPR2023/papers/Liu_What_You_Can_Reconstruct_From_a_Shadow_CVPR_2023_paper.pdf supports shadow image-formation constraints with a light/ground model; it does not calibrate these unknown lights.
+Local decisions: observed ankles/contact and vertical connected image-derived silhouettes, separate shadow diagnostic; corrected three-view segmentation+pose at4500instants/5Hz over cached900s appearance, native source index/PTS retained. No generic body replacement, hidden-back observation claim or forced team assignment. New queued single-attempt contract and pinned runtime; resources remain measured, not guaranteed.
