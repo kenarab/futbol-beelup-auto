@@ -807,3 +807,28 @@ kickoff1080s comes from the existing owner roster, not new automatic detection.
 Court dimensions inherit the existing approximate calibration. Geometric teammate
 links with1m opponent clearance/2..12m length and exact5+5coverage gating are local
 heuristics, not learned pass/goal probabilities. No reliable ball/possession claim.
+
+## Return to accepted consensus and illustration — 2026-11-23
+
+Owner14:05–14:07ART rejects replacing the prior illustration/consensus with stick
+players, reiterates shadow removal and reports incorrect player interpretation.
+Owner thinks one green-shirt player is on black; confidence is provisional, no
+identity or universal green-pixel classification implied. FE-006 freezes the
+accepted optical-sweep consensus and fluid-gameplay illustration as the baseline;
+schematic/top-view diagnostics cannot replace that visual deliverable.
+
+Existing source100frames938.003..941.964 and eight consensus keys are reused;
+this is a pre-kickoff corrective regression, not a new full900s result. Original
+camera/style/current-RGB/depth references remain the comparison controls. Only
+explicit ground-shadow changes may affect RGB/range, with protected bodies/ball.
+Prior MOG2 fixture was incomplete and not integrated into the illustration; its
+small protected-pixel check was not proof of whole-match shadow removal.
+
+Official model documentation retrieved2026-11-23:
+https://docs.ultralytics.com/models/yolov8 and official assets release
+https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n-seg.pt.
+The COCO instance-segmentation checkpoint is auxiliary person protection, not a
+new3D/player representation. Download7071756B, SHAa7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c;
+existing Ultralytics runtime/AGPL-3.0, no package installation. No pretrained
+mask/shadow accuracy on this footage is assumed. A new queued profile/lock/contract
+is required beforeCUDA; no previous receipt or one-attempt allowance is reset.
