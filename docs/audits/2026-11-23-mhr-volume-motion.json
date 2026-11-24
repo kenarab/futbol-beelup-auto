@@ -128,8 +128,8 @@
     "standing-fit-05",
     "standing-fit-15"
   ],
-  "manifest_sha256": "e44f55da44816955d0d0e96139c131d57a0a840feeba6ebda2f4f2d39ac00ba5",
-  "report_bytes": 18113832,
+  "manifest_sha256": "51300060f114afe0741579bc354d58a485db0fcf6add8fb426b0795d58c56e15",
+  "report_bytes": 18113836,
   "browser_evidence_sha256": "ba6864c413a57f31f4ca950b08557515e07eb45cf2247c4dca4bc3b662a25896",
   "review": "Existing independent3Dcritic allows critical volume demo only, rejects movement/support reconstruction and900srollout",
   "model_identity": "inherited reviewer exactIDnot externallyverified",
@@ -137,8 +137,9 @@
     "mhr_body_probe.py": "462fe61dc43b4f4e37a338647a91a62ccdba359a94e795cdaaf8e640a00b3048",
     "mhr_motion_probe.py": "390fab14e7bc0b58dcf021dbc4cef1630f31949666cf7450e75ecd80a56d3b05",
     "mhr_probe_page.py": "e5a07f24a77cfb836fe443d83d848258e793bbfd348359e72658a16559ca59d3",
-    "mhr_probe_viewer.js": "c78823db883f3c46fa8bc32c2f338fa5c06e3d9e5490af2bb2de513ec5c0062b",
+    "mhr_probe_viewer.js": "00713e3b90037910f93e3394ead54fea529cd127f0e072a1c3c2a79f626d241a",
     "mhr_probe_viewer.html": "a8299d82c17349595e67a4d24666d242748a004d3eb7d8e6e87ec66244b9443f"
   },
-  "source_hash_scope": "final reproduction code; experimental producer snapshots evolved before atomic integration; not a claim that every earlier fit was produced by the final bytes"
+  "source_hash_scope": "final reproduction code; experimental producer snapshots evolved before atomic integration; not a claim that every earlier fit was produced by the final bytes",
+  "previous_manifest_sha256": "e44f55da44816955d0d0e96139c131d57a0a840feeba6ebda2f4f2d39ac00ba5"
 }

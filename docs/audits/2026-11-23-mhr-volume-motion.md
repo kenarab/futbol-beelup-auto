@@ -76,8 +76,8 @@ Fits fit-run-03,motion-fit-00,motion-fit-15; motion-bake-01; inputs under
 motion-targets-01 and motion-keys-01. Earlier fits/failed ablation retained.
 No weights, media or credentials inGit.
 
-Selected final report report-reviewed-final:18113832B, manifestSHA
-e44f55da44816955d0d0e96139c131d57a0a840feeba6ebda2f4f2d39ac00ba5.
+Selected final report report-loop-final:18113836B, manifestSHA
+51300060f114afe0741579bc354d58a485db0fcf6add8fb426b0795d58c56e15.
 Binary MHRFIT01 carries worldXYZ/RGB/triangles. Three MHRANM01chunks each carry
 25same-topology positions and modeled times; every file<8MiB. Estimated stored
 geometry arrays~17.7MB excluding browser/renderer/framebuffers, not a hard quota.
@@ -97,10 +97,16 @@ imports. AST checks passed all5new/changed Python adapters. node --check passed
 mhr_probe_viewer.js, standing_viewer.js and check_consensus_viewer.mjs.
 Rust30tests passed (FE-008 geometry/core and private target export).
 
-Final Chromium evidence home.codex/tmp/mhr-volume-20261123/chrome-reviewed-final:
+Final Chromium evidence home.codex/tmp/mhr-volume-20261123/chrome-loop-final:
 18439vertices/36874triangles drawn, camera orbit, profile and unlit RGB toggle,
 75frame seek/play, end-of-motion encuadre and camera persistence, noJSexceptions.
 Warning/caption and actual surface independently reviewed; functionality passes,
 posture/support/contour acceptance fails. Manifest-only metadata later adds
 source keys/units/client-memory estimate without changing any rendered resource.
 Nexo handles authenticated publication; local Chrome is not HTTPSplayback proof.
+
+Final viewer regression22:47ART: clamp to2.96 prevented the3sloop from ever
+wrapping at normal refresh intervals. Keep the final frame through2.999999s;
+playback wraps at3s. Chromium starts at2.96 and verifies it returns to(.3,1)s
+after600ms. Geometry, source frames and independent quality verdict unchanged.
+Earlier curated manifest e44f55…ba5 is preserved as superseded, not modified.
