@@ -43,6 +43,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [TA-001](TA-001-synchronized-team-structure.md) | Synchronized video, top view, orbitable schematic 3D and provisional team-structure descriptors |
 | [FE-007](FE-007-interactive-consensus-illustration.md) | Orbitable observed consensus surfaces with illustrated current-frame appearance; owner team corrections |
 | [FE-008](FE-008-standing-connected-full-window.md) | Connected standing illustrated people and separate clean ground over the complete900s |
+| [FE-009](FE-009-articulated-body-volume-pilot.md) | Bounded articulated anatomical volume/motion pilot; posture and contour acceptance failed |
 
 ## Review and execution ownership
 

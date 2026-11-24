@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-23",
+  "scope": "CPU three-key anatomical volume diagnostic; posture/support acceptance failed; not900s",
+  "source_gpu_observations_sha256": "c701265f12b97493c632927c558ae9f5888582b36ca05d6e7659dffda912fa43",
+  "frames": [
+    {
+      "folder": "fit-run-03",
+      "metrics_sha256": "7d87b5b09f295afc14038d95da6a7bde969aac7dedae56e9435410468012797f",
+      "fit_sha256": "0836a89a3f1676fdd9b1df5fe982ad2faa15ba2ac77554b4b8be1f689a755d9c",
+      "mesh_sha256": "993539eb96a1411a76fee03c0b7f9016d320d68475f2ba7abfeb6e10d693b693",
+      "measured": {
+        "source_pts": 1350.095,
+        "target_id": 1,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.028685862198472023,
+        "model_silhouette_iou": 0.7322142286171063,
+        "floor_shift_m": 0.0330378769338131,
+        "wall_seconds": 10.535083308001049,
+        "peak_rss_bytes": 778055680,
+        "cuda_initialized": false
+      }
+    },
+    {
+      "folder": "motion-fit-00",
+      "metrics_sha256": "6468036548da9ee1b9f17abbd80803a1458ddcf1fb80f390f7e58bfc1956d2b1",
+      "fit_sha256": "a5e0f9c6dab504ddc8afe309e3479ce8caa63081882547753a05ac5c0719450c",
+      "mesh_sha256": "daa18e8d004ac3b623e28fb6af1b72bf151949a8b67793417cab85685ad01dd3",
+      "measured": {
+        "source_pts": 1349.145,
+        "target_id": 7,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.024175386875867844,
+        "model_silhouette_iou": 0.7434426229508196,
+        "floor_shift_m": 0.017469017058610918,
+        "wall_seconds": 3.6382686130236834,
+        "peak_rss_bytes": 803938304,
+        "cuda_initialized": false
+      }
+    },
+    {
+      "folder": "motion-fit-15",
+      "metrics_sha256": "7a1c5d9fb78d64b27fc9382b0b90e742891fb3b3bea5821a8363f41e4e56a0de",
+      "fit_sha256": "728c5707c0c42404f7cccc03ddf091034b70edc135516a6c55df1126d53abacc",
+      "mesh_sha256": "7e8688eef96cfb3922f1aa599c5ceebf95afbec2234ea87e2595cb3aa7e24abd",
+      "measured": {
+        "source_pts": 1352.095,
+        "target_id": 24,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.036329638212919235,
+        "model_silhouette_iou": 0.7592307692307693,
+        "floor_shift_m": 0.022578438967466356,
+        "wall_seconds": 3.552656166953966,
+        "peak_rss_bytes": 804298752,
+        "cuda_initialized": false
+      }
+    },
+    {
+      "folder": "standing-fit-00",
+      "metrics_sha256": "1bf8af2bdae690c57cb2c9040d9790b319bb23f015cbbab2aa2d6b7bf2515dc1",
+      "fit_sha256": "650c260e4b33e5f86e464626a3c941c111c5e62c4b86c7da9b55f2481308459c",
+      "mesh_sha256": "8068ba15bbe72ad8fa1ede1106fea4e2b76c7b6d9535d889cb54582639a997a8",
+      "measured": {
+        "source_pts": 1349.145,
+        "target_id": 7,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.03184320777654648,
+        "model_silhouette_iou": 0.6653605015673981,
+        "floor_shift_m": 0.02533026620745659,
+        "wall_seconds": 3.9601319690118544,
+        "peak_rss_bytes": 804462592,
+        "cuda_initialized": false
+      }
+    },
+    {
+      "folder": "standing-fit-05",
+      "metrics_sha256": "c4336602ed7298dc92c0369a771a7b180b1fb1db42fd2ac2a613a8cace9b8527",
+      "fit_sha256": "0d025d0a76739424416b86b4d15e42d1e95a6e1e9a4741b08012e1c6c11cb00b",
+      "mesh_sha256": "c89151cc13534101c118c665362aef6811c11c2788c3991f119ececcb7f5182e",
+      "measured": {
+        "source_pts": 1350.095,
+        "target_id": 7,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.028545869514346123,
+        "model_silhouette_iou": 0.7336283185840708,
+        "floor_shift_m": 0.03148872241377831,
+        "wall_seconds": 3.832832425017841,
+        "peak_rss_bytes": 803930112,
+        "cuda_initialized": false
+      }
+    },
+    {
+      "folder": "standing-fit-15",
+      "metrics_sha256": "022fee2a3976100ec53fa5f03a45aab215e01fccafc0adf992d826efaf2975d7",
+      "fit_sha256": "8bb42acbc21b9eab76e62a872f4b595dc8f3f1a6be07d6aa9e1ed148105a4310",
+      "mesh_sha256": "c7b803074dda5494ae930799042773f683ec470ff0188620341d3a7256a23c03",
+      "measured": {
+        "source_pts": 1352.095,
+        "target_id": 24,
+        "visible_joint_count": 12,
+        "hard_joint_limits": true,
+        "joint_limit_violations": 0,
+        "joint_rms_fraction": 0.047146376222372055,
+        "model_silhouette_iou": 0.7219020172910663,
+        "floor_shift_m": 0.03473851665854454,
+        "wall_seconds": 4.020532721013296,
+        "peak_rss_bytes": 804757504,
+        "cuda_initialized": false
+      }
+    }
+  ],
+  "selected": [
+    "motion-fit-00",
+    "fit-run-03",
+    "motion-fit-15"
+  ],
+  "negative_ablation": [
+    "standing-fit-00",
+    "standing-fit-05",
+    "standing-fit-15"
+  ],
+  "manifest_sha256": "e44f55da44816955d0d0e96139c131d57a0a840feeba6ebda2f4f2d39ac00ba5",
+  "report_bytes": 18113832,
+  "browser_evidence_sha256": "ba6864c413a57f31f4ca950b08557515e07eb45cf2247c4dca4bc3b662a25896",
+  "review": "Existing independent3Dcritic allows critical volume demo only, rejects movement/support reconstruction and900srollout",
+  "model_identity": "inherited reviewer exactIDnot externallyverified",
+  "reproduction_source_sha256": {
+    "mhr_body_probe.py": "462fe61dc43b4f4e37a338647a91a62ccdba359a94e795cdaaf8e640a00b3048",
+    "mhr_motion_probe.py": "390fab14e7bc0b58dcf021dbc4cef1630f31949666cf7450e75ecd80a56d3b05",
+    "mhr_probe_page.py": "e5a07f24a77cfb836fe443d83d848258e793bbfd348359e72658a16559ca59d3",
+    "mhr_probe_viewer.js": "c78823db883f3c46fa8bc32c2f338fa5c06e3d9e5490af2bb2de513ec5c0062b",
+    "mhr_probe_viewer.html": "a8299d82c17349595e67a4d24666d242748a004d3eb7d8e6e87ec66244b9443f"
+  },
+  "source_hash_scope": "final reproduction code; experimental producer snapshots evolved before atomic integration; not a claim that every earlier fit was produced by the final bytes"
+}
