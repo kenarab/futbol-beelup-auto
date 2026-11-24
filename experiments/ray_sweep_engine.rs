@@ -18,6 +18,8 @@ mod hybrid;
 mod match_video;
 #[path = "ray_tactics.rs"]
 mod tactics;
+#[path = "ray_standing.rs"]
+mod standing;
 #[derive(Clone, Copy, Debug)]
 struct V(f64, f64, f64);
 impl V {
@@ -264,6 +266,12 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if args.len()==4 && args[1]=="--standing" {
+        return standing::run(Path::new(&args[2]),Path::new(&args[3]),false);
+    }
+    if args.len()==4 && args[1]=="--standing-probe" {
+        return standing::run(Path::new(&args[2]),Path::new(&args[3]),true);
+    }
     if args.len()==5 && args[1]=="--replay-mesh" {
         return replay::run_mesh(Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]));
     }

@@ -86,6 +86,22 @@ try {
     assert.equal(exceptions.length,0);
     const result={status:'passed',checks:['65536vertex indexed nonplanar observed-surface mesh','orbit/pan/zoom independently changes camera','25/50/75/99 seek advances geometry and sourcePTS','camera retained across time changes','one GPU geometry and at most2decoded chunks','illustrated texture plays with geometry','wireframe inspection','no JS exceptions'],initial,samples};
     await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else if(mode==='standing') {
+    await until('typeof app!=="undefined"&&app?.frame===1050&&app?.video.readyState>=2&&!!app?.background');
+    await evaluate('app.controls.enableDamping=false');const samples=[];
+    for(const t of [210,450,780,899]){
+      await evaluate(`app.seek(${t})`);await until(`app.frame===${Math.min(4499,Math.floor(t*5))}&&!app.video.seeking`);await delay(200);
+      const sample=await evaluate('({time:app.video.currentTime,source:app.source,frame:app.frame,people:app.people.length,triangles:app.renderer.info.render.triangles,cache:app.cache.size,error:app.error,floorIsVideo:app.background.material.map instanceof THREE.VideoTexture,types:app.meshes.filter(m=>m.visible).map(m=>m.type)})');
+      assert.equal(sample.error,null);assert.equal(sample.floorIsVideo,false);assert.ok(sample.cache<=2);assert.ok(sample.types.every(t=>t==='Mesh'));samples.push(sample);
+      const capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,`standing-${t}.png`),Buffer.from(capture.data,'base64'));
+    }
+    await evaluate('app.seek(210);app.reset("side")');await until('app.frame===1050&&!app.video.seeking');await delay(200);
+    let capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,'standing-side.png'),Buffer.from(capture.data,'base64'));
+    const pose=await evaluate('app.camera.position.toArray()');
+    await evaluate('app.seek(120)');await until('app.frame===600&&!app.video.seeking');assert.deepEqual(await evaluate('app.camera.position.toArray()'),pose);
+    await evaluate('app.video.muted=true;app.video.play()');await delay(1500);assert.ok(await evaluate('app.video.currentTime>120.5&&app.frame>602'));await evaluate('app.pause()');
+    assert.equal(exceptions.length,0);const result={status:'functional_checks_passed_visual_quality_requires_review',checks:['900s movie/4500geometry samples','seek210/450/780/899','observed silhouette Mesh primitives','floor material uses staticphoto, not current RGB','at most2chunks','camera retained after seek','playback advances geometry','no JS exceptions'],samples};
+    await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   } else if(mode==='tactics') {
     await until('typeof app!=="undefined" && app?.data?.frames?.length===1800');
     await until('document.querySelector("video").readyState>=2');

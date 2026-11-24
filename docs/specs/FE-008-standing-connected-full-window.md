@@ -1,6 +1,7 @@
 # FE-008 — Connected standing illustrated players over the complete window
 
-Date2026-11-23. Status: ready for bounded implementation; human acceptance pending.
+Date2026-11-23. Status: complete temporal diagnostic; anatomical/visual acceptance
+failed. The900s view is not an accepted reconstructed match.
 
 ## Owner request and previous failure
 
@@ -112,3 +113,22 @@ Enforce one-to-one pose↔mask matching and flag/split multiple confident torso
 seeds within a mask. Preserve photographic background without toon processing.
 Review real captures and source overlays before any new publication. Complete
 900s temporal processing does not prove ten accurate people in every sample.
+
+## Final diagnostic review22:35ART
+
+V2completed4500samples/54000model calls in956.3996sworker, with938MiB sampled
+processVRAM and1.8379GiBsampledRSS. Nexo restored2/4/1kernel limits and preserved
+the receipt; no new CUDA remains active. Rust geometry took31.9337s. Full viewer
+is424382542bytes, including both original reference and exact5Hz keyframe
+appearance. Public geometry uses30chunks plus one static-background binary,
+each<8MiB; at most two geometry chunks resident. Shadow/light calibration,
+metric anatomy and10stableplayers remain unvalidated.
+
+Reviewer rejects anatomical quality:3..17surfaces,889/3600post-reported-kickoff
+samples with exactly10,5308track fragments. These counts measure detections,
+not accuracy or player identities. Functional checks passed900s seeking and
+playback, camera independence and static nonvideo floor. Reviewer inspected
+210/450/780/899s and side captures; missing/deformed bodies persist. Publish
+only the explicitly labeled diagnostic, preserving the full window instead of
+misrepresenting a short clip. FE-009 separately explores a real anatomical rig.
+No acceptance follows from four-connected masks or6cm extrusion.
