@@ -20,6 +20,9 @@ def run(contract_file,contract_hash,lock_file,preflight=False):
     if sha(contract_file)!=contract_hash:raise ValueError('Contract changed')
     c=json.loads(contract_file.read_text());versions=check_lock(json.loads(lock_file.read_text()))
     if (c['start'],c['end'],c['samples'],c['hz'],c['source_frames'],c['max_runs'])!=(900,1800,4500,5,22488,1):raise ValueError('Window contract changed')
+    if not 3<=len(c['views'])<=9 or any(len(v)!=2 or not all(isinstance(x,(float,int))for x in v)for v in c['views']):raise ValueError('Bounded view contract')
+    if len(c['view_rotations'])!=len(c['views']):raise ValueError('Missing reviewed view matrices')
+    if c['imgsz']!=1280:raise ValueError('Reviewed quality resolution changed')
     approved=Path.home()/'home.codex/experimentos/futbol-beelup-auto';out=Path(c['output'])
     if out.exists() or out.resolve()==approved.resolve() or not out.resolve().is_relative_to(approved.resolve()):raise ValueError('New experiment output required')
     if not 0<c['allocator_mib']<c['vram_mib']<=6144 or c['ram_bytes']>4*1024**3:raise ValueError('Resource scope')
@@ -56,8 +59,10 @@ def run(contract_file,contract_hash,lock_file,preflight=False):
         if len(timeline)!=22488 or any(r['index']!=i for i,r in enumerate(timeline)):raise ValueError('Source timeline length/order')
         lens=json.loads(Path(c['lens']['file']).read_text());rays,_=view_rays(1024,768,80.)
         views=[]
-        for yaw in (-40,0,40):
-            r=rotation(lens['view_basis_columns'],yaw,0);mx,my,_=remap_maps(lens,r,rays);views.append((yaw,r,mx,my))
+        for (yaw,pitch),matrix in zip(c['views'],c['view_rotations']):
+            r=np.asarray(matrix,dtype=float)
+            if r.shape!=(3,3)or not np.allclose(r.T@r,np.eye(3),atol=1e-6)or np.linalg.det(r)<.999:raise ValueError('Invalid reviewed rotation')
+            mx,my,_=remap_maps(lens,r,rays);views.append((yaw,r,mx,my))
         cmd=['ffmpeg','-nostdin','-v','error','-threads','2','-i',c['video']['file'],'-an','-sn','-dn',
              '-vf',"select='gte(n,ceil(selected_n*22488/4500))'",'-frames:v','4500','-fps_mode','passthrough','-pix_fmt','bgr24','-f','rawvideo','pipe:1']
         logroot=Path(os.environ['TMPDIR'])/'football-standing-20261123';logroot.mkdir(exist_ok=True)
@@ -68,7 +73,7 @@ def run(contract_file,contract_hash,lock_file,preflight=False):
             head=json.dumps(metadata).encode()
             with (out/'observations.bin.gz').open('xb',buffering=4<<20) as rawtarget:
                 with gzip.GzipFile(filename='',fileobj=rawtarget,mode='wb',compresslevel=3,mtime=0) as target:
-                    target.write(b'UPRAW001'+struct.pack('<5I',4500,3,64,128,len(head))+head);last_flush=time.monotonic()
+                    target.write(b'UPRAW001'+struct.pack('<5I',4500,len(views),64,128,len(head))+head);last_flush=time.monotonic()
                     empty=np.zeros((128,64),np.uint8).tobytes();del empty
                     for index in range(4500):
                         if time.monotonic()-started>c['wall_seconds']-15:raise TimeoutError('Bounded wall budget')
@@ -80,7 +85,7 @@ def run(contract_file,contract_hash,lock_file,preflight=False):
                             corrected=cv2.remap(image,mx,my,cv2.INTER_LINEAR)
                             for kind,model in enumerate(models):
                                 begin=time.monotonic()
-                                prediction=model.predict(corrected,device=0,imgsz=960,half=True,classes=[0],conf=.12,iou=.7,max_det=30,
+                                prediction=model.predict(corrected,device=0,imgsz=c['imgsz'],half=True,classes=[0],conf=.12,iou=.7,max_det=30,
                                                          retina_masks=True,verbose=False,save=False)[0]
                                 torch.cuda.synchronize();metrics['inference_seconds']+=time.monotonic()-begin
                                 boxes=prediction.boxes.data.cpu().numpy()

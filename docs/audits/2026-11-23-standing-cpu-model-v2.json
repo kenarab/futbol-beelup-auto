@@ -1,0 +1,58 @@
+{
+  "status": "cpu_one_frame_complete",
+  "presentation": 450,
+  "fixture": "decoded JPEG at450s, diagnostic rather than bit-identical source RGB",
+  "views": [
+    {
+      "view": [
+        0,
+        -40
+      ],
+      "segmentation": 0,
+      "pose": 0
+    },
+    {
+      "view": [
+        -60,
+        -22
+      ],
+      "segmentation": 0,
+      "pose": 0
+    },
+    {
+      "view": [
+        60,
+        -22
+      ],
+      "segmentation": 12,
+      "pose": 3
+    },
+    {
+      "view": [
+        0,
+        0
+      ],
+      "segmentation": 5,
+      "pose": 2
+    },
+    {
+      "view": [
+        -40,
+        25
+      ],
+      "segmentation": 7,
+      "pose": 3
+    },
+    {
+      "view": [
+        40,
+        25
+      ],
+      "segmentation": 9,
+      "pose": 5
+    }
+  ],
+  "seconds": 6.235053600976244,
+  "rss_peak_bytes": 1244135424,
+  "cuda_initialized": false
+}

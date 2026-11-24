@@ -84,3 +84,31 @@ Local decision: begin with ground/standing contact from observed ankles and
 silhouette, retain shadows as separate diagnostics. Do not fit arbitrary light
 origins or claim recovered limb depth from a single uncalibrated shadow. A
 multi-light consistency fit may refine support later if residuals justify it.
+
+## Independent review and corrective continuation21:06ART
+
+Owner explicitly requested a reconstruction/scanning critic. The independent
+read-only reviewer rejected v1: raw sample2250 has1segmentation+9poses; camera
+framing cuts distant heads; only262/4500samples have10figures. Source25fps RGB
+combined with held5Hz masks can ghost. Connectivity alone is not human anatomy;
+the6cm extrusion remains2.5D, not recovered body volume. Do not publish v1 as a
+satisfactory reconstruction or silently reuse its quality claim.
+
+V2 changes: six views [(0,-40),(-60,-22),(60,-22),(0,0),(-40,+25),(40,+25)]
+chosen by CPU sampling of body support/head/torso across the calibrated court.
+Positive pitch looks farther; old informal names had the sign reversed.
+Retain source-partial bodies as partial. Use small officialYOLOv8s-seg and
+YOLOv8s-pose instead of nano, both tasks/weights/hashes explicit, resolution1280.
+All six matrices are leveled to world up, preserving forward direction. The
+CPUproblem-frame probe uses these exact matrices and reports raw observations,
+not unique players or validated anatomy. New profile/oneattempt,
+same3600s/4096MiB/2.25GiBdeclaredRAM/temporaryHigh3.25/restoration, not a v1reset.
+RAM estimate includes v1measured1.815GiB plus larger weights and view maps.
+
+Texture is encoded from the identical4500sample indices at5fps. Hold UV/mask
+with its own image; interpolate only surface positions. This removes that
+particular time mismatch but does not establish correct anatomy or25Hz pose.
+Enforce one-to-one pose↔mask matching and flag/split multiple confident torso
+seeds within a mask. Preserve photographic background without toon processing.
+Review real captures and source overlays before any new publication. Complete
+900s temporal processing does not prove ten accurate people in every sample.

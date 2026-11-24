@@ -1,0 +1,35 @@
+{
+  "schema": "futbol-gpu-runtime/1",
+  "modules": {
+    "torch": {
+      "version": "2.11.0+cu128",
+      "sha256": "0387d8b811b289287479c8bfdf4e1dac3a71b246f938d82da1331cf2dc8bf001"
+    },
+    "torchvision": {
+      "version": "0.26.0+cu128",
+      "sha256": "600bded9685ed2210e4b6420925a3f9b18973de196aea11da9a2a0619226b3bf"
+    },
+    "numpy": {
+      "version": "2.5.2",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    "cv2": {
+      "version": "4.14.0",
+      "sha256": "69192904dead3ada37c8b305ee850ac7474924730881a9d5e0b2390944eb5aae"
+    },
+    "ultralytics": {
+      "version": "8.4.159",
+      "sha256": "9719c11d19cdaa9b872ac9147f01c536c094016cfba93dffb69ffeca1682e136"
+    }
+  },
+  "source_packages": {
+    "ultralytics": "0d02b61899b0cabf74d6b6e803976c9bd9d5a4b3bd5526850432b42380d8dede"
+  },
+  "project_files": {
+    "gpu_standing_people.py": "281392cdd158a41e2a115b35ae599a3265a9564f4e0fda7b58f877f95d1c6737",
+    "run_gpu_standing_people.sh": "6528358601acc21353e99788f6a4ebadcd96be9eb04462faca426fd6b513d47f",
+    "gpu_football_full.py": "9e8342194f628113fb634a6b07efefad768ea22bf48c95d6eb5bbfb9b9388af2",
+    "gpu_scene3d_worker.py": "787cd1ee04b7da60266903d0ed5a9368145665973f37bee553106be1b1244453",
+    "scene3d_probe.py": "0d14656607ed292a36aa521424d5879c6fcb45294ebc92239e15bddd60c67093"
+  }
+}
