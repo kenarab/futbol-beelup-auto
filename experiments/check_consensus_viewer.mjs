@@ -100,6 +100,20 @@ try {
     await delay(200);capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,'mhr-volume.png'),Buffer.from(capture.data,'base64'));
     assert.equal(exceptions.length,0);const result={status:'functional_checks_passed_visual_quality_requires_review',checks:['indexed anatomical mesh18439vertices/36874triangles','orbit changes camera','profile and volume material inspectable','RGB unlit experimental material','75frames motion seek/play if supplied','camera retained across pose changes','no JS exceptions'],initial,motion_frames:motion};
     await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+  } else if(mode==='continuity'||mode==='continuity-baseline') {
+    const upgraded=mode==='continuity';
+    await until('typeof app!=="undefined"&&app?.frame===30&&app?.video.readyState>=2&&!!app?.background'+(upgraded?'&&!!app?.ball':''));
+    await evaluate('app.controls.enableDamping=false');const samples=[];
+    for(const t of[0,6,7.4,9.6,11.6]){
+      await evaluate(`app.seek(${t})`);await until(`app.frame===${Math.floor(t*5)}&&!app.video.seeking`);await delay(180);
+      const sample=await evaluate('({time:app.video.currentTime,source:app.source,people:app.people.length,inferred:app.people.filter(p=>p.flags&64).length,ball:!!app.ball?.visible,error:app.error,flow:app.people.filter(p=>p.endNodes).length,floorVideo:app.background.material.map instanceof THREE.VideoTexture})');samples.push(sample);assert.equal(sample.error,null);assert.equal(sample.floorVideo,false);assert.equal(sample.flow,upgraded?sample.people:0);if(t===6&&upgraded)assert.equal(sample.ball,true);if(t===0||t===9.6||t===11.6)assert.equal(sample.ball,false);
+      const capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,`continuity-${t}.png`),Buffer.from(capture.data,'base64'));
+    }
+    await evaluate('app.seek(6);app.reset("side")');await until('app.frame===30&&!app.video.seeking');await delay(150);let capture=await command('Page.captureScreenshot',{format:'png'});await writeFile(join(scratch,'continuity-side.png'),Buffer.from(capture.data,'base64'));
+    const camera=await evaluate('app.camera.position.toArray()');await evaluate('app.seek(7)');await until('app.frame===35&&!app.video.seeking');assert.deepEqual(await evaluate('app.camera.position.toArray()'),camera);
+    const deform=await evaluate('app.people.some(p=>{if(!p.endNodes)return false;const delta=p.endNodes.map((v,k)=>v.map((x,j)=>x-p.nodes[k][j]));return delta.some(v=>v.some((x,j)=>Math.abs(x-delta[0][j])>.002));})');assert.equal(deform,upgraded);
+    await evaluate('app.video.muted=true;app.video.play()');await delay(1200);assert.ok(await evaluate('app.video.currentTime>7.6&&app.frame>37'));await evaluate('app.pause()');assert.equal(exceptions.length,0);
+    const result={status:'functional_pass_visual_review_required',mode,checks:upgraded?['12s/60pairedsourceframes','UPMESH02flowdeformation','ball visible at verified seed, absent at boot-drift timestamp','static photo floor','camera independent of pose/seek','nonrigid node displacement','playback advances','no JS exceptions']:['12s paired baseline RGB','original UPMESH01 surfaces, no added flow','no added ball marker','static photo floor','camera independent of seek','playback advances','no JS exceptions'],samples};await writeFile(join(scratch,'browser-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   } else if(mode==='standing') {
     await until('typeof app!=="undefined"&&app?.frame===1050&&app?.video.readyState>=2&&!!app?.background');
     await evaluate('app.controls.enableDamping=false');const samples=[];

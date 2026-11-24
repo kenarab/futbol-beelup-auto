@@ -1,0 +1,396 @@
+{
+  "date": "2026-11-24",
+  "status": "critical_partial_comparison_only",
+  "full900s_accepted": false,
+  "feet": {
+    "status": "completed",
+    "comparisons": [
+      {
+        "presentation": 450.0,
+        "source_pts": 1350.095,
+        "id_before": 4,
+        "id_after": 4,
+        "raw_predicted_shoe_pixels": 451,
+        "before_shoe_pixels": 405,
+        "after_shoe_pixels": 451,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 450.0,
+        "source_pts": 1350.095,
+        "id_before": 2,
+        "id_after": 2,
+        "raw_predicted_shoe_pixels": 297,
+        "before_shoe_pixels": 236,
+        "after_shoe_pixels": 297,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 450.0,
+        "source_pts": 1350.095,
+        "id_before": 8,
+        "id_after": 8,
+        "raw_predicted_shoe_pixels": 179,
+        "before_shoe_pixels": 176,
+        "after_shoe_pixels": 179,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 450.0,
+        "source_pts": 1350.095,
+        "id_before": 5,
+        "id_after": 5,
+        "raw_predicted_shoe_pixels": 0,
+        "before_shoe_pixels": 0,
+        "after_shoe_pixels": 0,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 450.0,
+        "source_pts": 1350.095,
+        "id_before": 7,
+        "id_after": 7,
+        "raw_predicted_shoe_pixels": 283,
+        "before_shoe_pixels": 242,
+        "after_shoe_pixels": 283,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 18,
+        "id_after": 18,
+        "raw_predicted_shoe_pixels": 356,
+        "before_shoe_pixels": 315,
+        "after_shoe_pixels": 356,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 16,
+        "id_after": 16,
+        "raw_predicted_shoe_pixels": 392,
+        "before_shoe_pixels": 343,
+        "after_shoe_pixels": 392,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 15,
+        "id_after": 15,
+        "raw_predicted_shoe_pixels": 311,
+        "before_shoe_pixels": 272,
+        "after_shoe_pixels": 311,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 20,
+        "id_after": 20,
+        "raw_predicted_shoe_pixels": 331,
+        "before_shoe_pixels": 301,
+        "after_shoe_pixels": 331,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 21,
+        "id_after": 21,
+        "raw_predicted_shoe_pixels": 367,
+        "before_shoe_pixels": 333,
+        "after_shoe_pixels": 367,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 11,
+        "id_after": 11,
+        "raw_predicted_shoe_pixels": 357,
+        "before_shoe_pixels": 311,
+        "after_shoe_pixels": 357,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 7,
+        "id_after": 7,
+        "raw_predicted_shoe_pixels": 256,
+        "before_shoe_pixels": 230,
+        "after_shoe_pixels": 256,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 14,
+        "id_after": 14,
+        "raw_predicted_shoe_pixels": 349,
+        "before_shoe_pixels": 291,
+        "after_shoe_pixels": 349,
+        "not_human_ground_truth": true
+      },
+      {
+        "presentation": 780.0160085378868,
+        "source_pts": 1680.118,
+        "id_before": 19,
+        "id_after": 19,
+        "raw_predicted_shoe_pixels": 433,
+        "before_shoe_pixels": 385,
+        "after_shoe_pixels": 433,
+        "not_human_ground_truth": true
+      }
+    ],
+    "limitation": "retention around model ankles does not validate shoe pixels or distinguish every cast shadow"
+  },
+  "association": {
+    "frames": 60,
+    "track_fragments": 82,
+    "proposed_bridged_observations": 54,
+    "flow_validation_required": true,
+    "elapsed_seconds": 0.005277508
+  },
+  "deformation": {
+    "frames": 60,
+    "rejected_unconfirmed_gap_surfaces": 17,
+    "moving_rgb_floor": false
+  },
+  "flow": {
+    "status": "completed",
+    "device": "cpu",
+    "frames": 60,
+    "flow_scale": 512,
+    "forward_backward_threshold_pixels": 0.8,
+    "valid_fraction_mean": 0.9584386503773161,
+    "wall_seconds": 9.737403361010365,
+    "opencv_version": "4.14.0",
+    "peak_rss_bytes": 506540032
+  },
+  "flow_parent_process_io": "rchar: 34740430\nwchar: 16169333\nsyscr: 1539\nsyscw: 482\nread_bytes: 122880\nwrite_bytes: 442368\ncancelled_write_bytes: 0\n",
+  "ball_publication": {
+    "candidate_frames": 24,
+    "public_source_checked_frames": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "source_presentation": [
+      450,
+      451.4
+    ],
+    "rejected_drift_frames": [
+      48,
+      50
+    ],
+    "reason": "independent reviewer found tracked centers on leg/boot; do not publish unverified candidates",
+    "status": "limited source-checked marker, not automatic full-clip tracking"
+  },
+  "ball_error": "initial24 known_frames count was candidate count, not validated observations; reviewer found boot drift at453.6/454.0s",
+  "assets": [
+    {
+      "name": "OrbitControls.js",
+      "bytes": 26375,
+      "sha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+      "mime": "text/javascript"
+    },
+    {
+      "name": "appearance-keyframes.mp4",
+      "bytes": 2564065,
+      "sha256": "6e9d91b35442a38f9922d2071025618b98c964da1738da68406f34571364e42e",
+      "mime": "video/mp4"
+    },
+    {
+      "name": "background.bin",
+      "bytes": 80276,
+      "sha256": "d33f6120252dc1aa6f639ff53d48bd190ba667f72c0c2f041e4423e6b3b15a81",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "background.jpg",
+      "bytes": 66850,
+      "sha256": "cf8d39db1abbce3c638c2f516ef046bc55452aad7d79ca76e9b325e484a040ac",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "ball.bin",
+      "bytes": 2652,
+      "sha256": "497ec2a542ae80f24c650057bfcdbc0f3c748a5ea835e266de3dda8f9c1f3399",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "baseline.html",
+      "bytes": 4252,
+      "sha256": "98867d77845c13639fb5bd228434e0533eb21d5ba2f70e46297533d474b4422a",
+      "mime": "text/html"
+    },
+    {
+      "name": "before.bin",
+      "bytes": 999084,
+      "sha256": "b8fcbacbc7bd51495039bf6737f1389263d3fac947a9b6c13e91d54494f69592",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "feet-450.jpg",
+      "bytes": 130421,
+      "sha256": "ddeb05c8aa01d2c2ec4b48e88a9ef4fa4d37df8d00da30278c4b9da89dbf7f2b",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "feet-780.jpg",
+      "bytes": 242277,
+      "sha256": "66bb3be31ee47fa7ef4b00794335348ee232cdb44080f23609cf8921cdf99483",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "index.html",
+      "bytes": 4237,
+      "sha256": "f996632f96b272ddac8653f25cae791a0d9aaf9a3625502dc46d7629d48d47b5",
+      "mime": "text/html"
+    },
+    {
+      "name": "people-000.bin",
+      "bytes": 1379744,
+      "sha256": "0b74d744ae8d754962143d96ab851ba2e0954286417c7e5ff2f4219b969b9523",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "mime": "text/javascript"
+    },
+    {
+      "name": "viewer-base.js",
+      "bytes": 15550,
+      "sha256": "34430c4bcaf26368fbae0c6abe118db498bc977f8db1d4213de2595b3cb85dd8",
+      "mime": "text/javascript"
+    },
+    {
+      "name": "viewer.js",
+      "bytes": 15554,
+      "sha256": "5c3a6472227ae38ad33986fa0e1086bd3686c361463f1c675b5c00bb7c8c9e48",
+      "mime": "text/javascript"
+    }
+  ],
+  "manifest_sha256": "32b3d8cb9431f457af0d149ea8c13c3c3c1f75fe4d2841d4fa7b32349bdbf11c",
+  "manifest_bytes": 6134782,
+  "reproduction_source_sha256": {
+    "ray_standing.rs": "c5b47ced59f77dd48c848b3445d11f7682da9468b90355754c1c0c9872756fb6",
+    "ray_continuity.rs": "793121d7312cbf5defbe185e2c32420cf65137dd72eb1c569903c3b75f96bcba",
+    "ray_sweep_engine.rs": "258a25dd5ee8b930881ce4d55f057707994cf2fb8f36002d10f28ca85ae630c1",
+    "standing_flow_adapter.py": "5de633556d3a30350ac43a7baaa130a2b09780ef3c0fb906453bf0d2df45b1a8",
+    "standing_ball_pilot.py": "1bc0ad73b5f1254d34e1d30faf2b92d85b46d0f58ea85546a90360fde653ad16",
+    "standing_continuity_page.py": "e97a4a06cb732b40d65500337581a376bb66c163c81e83b4f74cb0497f99872f",
+    "standing_continuity_viewer.html": "f996632f96b272ddac8653f25cae791a0d9aaf9a3625502dc46d7629d48d47b5",
+    "standing_viewer.js": "907e074f55aab33a7109cc10a9a84b1136a29a015b4b4df6d59abffd5cd8fab0",
+    "check_standing_feet.py": "2ea7e1562b246716bcaf6cfe48c57c88ba3eece5055e2d99ae3aadd9771ac5cc",
+    "check_consensus_viewer.mjs": "d13f804a1ff7e3f93ef2c750332b6a2a0690a0a38203022dbffbc2695541a2cb"
+  },
+  "evidence_files": {
+    "pilot-associated-final/anchors.bin": {
+      "sha256": "ebbc6fab7b72837a221ee2698648bb0e6e61b6ec0f6f90246ffb9a2590927581",
+      "bytes": 7512
+    },
+    "pilot-flow-final/flow.bin": {
+      "sha256": "22dd0f8dcc0f8c5521c2b7940c7653e6a5b0829d19d2d4e6d77648f0066223f8",
+      "bytes": 440692
+    },
+    "ball-pilot-01/ball-uv.bin": {
+      "sha256": "037224dddbb5f866ca47093459c9e7faa77048b628e39882a6e5ffca8e2cf9ea",
+      "bytes": 1932
+    },
+    "ball-pilot-01/ball-verified-uv.bin": {
+      "sha256": "14f3845f7f98526b4ee242f3c898cdc419c983aa4b8a3a7cc72ed097041ddd49",
+      "bytes": 1932
+    },
+    "ball-pilot-01/ball-verified.bin": {
+      "sha256": "497ec2a542ae80f24c650057bfcdbc0f3c748a5ea835e266de3dda8f9c1f3399",
+      "bytes": 2652
+    }
+  },
+  "browser": {
+    "status": "functional_pass_visual_review_required",
+    "mode": "continuity",
+    "checks": [
+      "12s/60pairedsourceframes",
+      "UPMESH02flowdeformation",
+      "ball visible at verified seed, absent at boot-drift timestamp",
+      "static photo floor",
+      "camera independent of pose/seek",
+      "nonrigid node displacement",
+      "playback advances",
+      "no JS exceptions"
+    ],
+    "samples": [
+      {
+        "time": 0,
+        "source": 1344.145,
+        "people": 10,
+        "inferred": 0,
+        "ball": false,
+        "error": null,
+        "flow": 10,
+        "floorVideo": false
+      },
+      {
+        "time": 6,
+        "source": 1350.095,
+        "people": 8,
+        "inferred": 2,
+        "ball": true,
+        "error": null,
+        "flow": 8,
+        "floorVideo": false
+      },
+      {
+        "time": 7.4,
+        "source": 1351.496,
+        "people": 10,
+        "inferred": 0,
+        "ball": true,
+        "error": null,
+        "flow": 10,
+        "floorVideo": false
+      },
+      {
+        "time": 9.6,
+        "source": 1353.706,
+        "people": 12,
+        "inferred": 3,
+        "ball": false,
+        "error": null,
+        "flow": 12,
+        "floorVideo": false
+      },
+      {
+        "time": 11.6,
+        "source": 1355.706,
+        "people": 11,
+        "inferred": 0,
+        "ball": false,
+        "error": null,
+        "flow": 11,
+        "floorVideo": false
+      }
+    ]
+  },
+  "reviewer": "existing independent reconstruction/scanning critic, exact inherited modelID unverified; permits partial comparison only after blockers corrected",
+  "no_new_cuda": true,
+  "origin_fetch": {
+    "date": "2026-11-24",
+    "time_approx_ART": "00:01",
+    "exit": 0,
+    "integration": false
+  },
+  "quota_tool_available": false
+}

@@ -266,6 +266,9 @@ fn output(path: &Path) -> io::Result<BufWriter<File>> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
+    if args.len()==4&&args[1]=="--continuity"{return standing::continuity::run(Path::new(&args[2]),Path::new(&args[3]));}
+    if args.len()==6&&args[1]=="--continuity-flow"{return standing::continuity::flow(Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]),Path::new(&args[5]));}
+    if args.len()==5&&args[1]=="--ball-proxy"{return standing::continuity::ball(Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]));}
     if args.len()==4 && args[1]=="--standing" {
         return standing::run(Path::new(&args[2]),Path::new(&args[3]),false);
     }

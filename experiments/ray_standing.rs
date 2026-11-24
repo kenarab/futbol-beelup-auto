@@ -3,6 +3,7 @@ use super::{V,Mat,mv,mt,project,output,f64r,u32r};
 use super::hybrid::{mat,ground};
 use std::{collections::VecDeque,fs,io::{self,Read,Write,BufReader},path::Path,time::Instant};
 const W:usize=64;const H:usize=128;
+#[path="ray_continuity.rs"]pub mod continuity;
 fn f32r(r:&mut impl Read)->io::Result<f64>{let mut b=[0;4];r.read_exact(&mut b)?;Ok(f32::from_le_bytes(b)as f64)}
 fn wf(w:&mut impl Write,x:f64)->io::Result<()>{w.write_all(&(x as f32).to_le_bytes())}
 #[derive(Clone)]struct Raw{view:usize,kind:usize,score:f64,b:[f64;4],kp:[[f64;3];17],mask:Vec<u8>}
@@ -30,13 +31,14 @@ fn connected(mut mask:Vec<u8>,kp:&[[f64;3];17],b:[f64;4])->(Vec<u8>,usize,u32){
     for chain in [[5,7,9],[6,8,10],[11,13,15],[12,14,16]]{if chain.iter().all(|&j|kp[j][2]>0.35){visible+=1;}}
     // The observed ankle line excludes a connected cast-shadow tail below feet.
     let ankles:Vec<_>=[15,16].into_iter().filter(|&j|kp[j][2]>0.35).map(|j|local(kp[j],b)).collect();
-    if !ankles.is_empty(){let bottom=ankles.iter().map(|p|p.1).fold(0.,f64::max)+4.;
+    let shoe=|x:f64,y:f64|ankles.iter().any(|a|((x-a.0)/10.).powi(2)+((y-a.1)/8.).powi(2)<=1.);
+    if !ankles.is_empty(){let bottom=ankles.iter().map(|p|p.1).fold(0.,f64::max)+8.;
         for y in 0..H{for x in 0..W{if y as f64>bottom{mask[y*W+x]=0;}}}
         if kp[11][2]>0.35&&kp[12][2]>0.35{
             let hip=(local(kp[11],b).1+local(kp[12],b).1)/2.;
             let bones:Vec<_>=[[11,13],[13,15],[12,14],[14,16]].into_iter().filter(|p|kp[p[0]][2]>0.35&&kp[p[1]][2]>0.35).map(|p|(local(kp[p[0]],b),local(kp[p[1]],b))).collect();
             if bones.len()==4{for y in 0..H{if y as f64<=hip+5.{continue;}for x in 0..W{
-                if bones.iter().all(|&(a,b)|segment_distance((x as f64+0.5,y as f64+0.5),a,b)>9.){mask[y*W+x]=0;}
+                if !shoe(x as f64+0.5,y as f64+0.5)&&bones.iter().all(|&(a,b)|segment_distance((x as f64+0.5,y as f64+0.5),a,b)>9.){mask[y*W+x]=0;}
             }}}
         }
     }
@@ -83,13 +85,17 @@ fn observed_parts(raw:&[Raw])->(Vec<(Raw,Option<usize>,bool)>,usize,usize){
         for ((j,_),mask)in seeds.into_iter().zip(parts){if used.contains(&j){continue;}let pose=&raw[j];let mut part=obs.clone();part.mask=mask;
             // A single pose's box must not collect another torso outside its observed extent.
             let pad=(pose.b[3]-pose.b[1])*0.05;
-            for k in 0..W*H{let x=obs.b[0]+((k%W)as f64+0.5)/W as f64*(obs.b[2]-obs.b[0]);let y=obs.b[1]+((k/W)as f64+0.5)/H as f64*(obs.b[3]-obs.b[1]);if x<pose.b[0]-pad||x>pose.b[2]+pad||y<pose.b[1]-pad||y>pose.b[3]+pad{part.mask[k]=0;}}
+            for k in 0..W*H{let x=obs.b[0]+((k%W)as f64+0.5)/W as f64*(obs.b[2]-obs.b[0]);let y=obs.b[1]+((k/W)as f64+0.5)/H as f64*(obs.b[3]-obs.b[1]);if x<pose.b[0]-pad||x>pose.b[2]+pad||y<pose.b[1]-pad||y>pose.b[3]+pad*2.{part.mask[k]=0;}}
             used.push(j);result.push((part,Some(j),ambiguous));
         }
     }
     let unmatched=raw.iter().enumerate().filter(|(j,p)|p.kind==1&&!used.contains(j)).count();(result,multi,unmatched)
 }
 struct Calibration{lens:[f64;6],c:V,pose:Mat,views:Vec<Mat>,l:f64,w:f64}
+fn calibration(config:&Path)->Result<Calibration,Box<dyn std::error::Error>>{
+    let mut cfg=BufReader::new(fs::File::open(config)?);let mut magic=[0;8];cfg.read_exact(&mut magic)?;let dynamic=&magic==b"USTAND02";if !dynamic&&&magic!=b"USTAND01"{return Err("Standing config".into());}
+    let mut lens=[0.;6];for v in &mut lens{*v=f64r(&mut cfg)?;}let c=V(f64r(&mut cfg)?,f64r(&mut cfg)?,f64r(&mut cfg)?);let pose=mat(&mut cfg)?;let n=if dynamic{u32r(&mut cfg)?}else{3};if n<3||n>9{return Err("View count".into());}let mut views=Vec::new();for _ in 0..n{views.push(mat(&mut cfg)?);}Ok(Calibration{lens,c,pose,views,l:f64r(&mut cfg)?,w:f64r(&mut cfg)?})
+}
 impl Calibration{
     fn source_ray(&self,view:usize,u:f64,v:f64)->V{let f=512./40f64.to_radians().tan();mv(self.views[view],V((u-512.)/f,(v-384.)/f,1.).unit())}
     fn source_uv(&self,view:usize,u:f64,v:f64)->(f64,f64){project(self.source_ray(view,u,v),self.lens)}
@@ -151,7 +157,7 @@ pub fn run(config:&Path,out:&Path,probe:bool)->Result<(),Box<dyn std::error::Err
     let mut views=Vec::new();for _ in 0..nviews{views.push(mat(&mut cfg)?);}let l=f64r(&mut cfg)?;let width=f64r(&mut cfg)?;let cal=Calibration{lens,c,pose,views,l,w:width};
     let mut input=BufReader::with_capacity(8<<20,io::stdin().lock());input.read_exact(&mut magic)?;
     let nf=u32r(&mut input)?;
-    if &magic!=b"UPRAW001"||if probe{nf<1||nf>16}else{nf!=4500}||u32r(&mut input)?!=nviews||u32r(&mut input)?!=64||u32r(&mut input)?!=128{return Err("Standing raw header".into());}
+    if &magic!=b"UPRAW001"||if probe{nf<1||nf>75}else{nf!=4500}||u32r(&mut input)?!=nviews||u32r(&mut input)?!=64||u32r(&mut input)?!=128{return Err("Standing raw header".into());}
     let head=u32r(&mut input)?;if head>65536{return Err("Raw metadata size".into());}let mut skip=vec![0;head];input.read_exact(&mut skip)?;
     fs::create_dir(out)?;background(&cal,out)?;let mut chunk=None;let mut previous=Vec::<Body>::new();let mut next_id=1u32;let mut last_pts=899.;let mut rows=Vec::new();let mut track_count=0;let mut count_min=usize::MAX;let mut count_max=0;let mut full_four=0;let mut no_ankles=0;
     let mut fit_sequence=if probe{let mut w=output(&out.join("fit-sequence.bin"))?;w.write_all(b"MHRTSEQ1")?;w.write_all(&(nf as u32).to_le_bytes())?;for v in [cal.c.0,cal.c.1,cal.c.2]{w.write_all(&v.to_le_bytes())?;}Some(w)}else{None};
@@ -205,6 +211,7 @@ pub fn run(config:&Path,out:&Path,probe:bool)->Result<(),Box<dyn std::error::Err
     let mut log=output(&out.join("engine-io.txt"))?;log.write_all(fs::read_to_string("/proc/self/io")?.as_bytes())?;log.flush()?;Ok(())
 }
 #[cfg(test)]mod tests{use super::*;
+    #[test]fn observed_toes_below_ankle_are_not_clipped(){let mut m=vec![0;W*H];for y in 20..107{for x in 27..36{m[y*W+x]=1;}}for y in 104..108{for x in 30..41{m[y*W+x]=1;}}let mut kp=[[0.;3];17];kp[15]=[32.,100.,0.9];kp[16]=[33.,100.,0.9];let (clean,_,_)=connected(m,&kp,[0.,0.,64.,128.]);assert_eq!(clean[106*W+38],1);assert_eq!(clean[120*W+32],0);}
     #[test]fn two_torsos_partition_observed_pixels_exclusively(){let mut m=vec![0;W*H];for y in 20..80{for x in 10..54{m[y*W+x]=1;}}let parts=partition(&m,&[(1,40*W+18),(2,40*W+46)]);assert!(parts.iter().all(|p|p.iter().any(|&v|v>0)));for i in 0..W*H{assert_eq!(parts.iter().map(|p|p[i]as usize).sum::<usize>(),m[i]as usize);}}
     #[test]fn repeated_segmentation_cannot_reuse_one_pose(){let mask=vec![1;W*H];let seg=Raw{view:0,kind:0,score:0.9,b:[0.,0.,64.,128.],kp:[[0.;3];17],mask};let mut pose=seg.clone();pose.kind=1;for j in [5,6,11,12]{pose.kp[j]=[32.,64.,0.9];}let raw=vec![seg.clone(),seg,pose];let (parts,_,_)=observed_parts(&raw);assert_eq!(parts.iter().filter(|(_,p,_)|p.is_some()).count(),1);}
     #[test]fn isolated_noise_is_not_a_disconnected_limb(){let mut m=vec![0;W*H];for y in 20..110{for x in 28..36{m[y*W+x]=1;}}m[0]=1;let (clean,_,_)=connected(m,&[[0.;3];17],[0.,0.,64.,128.]);assert_eq!(components(&clean).len(),1);assert_eq!(clean[0],0);}

@@ -44,6 +44,7 @@ The initial Astra review and coordinator dispositions are recorded in
 | [FE-007](FE-007-interactive-consensus-illustration.md) | Orbitable observed consensus surfaces with illustrated current-frame appearance; owner team corrections |
 | [FE-008](FE-008-standing-connected-full-window.md) | Connected standing illustrated people and separate clean ground over the complete900s |
 | [FE-009](FE-009-articulated-body-volume-pilot.md) | Bounded articulated anatomical volume/motion pilot; posture and contour acceptance failed |
+| [FE-010](FE-010-feet-temporal-continuity-ball.md) | Preserve feet and test motion-checked silhouette continuity with a source-checked ball marker; partial12scomparison |
 
 ## Review and execution ownership
 
