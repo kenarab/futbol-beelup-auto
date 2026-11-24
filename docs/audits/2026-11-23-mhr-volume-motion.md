@@ -110,3 +110,15 @@ wrapping at normal refresh intervals. Keep the final frame through2.999999s;
 playback wraps at3s. Chromium starts at2.96 and verifies it returns to(.3,1)s
 after600ms. Geometry, source frames and independent quality verdict unchanged.
 Earlier curated manifest e44f55…ba5 is preserved as superseded, not modified.
+
+## Authenticated local publication
+
+Nexo reports verified publication of the full diagnostic and selected pilot:
+https://192.168.1.99:8870/media/futbol-standing-reviewed-20261123/index.html
+and https://192.168.1.99:8870/media/futbol-mhr-body-pilot-20261123/index.html .
+Publication6d3dd0d, MHRloop replacement2b344d0; same groups under Fútbol/reports.
+Standing manifest2f24df…b36a and final MHR51300060…6e15 matched curated copies.
+Nexo checked HTTPS/hash/MIME/authentication/CSP/ranges; this session did not
+repeat those transport checks or claim HTTPSvisual acceptance. Previous MHR
+copy preserved. No further inference or quota changes. Neither publication
+changes the failed posture/anatomy verdict or completes900s articulated bodies.
