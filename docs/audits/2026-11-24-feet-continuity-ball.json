@@ -392,5 +392,17 @@
     "exit": 0,
     "integration": false
   },
-  "quota_tool_available": false
+  "quota_tool_available": false,
+  "publication": {
+    "status": "not_published_auto_review_rejected",
+    "coordinator": "Nexo",
+    "read_only_files_verified": 14,
+    "bytes": 6134782,
+    "attempts": 2,
+    "scope": "same immutable reviewed package to authenticated F\u00fatbol portal",
+    "reason": "Assistant-relayed permission quotes not accepted as trusted direct user evidence",
+    "required_next_step": "direct user authorization in Nexo or its recognized approvalUI",
+    "catalog_or_service_changed": false,
+    "alternative_path_attempted": false
+  }
 }

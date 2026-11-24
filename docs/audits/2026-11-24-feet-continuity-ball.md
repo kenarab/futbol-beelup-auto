@@ -112,3 +112,15 @@ ball and overstrong identity text, not as satisfactory continuity/feet/anatomy.
 9.6s still shows fragments/deformation; no900s rollout. The role now explicitly
 requires feet, persistence and ball checks, not just pipeline completion.
 Exact inherited reviewer modelID is unverified; no Fable/Astra identity claim.
+
+## Publication blocked by automatic approval review
+
+Nexo verified14files/6134782B read-only. At00:43ART automatic review rejected
+publication to the existing authenticated Fútbol portal because trusted direct
+user authorization for this package was not available in its session. Owner
+quotes from the coordinator history were supplied for a reviewed retry;00:45ART
+the same action was rejected again because assistant-relayed quotes are not
+accepted as trusted user evidence. No files copied, catalog changed or service
+restarted. No alternate publishing path or further retry. Direct authorization
+in Nexo or its recognized approvalUI is required. Frozen bundle and all local
+results remain available; previous portal reports remain unchanged.
