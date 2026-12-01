@@ -877,3 +877,14 @@ Independent rendered-result review permits a critical volume demonstration only,
 Authority: owner's23:48/23:49ART feedback: vanishing/rigid players, feet missing, ball invisible; temporal averaging suggested and explicit demand for reviewer to catch these errors. FE-010 treats those as joint scene checks, not a change to the900s goal. Independent critic continues the previously owner-requested task, no new reviewer/model launch.
 Implementation evidence: original ankle+4row/tube/pose-box pruning, one-frame-only tracking and missing ball renderer; existing worker's44696class0candidates are not verified balls. Local decisions: observed shoe-region retention, bounded short-gap memory with ambiguity/overlap rejection, three-sample position average, bidirectional OpenCVflow and matching RGB/mask samples. Installed OpenCV4.14.0API supplies flow, not an external accuracy standard. No new weights/CUDA/runtime installation.
 Ball source-checked fixture450..451.4s uses two seed points and local image candidates; only eight contrast-reviewed frames may be published. Independent review found drift onto a boot in453.6/454s; preserved candidate metrics are corrected in interpretation, not treated as validated observations. Ground-plane display marker does not estimate height. Audit docs/audits/2026-11-24-feet-continuity-ball.{md,json} records source/output/code hashes, CPUmeasurements and functional checks separately from failed full-scene acceptance. Reviewer permits critical partial comparison only, not complete feet/identity/anatomy/900s rollout.
+
+## Match 38441618 preservation and teams — 2026-12-01
+
+- **Owner request, 2026-12-01:** archive player 38441618 ("el partido de ayer",
+  new venue EL POLI / Cancha 7 - F5) and record the owner's ⚫/⚪ teams; shirts
+  were not necessarily light versus dark. Spec docs/specs/archive-38441618.md,
+  roster docs/rosters/38441618.json, audit docs/audits/2026-12-01-match-38441618.md.
+- Implementation evidence: cli.original_urls/playlist_url/probe and
+  catalog.parse_page_metadata/FIELDS at 32cab6b via the task-local worker
+  reused from archive-37966912. Source is 1920x1080, a different camera format
+  from Cancha 3; prior lens/pose calibrations are not carried over.

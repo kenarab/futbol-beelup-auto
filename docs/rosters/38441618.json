@@ -1,0 +1,131 @@
+{
+  "schema": "futbol-beelup-roster/1",
+  "match": {
+    "beelup_id": "38441618",
+    "date": "2026-11-30",
+    "date_source": "publisher_metadata",
+    "date_corroboration": "Page title and inicio_video agree: Lunes 30/11 a las 19:00; invitation says Lunes 30/11, 19hs",
+    "venue": "EL POLI / Cancha 7 - F5",
+    "recording": {
+      "available": true,
+      "source": "local_archive"
+    }
+  },
+  "source_message": {
+    "received": "2026-12-01",
+    "owner_note": "https://beelup.com/player.php?id=38441618 Podes bajar el video del partido de ayer? Cambiamos de cancha. Ahi te paso los jugadores, ahi armo los equipos. No jugamos con camisetas claras y oscuras necesariamente:",
+    "verbatim": "FUCHIBOL ⚽😏 Nueva sede!\n🗓️ Lunes 30/11, 19hs\n📍 El Poli de Núñez \n💸 Cancha: $110k\n\nLlevar remeras ⚪ y ⚫\n\n 1. Ale 🕷️\n 2. Lian 🌀\n 3. Fel\n 4. Sabri (Fel)\n 5. Paz (de la Impact)\n 6. Naranjo\n 7. larrrla\n 8. Marto\n 9. Nico 🐼\n10. JB",
+    "teams_verbatim": "⚫\n\n 1. Ale 🕷️\n 2. Lian 🌀\n 6. Naranjo\n 7. larrrla\n10. JB\n\n⚪\n\n 3. Fel\n 4. Sabri (Fel)\n 5. Paz (de la Impact)\n 8. Marto\n 9. Nico 🐼"
+  },
+  "roster_status": "teams_supplied",
+  "teams": [
+    {
+      "id": "A",
+      "shirt": "black",
+      "label": "Negro"
+    },
+    {
+      "id": "B",
+      "shirt": "white",
+      "label": "Blanco"
+    }
+  ],
+  "players": [
+    {
+      "id": "ale",
+      "alias": "Ale",
+      "team": "A",
+      "list_position": 1,
+      "marker": "🕷️",
+      "team_list_position": 1
+    },
+    {
+      "id": "lian",
+      "alias": "Lian",
+      "team": "A",
+      "list_position": 2,
+      "marker": "🌀",
+      "team_list_position": 2
+    },
+    {
+      "id": "fel",
+      "alias": "Fel",
+      "team": "B",
+      "list_position": 3,
+      "team_list_position": 1
+    },
+    {
+      "id": "sabri",
+      "alias": "Sabri",
+      "team": "B",
+      "list_position": 4,
+      "owner_annotation": "(Fel)",
+      "team_list_position": 2
+    },
+    {
+      "id": "paz",
+      "alias": "Paz",
+      "team": "B",
+      "list_position": 5,
+      "owner_annotation": "(de la Impact)",
+      "team_list_position": 3
+    },
+    {
+      "id": "naranjo",
+      "alias": "Naranjo",
+      "team": "A",
+      "list_position": 6,
+      "team_list_position": 3
+    },
+    {
+      "id": "larrrla",
+      "alias": "larrrla",
+      "team": "A",
+      "list_position": 7,
+      "team_list_position": 4
+    },
+    {
+      "id": "marto",
+      "alias": "Marto",
+      "team": "B",
+      "list_position": 8,
+      "team_list_position": 4
+    },
+    {
+      "id": "nico",
+      "alias": "Nico",
+      "team": "B",
+      "list_position": 9,
+      "marker": "🐼",
+      "team_list_position": 5
+    },
+    {
+      "id": "jb",
+      "alias": "JB",
+      "team": "A",
+      "list_position": 10,
+      "team_list_position": 5
+    }
+  ],
+  "owner_player_id": "ale",
+  "owner_player_status": "owner_implied",
+  "goalkeeper_intervals": [],
+  "reported_result": {
+    "state": "unknown",
+    "A": null,
+    "B": null,
+    "winner": null
+  },
+  "appearance_notes": {
+    "source": "owner_message",
+    "team_labels_are_membership_not_actual_jersey_color": true,
+    "shirts": "Team labels ⚫/⚪ are owner's; owner says they did not necessarily play light versus dark shirts, so shirt color is not team evidence",
+    "visual_identification_status": "unverified",
+    "owner_team": "A",
+    "owner_team_source": "Ale 🕷️ listed under ⚫ in owner's team message; does not identify any visible player"
+  },
+  "notes": [
+    "Marker 🐼 for Nico differs from earlier rosters; same lowercase alias reused, not a visual identification",
+    "Parenthesized texts are owner annotations kept verbatim, not parsed as relationships or teams"
+  ]
+}
