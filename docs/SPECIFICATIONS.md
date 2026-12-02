@@ -888,3 +888,13 @@ Ball source-checked fixture450..451.4s uses two seed points and local image cand
   catalog.parse_page_metadata/FIELDS at 32cab6b via the task-local worker
   reused from archive-37966912. Source is 1920x1080, a different camera format
   from Cancha 3; prior lens/pose calibrations are not carried over.
+
+## Key-play summary attempt (HL-003) — 2026-12-02
+
+- **Owner request, 2026-12-02:** attempt a match summary identifying key plays for
+  38441618; tentative tags in the viewer for owner correction before any decision;
+  no fisheye correction on this camera, upscaling possibly later.
+- Implementation evidence: experiments/audio_candidates.py band energy, OpenCV
+  4.14.0 frame difference in experiments/play_motion.py, fusion and tag rules in
+  experiments/key_plays.py. Zones and weights are local decisions on this match,
+  not a holdout. Spec docs/specs/HL-003-key-plays-summary.md.
