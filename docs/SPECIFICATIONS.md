@@ -917,3 +917,14 @@ Ball source-checked fixture450..451.4s uses two seed points and local image cand
   4.14.0 frame difference in experiments/play_motion.py, fusion and tag rules in
   experiments/key_plays.py. Zones and weights are local decisions on this match,
   not a holdout. Spec docs/specs/HL-003-key-plays-summary.md.
+
+## Owner marks as training data (HL-004) — 2026-12-10
+
+- **Owner request, 2026-12-10:** manual marks should serve to train a model; resume
+  upscaled match videos and summaries (3D optional). Also: push pending work and use
+  home.agents paths in AGENTS.md.
+- Local design decisions: exhaustive marking inside closed review spans gives unbiased
+  negatives; rejected proposals are kept but flagged as biased; label windows ±3 s
+  positive, >10 s negative; minimum 2 matches, 20 review minutes, 10 goal marks before
+  metrics. Baseline uses audio only, NumPy logistic model, leave-one-match-out, compared
+  with an audio z-score. Spec docs/specs/HL-004-owner-labels-for-training.md.

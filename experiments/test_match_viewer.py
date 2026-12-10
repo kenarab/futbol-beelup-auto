@@ -99,6 +99,27 @@ class Viewer(unittest.TestCase):
             self.assertEqual(self.request('PATCH', path, json.dumps(bad), headers)[0].status, 400)
         self.assertEqual(self.request('PATCH', '/api/match/123456/notes/none', '{"kind":"nada"}', headers)[0].status, 404)
 
+    def test_review_span_opens_and_closes_after_its_start(self):
+        _, data = self.post({'source_seconds': 600, 'kind': 'tramo'})
+        span = json.loads(data)
+        self.assertIsNone(span['end_seconds'])
+        path = f"/api/match/123456/notes/{span['id']}"
+        headers = {'Content-Type': 'application/json'}
+        for bad in (600, 599, -1, True, 'x'):
+            self.assertEqual(self.request('PATCH', path, json.dumps({'end_seconds': bad}), headers)[0].status, 400)
+        response, data = self.request('PATCH', path, json.dumps({'end_seconds': 1800.123}), headers)
+        self.assertEqual((response.status, json.loads(data)['end_seconds']), (200, 1800.12))
+        response, data = self.request('PATCH', path, json.dumps({'end_seconds': None}), headers)
+        self.assertEqual((response.status, json.loads(data)['end_seconds']), (200, None))
+        self.assertEqual(self.request('PATCH', path, json.dumps({'kind': 'gol'}), headers)[0].status, 400)
+        _, data = self.post({'source_seconds': 5, 'kind': 'gol'})
+        goal = json.loads(data)
+        self.assertNotIn('end_seconds', goal)
+        response, _ = self.request('PATCH', f"/api/match/123456/notes/{goal['id']}", json.dumps({'end_seconds': 9}), headers)
+        self.assertEqual(response.status, 400)
+        self.assertEqual(self.post({'source_seconds': 5, 'kind': 'gol', 'end_seconds': 9})[0].status, 400)
+        self.assertEqual(self.post({'source_seconds': 5, 'kind': 'tramo', 'end_seconds': 4})[0].status, 400)
+
     def test_rejects_invalid_notes(self):
         for bad in ({'source_seconds': -1, 'kind': 'gol'}, {'source_seconds': 1, 'kind': 'x'},
                     {'source_seconds': True, 'kind': 'gol'}, {'source_seconds': 1, 'kind': 'gol', 'text': 3}):

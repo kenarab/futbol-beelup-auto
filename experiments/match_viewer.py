@@ -23,7 +23,8 @@ CLIP_NAME = re.compile(r'^[A-Za-z0-9_.-]+\.mp4$')
 SCENE3D_NAME = re.compile(r'^cancha3d-([0-9]{1,6})(?:-([0-9]{1,6}(?:\.[0-9])?))?(?:-[a-z][a-z0-9-]{0,47})?\.html\Z')
 PLAYER_ID = re.compile(r'^[a-z0-9-]{1,40}$')
 MAX_PLAYERS = 20
-NOTE_KINDS = {'gol', 'gol_blanco', 'gol_negro', 'atajada', 'jugada', 'nada', 'nota'}
+NOTE_KINDS = {'gol', 'gol_blanco', 'gol_negro', 'atajada', 'jugada', 'nada', 'nota', 'tramo'}
+SPAN_KIND = 'tramo'  # HL-004: continuous review span, closed by end_seconds
 MAX_BODY = 64 * 1024
 CHUNK = 1 << 20
 notes_lock = threading.Lock()
@@ -91,9 +92,21 @@ def validated_note(body: dict) -> dict:
     candidate = body.get('candidate_seconds')
     if candidate is not None and (isinstance(candidate, bool) or not isinstance(candidate, (int, float))):
         raise ValueError('candidate_seconds must be a number')
-    return {'id': uuid.uuid4().hex, 'source_seconds': round(float(seconds), 2), 'kind': kind,
+    note = {'id': uuid.uuid4().hex, 'source_seconds': round(float(seconds), 2), 'kind': kind,
             'text': text.strip(), 'candidate_seconds': candidate, 'players': validated_players(body.get('players', [])),
             'author': 'owner', 'created_unix': int(time.time())}
+    if kind == SPAN_KIND:
+        end = body.get('end_seconds')
+        note['end_seconds'] = None if end is None else validated_end(end, note['source_seconds'])
+    elif 'end_seconds' in body:
+        raise ValueError('end_seconds is only for review spans')
+    return note
+
+
+def validated_end(end, start: float) -> float:
+    if isinstance(end, bool) or not isinstance(end, (int, float)) or round(float(end), 2) <= start:
+        raise ValueError('end_seconds must be a number after the span start')
+    return round(float(end), 2)
 
 
 def validated_players(players) -> list[str]:
@@ -112,6 +125,11 @@ def validated_changes(body: dict) -> dict:
         changes['kind'] = body['kind']
     if 'players' in body:
         changes['players'] = validated_players(body['players'])
+    if 'end_seconds' in body:
+        end = body['end_seconds']
+        if end is not None and (isinstance(end, bool) or not isinstance(end, (int, float))):
+            raise ValueError('end_seconds must be a number or null')
+        changes['end_seconds'] = end
     if not changes:
         raise ValueError('nothing to change')
     return changes
@@ -261,6 +279,16 @@ class Handler(BaseHTTPRequestHandler):
             note = next((item for item in notes if item['id'] == parts[4]), None)
             if note is None:
                 return self.send_error(404)
+            try:
+                if 'end_seconds' in changes:
+                    if note['kind'] != SPAN_KIND:
+                        raise ValueError('end_seconds is only for review spans')
+                    if changes['end_seconds'] is not None:  # null reopens the span
+                        changes['end_seconds'] = validated_end(changes['end_seconds'], note['source_seconds'])
+                if (note['kind'] == SPAN_KIND) != (changes.get('kind', note['kind']) == SPAN_KIND):
+                    raise ValueError('a review span keeps its kind')
+            except ValueError as error:
+                return self.send_json({'error': str(error)}, 400)
             note.update(changes)
             write_notes(match_dir, notes)
         return self.send_json(note)

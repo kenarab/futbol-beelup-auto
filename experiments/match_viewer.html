@@ -27,6 +27,9 @@ video { display:block; width:100%; max-height:72vh; background:#000; border-radi
 .mark.clave { background:#4fd1c5; width:3px; }
 .mark.start { background:#fff; width:2px; }
 .mark.note { width:5px; box-shadow:0 0 0 1px #000; }
+.span { position:absolute; top:0; bottom:0; background:#3ddc8433; border-left:2px solid #3ddc84; pointer-events:none; }
+.span.open { background:#ffe14d33; border-left-color:#ffe14d; }
+#span-toggle.on { border-color:#ffe14d; color:#ffe14d; }
 #legend { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
 #legend button { padding:3px 8px; font-size:12px; color:var(--dim); }
 #legend button.on { color:var(--text); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
@@ -127,10 +130,11 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
       <button class="kind" data-kind="atajada">Atajada<kbd>a</kbd></button>
       <button class="kind" data-kind="jugada">Jugada<kbd>j</kbd></button>
       <button class="kind" data-kind="nada">Nada<kbd>n</kbd></button>
+      <button id="span-toggle" title="Tramo revisado: dentro marcás todos los goles y atajadas; así lo no marcado también enseña al modelo">Iniciar tramo<kbd>t</kbd></button>
       <input id="note" placeholder="Nota para este momento y Enter" maxlength="2000">
     </div>
     <div id="players"></div>
-    <div id="keys">Elegí un tipo de marca arriba y recorré con ← →. <b>R</b> repite · <b>B M A J N</b> deciden · <b>1…0</b> jugadores · <b>Z</b> deshace · <b>Espacio</b> pausa · <b>Shift ← →</b> ±5 s · <b>Esc</b> sale</div>
+    <div id="keys">Elegí un tipo de marca arriba y recorré con ← →. <b>R</b> repite · <b>B M A J N</b> deciden · <b>1…0</b> jugadores · <b>Z</b> deshace · <b>T</b> abre/cierra tramo revisado (marcá todos los goles y atajadas dentro) · <b>Espacio</b> pausa · <b>Shift ← →</b> ±5 s · <b>Esc</b> sale</div>
     <div id="clip" hidden>
       <h3>Clips con zoom</h3>
       <div id="clips" class="row"></div>
@@ -315,7 +319,10 @@ const KINDS = {
   gol_blanco: { label: 'Gol Blanco', color: '#ffffff' }, gol_negro: { label: 'Gol Negro', color: '#1b1b1b' },
   gol: { label: 'Gol sin equipo', color: '#ffe14d' }, atajada: { label: 'Atajada', color: '#3ddc84' },
   jugada: { label: 'Jugada', color: '#5db0ff' }, nada: { label: 'Nada', color: '#6b7782' }, nota: { label: 'Nota', color: '#ff7ac6' },
+  tramo: { label: 'Tramo revisado', color: '#3ddc84' },
 };
+const SPAN = 'tramo';
+const openSpan = () => match?.notes.find(n => n.kind === SPAN && n.end_seconds == null);
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function clockAt(s) {
   if (!match?.recording_start) return '';
@@ -352,7 +359,18 @@ function renderBar() {
   const start = match.roster?.match?.kickoff_source_seconds;
   if (start !== undefined) add(start, 'start', `Inicio ${fmt(start)}`);
   match.candidates.forEach(c => add(c.source_seconds, c.type, `${candidateText(c)} ${fmt(c.source_seconds)}`));
-  match.notes.forEach(n => add(n.source_seconds, 'note', `${KINDS[n.kind]?.label || n.kind} ${fmt(n.source_seconds)}`, KINDS[n.kind]?.color));
+  match.notes.filter(n => n.kind !== SPAN).forEach(n => add(n.source_seconds, 'note', `${KINDS[n.kind]?.label || n.kind} ${fmt(n.source_seconds)}`, KINDS[n.kind]?.color));
+  match.notes.filter(n => n.kind === SPAN).forEach(n => {
+    const end = n.end_seconds ?? video.currentTime;
+    const m = el('div', `mark span${n.end_seconds == null ? ' open' : ''}`);
+    m.style.left = `${100 * n.source_seconds / d}%`;
+    m.style.width = `${100 * Math.max(0, end - n.source_seconds) / d}%`;
+    m.style.marginLeft = '0';
+    bar.append(m);
+  });
+  const open = openSpan();
+  $('span-toggle').classList.toggle('on', !!open);
+  $('span-toggle').firstChild.textContent = open ? `Cerrar tramo (desde ${fmt(open.source_seconds)})` : 'Iniciar tramo';
 }
 
 function reviewItems(type) {
@@ -420,7 +438,8 @@ function renderNotes() {
   if (goals) pane.append(el('div', 'hint', `${goals} goles marcados. No es un resultado confirmado.`));
   notes.forEach(n => {
     const row = el('div', 'item');
-    row.append(el('span', 'time', fmt(n.source_seconds)), el('span', 'tag', KINDS[n.kind]?.label || n.kind), el('span', 'grow', [playerNames(n), n.text].filter(Boolean).join(' · ')));
+    const span = n.kind === SPAN ? (n.end_seconds == null ? 'hasta… (abierto)' : `hasta ${fmt(n.end_seconds)} · ${Math.round((n.end_seconds - n.source_seconds) / 60)} min`) : '';
+    row.append(el('span', 'time', fmt(n.source_seconds)), el('span', 'tag', KINDS[n.kind]?.label || n.kind), el('span', 'grow', [span, playerNames(n), n.text].filter(Boolean).join(' · ')));
     const x = el('button', 'x', '×');
     x.title = 'Borrar';
     x.onclick = async e => {
@@ -525,14 +544,33 @@ async function patchNote(note, changes) {
 async function addNote(kind, text = '') {
   if (!match?.playable) return null;
   const body = { source_seconds: video.currentTime, kind, text };
-  if (current && kind !== 'nota') body.candidate_seconds = current.source_seconds;
+  if (current && kind !== 'nota' && kind !== SPAN) body.candidate_seconds = current.source_seconds;
   const note = await api(`/api/match/${match.id}/notes`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
   match.notes.push(note);
   return note;
 }
+async function toggleSpan() {
+  if (!match?.playable) return;
+  const open = openSpan();
+  if (!open) {
+    const note = await addNote(SPAN);
+    undoStack.push({ note });
+    renderAll();
+    toast(`Tramo abierto en ${fmt(note.source_seconds)}: marcá todos los goles y atajadas`);
+  } else if (video.currentTime - open.source_seconds < 1) {
+    toast('El tramo tiene que terminar después de empezar');
+  } else {
+    undoStack.push({ note: open, end: null });
+    await patchNote(open, { end_seconds: video.currentTime });
+    toast(`Tramo ${fmt(open.source_seconds)}–${fmt(open.end_seconds)} cerrado`);
+  }
+}
+$('span-toggle').onclick = toggleSpan;
+// Outside a review, a decision far from the last mark is a new event, not an edit.
+const editable = n => n && n.kind !== 'nota' && n.kind !== SPAN && (review || Math.abs(video.currentTime - n.source_seconds) < 8);
 async function decide(kind) {
   if (!match?.playable) return;
-  if (activeNote && activeNote.kind !== 'nota') {
+  if (editable(activeNote)) {
     if (activeNote.kind === kind) return;
     undoStack.push({ note: activeNote, kind: activeNote.kind });
     await patchNote(activeNote, { kind });
@@ -550,6 +588,7 @@ async function undo() {
   const last = undoStack.pop();
   if (!last) return;
   if (last.players) await patchNote(last.note, { players: last.players });
+  else if ('end' in last) await patchNote(last.note, { end_seconds: null });
   else if (last.kind) await patchNote(last.note, { kind: last.kind });
   else await removeNote(last.note);
 }
@@ -732,7 +771,8 @@ document.addEventListener('keydown', e => {
   else if (/^[0-9]$/.test(key)) {
     const player = match?.roster?.players[(Number(key) + 9) % 10];
     if (player) togglePlayer(player.id);
-  } else if (key === 'r' && review) playAnchor();
+  } else if (key === 't') toggleSpan();
+  else if (key === 'r' && review) playAnchor();
   else if (key === 'z') undo();
   else if (key === 'escape' && review) endReview();
   else if (key === ' ') {

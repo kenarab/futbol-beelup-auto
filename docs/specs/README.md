@@ -38,6 +38,8 @@ The initial Astra review and coordinator dispositions are recorded in
 | [Fisheye validation and queue](fisheye-validation-and-queued-comparison.md) | Supersedes the rejected geometry; CPU review then one-hour queued wide/local comparison |
 | [Match rosters](match-rosters.md) | Owner-supplied team lists, verbatim and parsed, under `docs/rosters/` |
 | [HL-002](HL-002-candidates-viewer-and-zoom.md) | Audio review candidates, local match viewer with notes, and play zoom exercise |
+| [HL-003](HL-003-key-plays-summary.md) | Key-play candidates with tentative tags for 38441618 |
+| [HL-004](HL-004-owner-labels-for-training.md) | Owner marks and review spans as training labels; leave-one-match-out baseline |
 | [FE-001](FE-001-fisheye-correction.md) | Library camera model, corrected viewer image, Lean proofs and metric calibration |
 | [FE-003](FE-003-local-3d-reconstruction.md) | Local 3D reconstruction: MoGe2 over same-center rotations, local self-contained viewer |
 | [TA-001](TA-001-synchronized-team-structure.md) | Synchronized video, top view, orbitable schematic 3D and provisional team-structure descriptors |
