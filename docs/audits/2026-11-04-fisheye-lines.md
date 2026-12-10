@@ -97,3 +97,12 @@ k1 -0.0778`, center from the image circle. Rectilinear deviation: near sideline 
 sideline's line residual rose from 0.253 to 0.387 degrees, accepted for a consistent pose. The
 held-out center mark stays at 11-15 px, unexplained. Goal size and height remain by eye.
 Lens validity on other matches is not checked.
+
+## View without perspective
+
+With the adopted pose, each post spans at most 0.4 degrees of longitude from top to base (level
+view). Projecting a frame onto the ground gives a rectangular pitch and rectangular boxes, an
+independent visual check of the pose, but stretches bodies. `experiments/iso_view.py` on source
+927-957 s of 37434351: `outputs/zoom-37434351/isometrica-1547.mp4`, 1154x476, 750 frames, 30.000 s,
+full decode exit 0, 3:34 on CPU. Cards per frame: median 10, min 4, max 17, so some frames merge
+or lose players, or add spurious cards. `experiments/test_iso_view.py` passed (4 tests).

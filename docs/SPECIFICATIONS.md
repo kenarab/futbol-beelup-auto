@@ -446,6 +446,15 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   not read (HTTP 403). Local decision: line-only fit is provisional, and selection uses
   held-out lines. Browser rendering remains unverified; Lean proofs compiled, see audit.
 
+## View without perspective — 2026-11-04
+
+- **U27 (project requirement):** owner reports goal verticals diagonal and near players huge,
+  asks to check that goals stay vertical, and asks for an isometric view that removes
+  perspective. Implemented as a bounded exercise in docs/specs/FE-002-isometric-view.md, using
+  the pose from FE-001. Evidence: docs/audits/2026-11-04-fisheye-lines.md. Local design decision:
+  a fixed camera has correct perspective-free geometry only on the ground, so bodies are
+  placed as upright cards at their feet instead of being projected.
+
 ## Match 37966912 preservation and teams — 2026-11-17
 
 - **Owner request, 2026-11-17:** archive player37966912 to the existing base,
