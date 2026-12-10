@@ -1,5 +1,10 @@
 {
   "note": "Rough seeds read by eye from a median of 120 frames of match 37434351. They are snapped to the image before fitting. Each line is assumed straight in 3D.",
+  "marks": [
+    {"name": "left-mark", "seed": [201, 256], "window": 10},
+    {"name": "center-mark", "seed": [538, 279], "window": 12},
+    {"name": "right-mark", "seed": [854, 426], "window": 10}
+  ],
   "lines": [
     {"name": "near-sideline", "snap": "ridge", "search": 10, "seeds": [[14, 444], [100, 520], [200, 585], [300, 628], [400, 658], [500, 680], [600, 700], [700, 708], [800, 705], [900, 692], [965, 674]]},
     {"name": "left-box-front", "snap": "ridge", "search": 5, "seeds": [[124, 313], [226, 222]]},

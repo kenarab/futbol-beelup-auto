@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fit lens and camera pose together, in pixels, against goal corners and pitch lines.
+"""Fit lens and camera pose together, in pixels, against goals, painted marks and lines.
 
-Only the goal size is imposed. Pitch size and camera position are fitted, and then compared
-with the owner's approximate values as a check. Forward model: cv2.fisheye.projectPoints.
+The marks are the center spot and the two penalty marks: mid-length, mirrored about it, and
+on the goals' axis. The penalty distance is fitted, not imposed. Variants differ in what the
+owner's approximate measures fix. Forward model: cv2.fisheye.projectPoints.
 """
 from __future__ import annotations
 
@@ -17,19 +18,24 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import fisheye_calibrate as fc
 
-NAMES = ['f', 'k1', 'rx', 'ry', 'rz', 'Cx', 'Cy', 'Cz', 'L', 'W', 'g']
-SCALE = np.array([50, .1, .1, .1, .1, 3, 3, 1, 5, 3, 3], dtype=float)
+NAMES = ['f', 'k1', 'rx', 'ry', 'rz', 'Cx', 'Cy', 'Cz', 'L', 'W', 'g', 'p', 'goal_w', 'goal_h']
+SCALE = np.array([50, .1, .1, .1, .1, 3, 3, 1, 5, 3, 3, 2, .5, .5], dtype=float)
 LINE_WEIGHT_POINTS = 4
+POSTS = 'left-near', 'left-far', 'right-near', 'right-far'
+MARKS = 'left-mark', 'center-mark', 'right-mark'
+# Worst and mean held-out post error of the fit without marks, audit 2026-11-04.
+PRIOR_HOLDOUT_PX = {'worst': 20.6, 'mean': 13.4}
 
 
-def corners(q, goal_width, goal_height):
+def world_points(q):
     """World points: x along the pitch, y away from the near line, z up."""
-    L, g = q[8], q[10]
-    half = goal_width / 2
-    return {'left-near-top': (0, g - half, goal_height), 'left-near-base': (0, g - half, 0),
-            'left-far-top': (0, g + half, goal_height), 'left-far-base': (0, g + half, 0),
-            'right-near-top': (L, g - half, goal_height), 'right-near-base': (L, g - half, 0),
-            'right-far-top': (L, g + half, goal_height), 'right-far-base': (L, g + half, 0)}
+    L, g, p, width, height = q[8], q[10], q[11], q[12], q[13]
+    points = {'left-mark': (p, g, 0), 'center-mark': (L / 2, g, 0), 'right-mark': (L - p, g, 0)}
+    for side, x in (('left', 0), ('right', L)):
+        for end, y in (('near', g - width / 2), ('far', g + width / 2)):
+            points[f'{side}-{end}-top'] = (x, y, height)
+            points[f'{side}-{end}-base'] = (x, y, 0)
+    return points
 
 
 def project(world, q, center):
@@ -50,10 +56,10 @@ def line_residual(pixels, start, end, q, center):
     return q[0] * (fc.rays(pixels, params) @ normal) * np.sqrt(LINE_WEIGHT_POINTS / len(pixels))
 
 
-def residuals(q, data, center, goal_width, goal_height, skip=()):
-    model = corners(q, goal_width, goal_height)
-    names = [name for name in data['corners'] if name not in skip]
-    out = [(project([model[name] for name in names], q, center) - np.array([data['corners'][name] for name in names])).ravel()]
+def residuals(q, data, center, skip=()):
+    model = world_points(q)
+    names = [name for name in data['points'] if name not in skip]
+    out = [(project([model[name] for name in names], q, center) - np.array([data['points'][name] for name in names])).ravel()]
     L, W = q[8], q[9]
     out.append(line_residual(data['near-sideline'], (0, 0, 0), (L, 0, 0), q, center))
     out.append(line_residual(data['right-end-line'], (L, 0, 0), (L, W, 0), q, center))
@@ -61,22 +67,26 @@ def residuals(q, data, center, goal_width, goal_height, skip=()):
     return np.concatenate(out)
 
 
-def fit(q0, *args, iterations=120, skip=()):
+def fit(q0, free, data, center, skip=(), iterations=120):
+    """Levenberg-Marquardt over the free parameter indices."""
     q = np.array(q0, dtype=float)
-    current = residuals(q, *args, skip=skip)
+    free = list(free)
+    scale = SCALE[free]
+    current = residuals(q, data, center, skip)
     damping = 1e-2
     for _ in range(iterations):
-        J = np.empty((len(current), len(q)))
-        for index in range(len(q)):
-            delta = np.zeros(len(q))
-            delta[index] = SCALE[index] * 1e-4
-            J[:, index] = (residuals(q + delta, *args, skip=skip) - current) / 1e-4
+        J = np.empty((len(current), len(free)))
+        for column, index in enumerate(free):
+            trial = q.copy()
+            trial[index] += SCALE[index] * 1e-4
+            J[:, column] = (residuals(trial, data, center, skip) - current) / 1e-4
         A, b = J.T @ J, J.T @ current
         for _ in range(12):
-            step = -np.linalg.solve(A + damping * np.diag(np.diag(A) + 1e-9), b) * SCALE
-            trial = residuals(q + step, *args, skip=skip)
+            candidate = q.copy()
+            candidate[free] += -np.linalg.solve(A + damping * np.diag(np.diag(A) + 1e-9), b) * scale
+            trial = residuals(candidate, data, center, skip)
             if trial @ trial < current @ current:
-                q, current = q + step, trial
+                q, current = candidate, trial
                 damping = max(damping / 3, 1e-9)
                 break
             damping *= 4
@@ -85,21 +95,71 @@ def fit(q0, *args, iterations=120, skip=()):
     return q, current
 
 
+def mark_centroid(gray, seed, window):
+    """Brightness centroid of a painted mark around a seed."""
+    x, y = seed
+    patch = gray[y - window:y + window, x - window:x + window]
+    weight = np.clip(patch - np.median(patch) - 15, 0, None)
+    if weight.sum() <= 0:
+        raise ValueError(f'No mark near {seed}')
+    ys, xs = np.mgrid[y - window:y + window, x - window:x + window]
+    return np.array([(xs * weight).sum(), (ys * weight).sum()]) / weight.sum()
+
+
 def observations(median, lines_path):
     gray = cv2.cvtColor(cv2.imread(str(median)), cv2.COLOR_BGR2GRAY).astype(np.float32)
-    named = {line['name']: fc.snap_line(gray, line) for line in json.loads(lines_path.read_text())['lines']}
+    config = json.loads(lines_path.read_text())
+    named = {line['name']: fc.snap_line(gray, line) for line in config['lines']}
     post = {'left-near': 'left-post-a', 'left-far': 'left-post-b', 'right-near': 'right-post-a', 'right-far': 'right-post-b'}
     points = {}
     for key, name in post.items():
         points[f'{key}-top'], points[f'{key}-base'] = named[name][0], named[name][-1]
-    return {'corners': points, **{name: named[name] for name in ('near-sideline', 'right-end-line', 'far-grass-edge')}}
+    for mark in config['marks']:
+        points[mark['name']] = mark_centroid(gray, mark['seed'], mark['window'])
+    return {'points': points, **{name: named[name] for name in ('near-sideline', 'right-end-line', 'far-grass-edge')}}
 
 
-def initial(basis, f, k1, measures):
+def initial(basis, measures):
     right, down, forward = basis.T
     R = np.column_stack([right, forward, -down])
     L, W = measures['pitch_length_m'], measures['pitch_width_m']
-    return np.array([f, k1, *cv2.Rodrigues(R)[0].ravel(), .45 * L, -.2, measures['camera_height_m'], L, W, W / 2])
+    return np.array([400., -.05, *cv2.Rodrigues(R)[0].ravel(), .5 * L, -.2, measures['camera_height_m'], L, W, W / 2, 5.,
+                     measures['goal_width_m'], measures['goal_height_m']])
+
+
+def point_errors(q, data, center, names):
+    model = world_points(q)
+    return {name: float(np.linalg.norm(project([model[name]], q, center)[0] - data['points'][name])) for name in names}
+
+
+def holdout(q, free, data, center):
+    """Refit without each post or mark, then measure the error on what was left out."""
+    posts, marks = {}, {}
+    for group in POSTS:
+        skip = (f'{group}-top', f'{group}-base')
+        refit, _ = fit(q, free, data, center, skip, iterations=60)
+        posts.update(point_errors(refit, data, center, skip))
+    for name in MARKS:
+        refit, _ = fit(q, free, data, center, (name,), iterations=60)
+        marks.update(point_errors(refit, data, center, (name,)))
+    return posts, marks
+
+
+def line_rms(q, center, data):
+    params = (center[0], center[1], q[0], q[1], 0.)
+    return {name: fc.rms_degrees(fc.line_residuals(data[name], params))
+            for name in ('near-sideline', 'right-end-line', 'far-grass-edge')}
+
+
+def lens_config(q, center, lens):
+    R = cv2.Rodrigues(q[2:5])[0]
+    right, forward, down = R[:, 0], R[:, 1], -R[:, 2]
+    basis = np.column_stack([right, down, forward])
+    view = fc.view_basis(basis, fc.rays(np.array([fc.PITCH_CENTER_PIXEL]), (center[0], center[1], q[0], q[1], 0.))[0])
+    return {**lens,
+            'status': 'provisional: fitted to goals, painted marks and lines with approximate owner measures',
+            'params': {'cx': center[0], 'cy': center[1], 'f': round(float(q[0]), 5), 'k1': round(float(q[1]), 5), 'k2': 0.0},
+            'level_basis_columns': basis.tolist(), 'view_basis_columns': view.tolist()}
 
 
 def main():
@@ -109,41 +169,45 @@ def main():
     parser.add_argument('--lines', type=Path, default=here / 'lens-lines-cancha3.json')
     parser.add_argument('--measures', type=Path, default=here / 'cancha3-measures.json')
     parser.add_argument('--lens', type=Path, default=here / 'lens-cancha3.json')
+    parser.add_argument('--adopt', action='store_true', help='Replace the lens config if the held-out rule passes')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     measures = json.loads(args.measures.read_text())
     lens = json.loads(args.lens.read_text())
     center = (lens['params']['cx'], lens['params']['cy'])
-    basis = np.array(lens['level_basis_columns'])
     data = observations(args.median, args.lines)
-    size = (center, measures['goal_width_m'], measures['goal_height_m'])
-    runs = []
-    for f, k1 in ((369., 0.), (330., .05), (420., -.07), (300., .12)):
-        q, residual = fit(initial(basis, f, k1, measures), data, *size)
-        runs.append((float(residual @ residual), q))
-    runs.sort(key=lambda run: run[0])
-    best = runs[0][1]
-    model = corners(best, measures['goal_width_m'], measures['goal_height_m'])
-    corner_error = {name: float(np.linalg.norm(project([model[name]], best, center)[0] - data['corners'][name]))
-                    for name in data['corners']}
-    holdout = {}
-    for group in ('left-near', 'left-far', 'right-near', 'right-far'):
-        skip = (f'{group}-top', f'{group}-base')
-        q, _ = fit(best, data, *size, skip=skip, iterations=60)
-        held = corners(q, measures['goal_width_m'], measures['goal_height_m'])
-        holdout[group] = {
-            'fit': dict(zip(NAMES, np.round(q, 3).tolist())),
-            'pixel_error': {name: float(np.linalg.norm(project([held[name]], q, center)[0] - data['corners'][name])) for name in skip}}
-    report = {'status': 'approximate owner measures', 'params': dict(zip(NAMES, np.round(best, 4).tolist())),
-              'center': center, 'start_costs': [round(run[0], 1) for run in runs], 'corner_pixel_error': corner_error,
-              'holdout_post': holdout, 'measures': measures}
-    args.output.write_text(json.dumps(report, indent=2) + '\n')
-    print('params', report['params'])
-    print('start costs', report['start_costs'])
-    print('corner px', {k: round(v, 1) for k, v in corner_error.items()})
-    for group, item in holdout.items():
-        print('holdout', group, {k: round(v, 1) for k, v in item['pixel_error'].items()},
-              'f', item['fit']['f'], 'k1', item['fit']['k1'], 'L', item['fit']['L'], 'W', item['fit']['W'], 'Cz', item['fit']['Cz'])
+    start = initial(np.array(lens['level_basis_columns']), measures)
+    pose = list(range(12))
+    variants = {
+        'goal fixed, height free': pose,
+        'goal fixed, height 4 m': [i for i in pose if i != 7],
+        'goal free, height 4 m': [i for i in range(14) if i != 7],
+    }
+    report = {}
+    for name, free in variants.items():
+        q, residual = fit(start, free, data, center)
+        posts, marks = holdout(q, free, data, center)
+        report[name] = {
+            'params': dict(zip(NAMES, np.round(q, 4).tolist())), 'cost': float(residual @ residual),
+            'point_error_px': point_errors(q, data, center, data['points']), 'holdout_posts_px': posts,
+            'holdout_marks_px': marks, 'line_rms_degrees': line_rms(q, center, data),
+            'worst_post_px': max(posts.values()), 'mean_post_px': float(np.mean(list(posts.values())))}
+        item = report[name]
+        print(f"{name}: cost {item['cost']:.1f} | posts held out worst {item['worst_post_px']:.1f} mean {item['mean_post_px']:.1f}"
+              f" | marks held out {[round(v, 1) for v in marks.values()]} | lines deg {[round(v, 3) for v in item['line_rms_degrees'].values()]}")
+        print('   ', {k: round(v, 2) for k, v in item['params'].items() if k not in ('rx', 'ry', 'rz')},
+              f"camera at {100 * q[5] / q[8]:.0f}% from left")
+    # A free goal lowers the error but reached a 1.25 m goal height, so it only informs.
+    eligible = [name for name in report if name.startswith('goal fixed')]
+    best = min(eligible, key=lambda name: report[name]['mean_post_px'])
+    passed = report[best]['worst_post_px'] < PRIOR_HOLDOUT_PX['worst'] and report[best]['mean_post_px'] < PRIOR_HOLDOUT_PX['mean']
+    summary = {'selected': best, 'prior_holdout_px': PRIOR_HOLDOUT_PX, 'rule_passed': passed, 'center': center, 'variants': report}
+    args.output.write_text(json.dumps(summary, indent=2) + '\n')
+    print('selected', best, 'rule passed', passed)
+    if args.adopt and passed:
+        q = np.array([report[best]['params'][name] for name in NAMES])
+        args.lens.write_text(json.dumps(lens_config(q, center, lens), indent=2) + '\n')
+        print('lens replaced')
 
 
 if __name__ == '__main__':

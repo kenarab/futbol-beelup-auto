@@ -1,6 +1,6 @@
 # FE-001: fisheye correction from a library camera model
 
-Status: implemented for lines only, Lean proofs compiled; browser rendering and metric calibration
+Status: implemented with approximate measures and painted marks, Lean proofs compiled; surveyed calibration
 pending, 2026-11-04. Authority: U26 in `docs/SPECIFICATIONS.md`.
 
 ## Requested behavior

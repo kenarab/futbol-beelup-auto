@@ -76,3 +76,24 @@ Fixing 4 m with free position: cost 552.3, camera 52%, pitch 27.9x13.2 m, so the
 with the free fit's 4.58 m, which the fit had reached without that value. Fixing 4 m and 60%:
 cost 1540.8, pitch 31.0x14.6 m, heading 2.6 degrees. Free fit is 531; fixing 40% with free height
 gives 2330. The owner says the camera aims left, while the fits head right; this stays open.
+
+## Fit with painted marks, adopted lens
+
+The owner confirmed the three marks are the center spot and penalty marks. They now enter the
+fit: center at mid-length, penalties mirrored, all on the goals' axis, penalty distance free.
+The 60/40 estimate is not used. `experiments/test_fisheye_metric_fit.py` passes. Output:
+`metric-fit-marks.json`; the previous lens is saved as `lens-lines-only-backup.json`.
+
+| Variant | Cost | Held-out posts, worst/mean px | Held-out marks px | Camera, pitch, penalty |
+| --- | ---: | --- | --- | --- |
+| goal 2.5x2, height free | 561.9 | 17.5 / 11.9 | 2.8, 11.0, 2.7 | 50%, 4.73 m, 28.2x13.6, 4.71 |
+| goal 2.5x2, height 4 m (adopted) | 624.1 | 13.8 / 10.6 | 3.1, 15.0, 2.9 | 51%, 27.3x13.6, 4.62 |
+| goal free, height 4 m | 210.1 | 12.7 / 8.9 | 3.1, 12.3, 3.5 | 51%, 23.8x11.6, goal 2.34x1.25 |
+
+Adoption rule: worst and mean held-out post error below the earlier 20.6 / 13.4. The free goal
+was excluded despite lower error, as a 1.25 m goal height is implausible. Adopted lens: `f 421.83,
+k1 -0.0778`, center from the image circle. Rectilinear deviation: near sideline 1.17%, left box
+1.42%, right box 2.57%, end line 2.03%, far edge 0.98%; Pannini near sideline 10.97%. The near
+sideline's line residual rose from 0.253 to 0.387 degrees, accepted for a consistent pose. The
+held-out center mark stays at 11-15 px, unexplained. Goal size and height remain by eye.
+Lens validity on other matches is not checked.
