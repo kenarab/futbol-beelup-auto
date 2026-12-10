@@ -2,8 +2,9 @@
 
 ## User workspace boundary and communication
 
-- Keep project work and data within `/home/alephbet/home.codex`. Do not inspect or modify paths outside that boundary without explicit user authorization for the specific action.
-- The configured data root is `/home/alephbet/home.codex/data/futbol-data`; load it from the ignored `.env`. The old `~/futbol-data` directory was moved, not retained as a symlink.
+- Keep project work and data within `/home/alephbet/home.agents`. Do not inspect or modify paths outside that boundary without explicit user authorization for the specific action.
+- The configured data root is `/home/alephbet/home.agents/data/futbol-data`; load it from the ignored `.env`. The old `~/futbol-data` directory was moved, not retained as a symlink.
+- `~/home.codex` is a symlink to `~/home.agents` (owner instruction 2026-12-10: use the home.agents path). Older documents that cite home.codex refer to the same files.
 - Refer to the coordinator as `@agente_coordinador` in user-facing communication. Tool-internal agent identifiers are not filesystem paths and must not be presented as working directories.
 - Work without subagents by default. Launch subagents or orchestrated AI tasks only when the user explicitly requests their execution; configuring roles and pipelines is not launch authorization.
 - These instructions do not expand the runtime sandbox. Explain any required permission request and its exact scope; do not silently broaden access or launch agents in other projects.
