@@ -455,6 +455,16 @@ Result audit records proof; no transport-code, model or GPU-policy change implie
   a fixed camera has correct perspective-free geometry only on the ground, so bodies are
   placed as upright cards at their feet instead of being projected.
 
+## Review tool and pipeline validation — 2026-11-04
+
+- **U28 (project requirement):** owner asks for fisheye as an option only, stepping through a
+  mark type with arrows, playing from 2 s before for 5 s with both values editable, hotkeys
+  for fast decisions, marking involved players from the roster, colors per mark type and a
+  running score, and asks how to validate the pipeline. Specified in
+  docs/specs/HL-002-candidates-viewer-and-zoom.md. Owner states the 2026-11-02 match started
+  at video minute 18 and that kickoffs reveal goals. The review tool's browser behavior awaits
+  owner use; `experiments/test_match_viewer.py` covers the server only.
+
 ## Match 37966912 preservation and teams — 2026-11-17
 
 - **Owner request, 2026-11-17:** archive player37966912 to the existing base,

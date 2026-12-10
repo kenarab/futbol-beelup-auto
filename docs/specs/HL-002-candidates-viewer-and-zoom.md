@@ -41,3 +41,24 @@ reports about 17 goals (about 10-7), which gives a rough recall reference.
 Non-goals: automatic goals or score, identity, ball tracking, whole-match zoom, public
 hosting. Prior HL-001 prerequisite of upscaling review is waived for this slice by the
 owner's request to proceed; it does not validate version 2.
+
+## Review tool and pipeline validation (U28)
+
+Choosing a mark type steps through it with the arrow keys. Each step plays from `before` to
+`before + duration` around the mark, 2 s and 5 s by default, both editable and remembered in
+the browser. Hotkeys decide (B, M, A, J, N), toggle roster players (1..0, first is the author)
+and undo (Z). Deciding on an already marked candidate edits that note. Fisheye stays optional.
+
+Pipeline output counts only after owner review:
+
+- Control: the owner's kickoff at video minute 18:00 must be found.
+- Precision: owner marks each proposed kickoff true or false.
+- Recall: owner marks goals in a stretch of at least 20 minutes while watching it continuously,
+  not only proposals. The reported score is a rough cross-check only.
+- Holdout: thresholds tuned on 37434351 are frozen, then measured on another match.
+- Report counts, false proposals, missed events and review minutes. Numerical targets are
+  agreed after this baseline, as in HL-001.
+
+Pipeline stages so far, CPU only: `experiments/match_analysis.py` (moving blobs at 2 samples per
+second) and `experiments/kickoff_candidates.py` (formation at the center spot after a lull).
+Thresholds are unvalidated and were adjusted while looking at this one match.

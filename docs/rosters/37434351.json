@@ -6,7 +6,9 @@
     "date_source": "owner_message",
     "date_corroboration": "page-metadata.json title: DISTRITO FUTBOL RACKET / Cancha 3 / Lunes 2/11 a las 20:00",
     "beelup_id_source": "owner_link_sent_in_same_session",
-    "recording": { "available": true, "source": "local_archive" }
+    "recording": { "available": true, "source": "local_archive" },
+    "kickoff_source_seconds": 1080,
+    "kickoff_source": "owner_message: 'El partido empezo a los 18 minutos', read as video minute 18:00"
   },
   "source_message": {
     "received": "2026-11-03",

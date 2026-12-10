@@ -7,6 +7,7 @@
 <style>
 :root { --bg:#10151a; --panel:#1a2229; --line:#2c3842; --text:#e8edf1; --dim:#93a1ad; --accent:#3ddc84; --cand:#f5b942; --note:#5db0ff; --bad:#ff7b72; }
 * { box-sizing:border-box; }
+[hidden] { display:none !important; }
 body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,sans-serif; }
 header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
 h1 { font-size:16px; margin:0; }
@@ -21,9 +22,18 @@ video { display:block; width:100%; max-height:72vh; background:#000; border-radi
 #bar { position:relative; height:30px; margin:10px 0 8px; background:var(--panel); border-radius:6px; cursor:pointer; overflow:hidden; }
 #progress { position:absolute; inset:0 auto 0 0; background:#2f4150; pointer-events:none; }
 .mark { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; }
-.mark.candidate { background:var(--cand); opacity:.75; }
-.mark.note { background:var(--note); width:4px; }
-.mark.gol { background:var(--accent); width:5px; }
+.mark.audio { background:var(--cand); opacity:.45; width:2px; }
+.mark.saque { background:#c58cff; width:3px; }
+.mark.clave { background:#4fd1c5; width:3px; }
+.mark.start { background:#fff; width:2px; }
+.mark.note { width:5px; box-shadow:0 0 0 1px #000; }
+#legend { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+#legend button { padding:3px 8px; font-size:12px; color:var(--dim); }
+#legend button.on { color:var(--text); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+#legend button:disabled { opacity:.4; cursor:default; }
+#legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; box-shadow:0 0 0 1px #000; }
+#score { font-weight:700; font-variant-numeric:tabular-nums; }
+#toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); display:flex; gap:10px; align-items:center; background:#000; border:1px solid var(--line); border-radius:8px; padding:8px 12px; z-index:5; }
 .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
 button:hover { border-color:var(--dim); }
@@ -54,6 +64,18 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
 #clip { margin-top:12px; }
 #scene3d { margin-top:12px; }
 #scene3d iframe { width:100%; height:min(80vh, 900px); border:1px solid var(--line); border-radius:6px; margin-top:6px; background:var(--line); }
+#review { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; background:#20303b; border-radius:6px; padding:8px 10px; margin-bottom:8px; }
+#review b { font-variant-numeric:tabular-nums; }
+#timing { display:flex; flex-wrap:wrap; gap:6px; align-items:center; color:var(--dim); font-size:12px; margin-bottom:8px; }
+#timing input { width:4.5em; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:3px 6px; font:inherit; }
+#players { margin-top:10px; }
+#players h3 { font-size:13px; margin:0 0 6px; }
+.squad { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px; }
+.squad > span { color:var(--dim); font-size:12px; min-width:5.5em; }
+.squad button.on { background:var(--accent); border-color:var(--accent); color:#06140c; font-weight:700; }
+.squad button.on kbd { color:#06140c; }
+#players.off button { opacity:.45; }
+#keys { color:var(--dim); font-size:12px; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -62,13 +84,30 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
   <select id="match" aria-label="Partido"></select>
   <span id="info"></span>
   <span id="result"></span>
+  <span id="score"></span>
 </header>
+<div id="toast" hidden><span id="toast-text"></span><button id="undo">Deshacer</button></div>
 <div id="warning" class="warn" hidden></div>
 <main>
   <section>
     <canvas id="view" title="Arrastrá para mover, rueda para zoom, doble clic para volver"></canvas>
     <video id="video" controls preload="auto" hidden></video>
     <div id="bar" title="Saltar"><div id="progress"></div></div>
+    <div id="review" hidden>
+      <b id="review-pos"></b>
+      <span id="review-mark"></span>
+      <button id="review-prev">← Anterior</button>
+      <button id="review-replay">Repetir<kbd>r</kbd></button>
+      <button id="review-next">Siguiente →</button>
+      <button id="review-exit">Salir<kbd>esc</kbd></button>
+    </div>
+    <div id="legend" title="Elegí un tipo de marca para recorrerla con las flechas"></div>
+    <div id="timing">
+      Al saltar a una marca, mostrar desde
+      <label><input id="before" type="number" min="0" max="120" step="0.5"> s antes</label>
+      y durante
+      <label><input id="duration" type="number" min="1" max="300" step="0.5"> s</label>
+    </div>
     <div class="row" style="margin-bottom:8px">
       <button id="play">Play</button>
       <button id="sound">Sonido</button>
@@ -81,15 +120,17 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
       <button data-seek="-30">−30s</button><button data-seek="-5">−5s</button>
       <button data-seek="5">+5s</button><button data-seek="30">+30s</button>
       <button data-rate="1" class="on">1x</button><button data-rate="2">2x</button><button data-rate="4">4x</button>
-      <button id="next">Próximo candidato<kbd>c</kbd></button>
     </div>
     <div class="row">
-      <button class="kind" data-kind="gol">Gol<kbd>g</kbd></button>
+      <button class="kind" data-kind="gol_blanco">Gol Blanco<kbd>b</kbd></button>
+      <button class="kind" data-kind="gol_negro">Gol Negro<kbd>m</kbd></button>
       <button class="kind" data-kind="atajada">Atajada<kbd>a</kbd></button>
       <button class="kind" data-kind="jugada">Jugada<kbd>j</kbd></button>
       <button class="kind" data-kind="nada">Nada<kbd>n</kbd></button>
       <input id="note" placeholder="Nota para este momento y Enter" maxlength="2000">
     </div>
+    <div id="players"></div>
+    <div id="keys">Elegí un tipo de marca arriba y recorré con ← →. <b>R</b> repite · <b>B M A J N</b> deciden · <b>1…0</b> jugadores · <b>Z</b> deshace · <b>Espacio</b> pausa · <b>Shift ← →</b> ±5 s · <b>Esc</b> sale</div>
     <div id="clip" hidden>
       <h3>Clips con zoom</h3>
       <div id="clips" class="row"></div>
@@ -114,7 +155,6 @@ aside { background:var(--panel); border-radius:8px; overflow:hidden; min-width:0
 <script>
 const $ = id => document.getElementById(id);
 const video = $('video');
-const LEAD_IN = 10;
 let match = null;
 
 // Virtual camera over the fisheye video. Rectilinear output keeps straight lines straight.
@@ -271,6 +311,11 @@ $('sound').onclick = e => { video.muted = !video.muted; e.target.textContent = v
 for (const type of ['play', 'pause']) video.addEventListener(type, () => { $('play').textContent = video.paused ? 'Play' : 'Pausa'; });
 requestAnimationFrame(renderLoop);
 
+const KINDS = {
+  gol_blanco: { label: 'Gol Blanco', color: '#ffffff' }, gol_negro: { label: 'Gol Negro', color: '#1b1b1b' },
+  gol: { label: 'Gol sin equipo', color: '#ffe14d' }, atajada: { label: 'Atajada', color: '#3ddc84' },
+  jugada: { label: 'Jugada', color: '#5db0ff' }, nada: { label: 'Nada', color: '#6b7782' }, nota: { label: 'Nota', color: '#ff7ac6' },
+};
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function clockAt(s) {
   if (!match?.recording_start) return '';
@@ -297,27 +342,71 @@ function renderBar() {
   bar.querySelectorAll('.mark').forEach(m => m.remove());
   const d = video.duration;
   if (!d) return;
-  const add = (s, cls, title) => {
+  const add = (s, cls, title, color) => {
     const m = el('div', `mark ${cls}`);
     m.style.left = `${100 * s / d}%`;
+    if (color) m.style.background = color;
     m.title = title;
     bar.append(m);
   };
-  match.candidates.forEach(c => add(c.source_seconds, 'candidate', `Candidato ${fmt(c.source_seconds)}`));
-  match.notes.forEach(n => add(n.source_seconds, n.kind === 'gol' ? 'note gol' : 'note', `${n.kind} ${fmt(n.source_seconds)}`));
+  const start = match.roster?.match?.kickoff_source_seconds;
+  if (start !== undefined) add(start, 'start', `Inicio ${fmt(start)}`);
+  match.candidates.forEach(c => add(c.source_seconds, c.type, `${candidateText(c)} ${fmt(c.source_seconds)}`));
+  match.notes.forEach(n => add(n.source_seconds, 'note', `${KINDS[n.kind]?.label || n.kind} ${fmt(n.source_seconds)}`, KINDS[n.kind]?.color));
+}
+
+function reviewItems(type) {
+  if (CANDIDATE_TYPES.has(type)) return match.candidates.filter(c => c.type === type);
+  return match.notes.filter(n => n.kind === type).sort((x, y) => x.source_seconds - y.source_seconds);
+}
+
+function renderLegend() {
+  const legend = $('legend');
+  legend.replaceChildren();
+  const item = (type, label, color) => {
+    const count = reviewItems(type).length;
+    const b = el('button', review?.type === type ? 'on' : '');
+    const i = el('i');
+    i.style.background = color;
+    b.append(i, `${label} ${count}`);
+    b.disabled = !count;
+    b.onclick = () => startReview(type);
+    legend.append(b);
+  };
+  if (match.candidates.some(c => c.type === 'clave')) item('clave', 'Jugada clave propuesta', '#4fd1c5');
+  if (match.candidates.some(c => c.type === 'saque')) item('saque', 'Saque propuesto', '#c58cff');
+  item('audio', 'Audio', '#f5b942');
+  Object.entries(KINDS).forEach(([kind, k]) => item(kind, k.label, k.color));
+}
+
+function renderScore() {
+  if (!match) return;
+  const upTo = n => n.source_seconds <= video.currentTime;
+  const goals = kind => match.notes.filter(n => n.kind === kind && upTo(n)).length;
+  const marked = match.notes.some(n => n.kind.startsWith('gol'));
+  const proposed = match.candidates.filter(c => c.type === 'saque' && !c.is_start && c.source_seconds <= video.currentTime).length;
+  const text = marked ? `Marcado: Blanco ${goals('gol_blanco')} - ${goals('gol_negro')} Negro` : (proposed ? `Propuesto: ${proposed} goles, sin equipo ni confirmar` : '');
+  if ($('score').textContent !== text) $('score').textContent = text;
+}
+
+const CANDIDATE_TYPES = new Set(['audio', 'saque', 'clave']);
+function candidateText(c) {
+  if (c.type === 'saque') return c.is_start ? 'Saque inicial' : 'Saque del medio';
+  if (c.type === 'clave') return `¿${c.label[0].toUpperCase()}${c.label.slice(1)}? (tentativo)`;
+  return `Audio +${c.excess_db.toFixed(1)} dB`;
 }
 
 function renderCandidates() {
   const pane = $('candidates');
-  pane.replaceChildren(el('div', 'hint', `Sin verificar: picos de audio, no eventos. Revisados ${match.candidates.filter(reviewed).length} de ${match.candidates.length}.`));
+  pane.replaceChildren(el('div', 'hint', `Sin verificar: propuestas de la máquina, no eventos. Revisados ${match.candidates.filter(reviewed).length} de ${match.candidates.length}.`));
   if (!match.candidates.length) pane.firstChild.textContent = 'Sin candidatos para este partido.';
   match.candidates.forEach(c => {
     const row = el('div', `item${reviewed(c) ? ' done' : ''}`);
     row.append(el('span', 'time', fmt(c.source_seconds)), el('span', 'time', clockAt(c.source_seconds)),
-               el('span', 'grow', `+${c.excess_db.toFixed(1)} dB`));
+               el('span', 'grow', candidateText(c)));
     const mark = match.notes.find(n => n.candidate_seconds === c.source_seconds);
-    if (mark) row.append(el('span', 'tag', mark.kind));
-    row.onclick = () => { current = c; seek(c.source_seconds - LEAD_IN); };
+    if (mark) row.append(el('span', 'tag', KINDS[mark.kind]?.label || mark.kind));
+    row.onclick = () => startReview(c.type, c);
     pane.append(row);
   });
 }
@@ -327,21 +416,19 @@ function renderNotes() {
   pane.replaceChildren();
   const notes = [...match.notes].sort((a, b) => a.source_seconds - b.source_seconds);
   if (!notes.length) pane.append(el('div', 'hint', 'Todavía no hay notas.'));
-  const goals = notes.filter(n => n.kind === 'gol').length;
+  const goals = notes.filter(n => n.kind.startsWith('gol')).length;
   if (goals) pane.append(el('div', 'hint', `${goals} goles marcados. No es un resultado confirmado.`));
   notes.forEach(n => {
     const row = el('div', 'item');
-    row.append(el('span', 'time', fmt(n.source_seconds)), el('span', 'tag', n.kind), el('span', 'grow', n.text));
+    row.append(el('span', 'time', fmt(n.source_seconds)), el('span', 'tag', KINDS[n.kind]?.label || n.kind), el('span', 'grow', [playerNames(n), n.text].filter(Boolean).join(' · ')));
     const x = el('button', 'x', '×');
     x.title = 'Borrar';
     x.onclick = async e => {
       e.stopPropagation();
-      await api(`/api/match/${match.id}/notes/${n.id}`, { method: 'DELETE' });
-      match.notes = match.notes.filter(o => o.id !== n.id);
-      renderAll();
+      await removeNote(n);
     };
     row.append(x);
-    row.onclick = () => seek(n.source_seconds - 3);
+    row.onclick = () => startReview(n.kind, n);
     pane.append(row);
   });
 }
@@ -396,27 +483,175 @@ function renderHeader() {
   }
 }
 
-function renderAll() { renderCandidates(); renderNotes(); renderTeams(); renderBar(); }
+function renderAll() { renderCandidates(); renderNotes(); renderTeams(); renderBar(); renderLegend(); renderScore(); renderReview(); renderPlayers(); }
 
-let current = null;
-async function addNote(kind, text = '') {
-  if (!match?.playable) return;
-  const body = { source_seconds: video.currentTime, kind, text };
-  if (current && kind !== 'nota') body.candidate_seconds = current.source_seconds;
-  const note = await api(`/api/match/${match.id}/notes`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  match.notes.push(note);
+let current = null, toastTimer = null, review = null, activeNote = null, reviewEnd = null;
+const undoStack = [];
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
+// Review timing is the owner's to edit; it persists per browser when storage is available.
+const timing = { before: 2, duration: 5 };
+try { Object.assign(timing, JSON.parse(localStorage.getItem('review-timing') || '{}')); } catch (e) { /* defaults */ }
+$('before').value = timing.before;
+$('duration').value = timing.duration;
+for (const name of ['before', 'duration']) {
+  $(name).addEventListener('change', e => {
+    const value = parseFloat(e.target.value);
+    if (Number.isFinite(value) && value >= (name === 'duration' ? 1 : 0)) timing[name] = value;
+    e.target.value = timing[name];
+    try { localStorage.setItem('review-timing', JSON.stringify(timing)); } catch (error) { /* per-session only */ }
+    e.target.blur();
+  });
+  $(name).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+}
+
+function toast(text) {
+  $('toast-text').textContent = text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+}
+async function removeNote(note) {
+  await api(`/api/match/${match.id}/notes/${note.id}`, { method: 'DELETE' });
+  match.notes = match.notes.filter(o => o.id !== note.id);
+  if (activeNote?.id === note.id) activeNote = null;
   renderAll();
 }
-function nextCandidate() {
-  const c = match.candidates.find(x => !reviewed(x) && x.source_seconds - LEAD_IN > video.currentTime)
-    || match.candidates.find(x => !reviewed(x));
-  if (c) { current = c; seek(c.source_seconds - LEAD_IN); }
+async function patchNote(note, changes) {
+  const saved = await api(`/api/match/${match.id}/notes/${note.id}`, { method: 'PATCH', headers: JSON_HEADERS, body: JSON.stringify(changes) });
+  Object.assign(note, saved);
+  renderAll();
 }
+async function addNote(kind, text = '') {
+  if (!match?.playable) return null;
+  const body = { source_seconds: video.currentTime, kind, text };
+  if (current && kind !== 'nota') body.candidate_seconds = current.source_seconds;
+  const note = await api(`/api/match/${match.id}/notes`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
+  match.notes.push(note);
+  return note;
+}
+async function decide(kind) {
+  if (!match?.playable) return;
+  if (activeNote && activeNote.kind !== 'nota') {
+    if (activeNote.kind === kind) return;
+    undoStack.push({ note: activeNote, kind: activeNote.kind });
+    await patchNote(activeNote, { kind });
+    toast(`Cambiado a ${KINDS[kind].label}`);
+  } else {
+    activeNote = await addNote(kind);
+    undoStack.push({ note: activeNote });
+    renderAll();
+    toast(`${KINDS[kind].label} en ${fmt(activeNote.source_seconds)}`);
+  }
+  if (kind === 'nada' && review && CANDIDATE_TYPES.has(review.type)) stepReview(1);
+}
+async function undo() {
+  $('toast').hidden = true;
+  const last = undoStack.pop();
+  if (!last) return;
+  if (last.players) await patchNote(last.note, { players: last.players });
+  else if (last.kind) await patchNote(last.note, { kind: last.kind });
+  else await removeNote(last.note);
+}
+$('undo').onclick = undo;
+
+function playerNames(note) {
+  const players = match.roster?.players || [];
+  return (note.players || []).map(id => players.find(p => p.id === id)?.alias || id).join(', ');
+}
+async function togglePlayer(id) {
+  if (!activeNote || activeNote.kind === 'nada') { toast('Primero marcá gol, atajada o jugada'); return; }
+  const before = activeNote.players || [];
+  const players = before.includes(id) ? before.filter(p => p !== id) : [...before, id];
+  undoStack.push({ note: activeNote, players: before });
+  await patchNote(activeNote, { players });
+}
+function renderPlayers() {
+  const pane = $('players');
+  pane.replaceChildren();
+  const roster = match.roster;
+  if (!roster) return;
+  const usable = activeNote && activeNote.kind !== 'nada';
+  pane.className = usable ? '' : 'off';
+  pane.append(el('h3', '', usable
+    ? `Jugadores en ${KINDS[activeNote.kind]?.label || activeNote.kind} ${fmt(activeNote.source_seconds)} (★ = quien la hizo)`
+    : 'Jugadores: primero marcá gol, atajada o jugada'));
+  const selected = usable ? activeNote.players || [] : [];
+  const row = (title, players) => {
+    if (!players.length) return;
+    const box = el('div', 'squad');
+    box.append(el('span', '', title));
+    players.forEach(p => {
+      const position = roster.players.indexOf(p);
+      const b = el('button', selected.includes(p.id) ? 'on' : '', `${selected[0] === p.id ? '★ ' : ''}${[p.alias, p.marker].filter(Boolean).join(' ')}`);
+      if (position < 10) b.append(el('kbd', '', String((position + 1) % 10)));
+      b.onclick = () => togglePlayer(p.id);
+      box.append(b);
+    });
+    pane.append(box);
+  };
+  roster.teams.forEach(t => row(t.label || `Equipo ${t.id}`, roster.players.filter(p => p.team === t.id)));
+  row('Sin equipo', roster.players.filter(p => !p.team));
+}
+
+const reviewLabel = type => (type === 'audio' ? 'Audio' : type === 'saque' ? 'Saque propuesto' : type === 'clave' ? 'Jugada clave propuesta' : KINDS[type]?.label || type);
+function renderReview() {
+  $('review').hidden = !review;
+  if (!review) return;
+  const anchor = review.items[review.index];
+  $('review-pos').textContent = `${reviewLabel(review.type)} ${review.index + 1} de ${review.items.length}`;
+  const decided = activeNote && activeNote !== anchor ? KINDS[activeNote.kind]?.label : null;
+  $('review-mark').textContent = `${fmt(anchor.source_seconds)}${decided ? ` · marcado: ${decided}` : ''}`;
+}
+function playAnchor() {
+  const start = Math.max(0, review.items[review.index].source_seconds - timing.before);
+  video.currentTime = start;
+  reviewEnd = start + timing.duration;
+  video.play().catch(() => {});
+}
+function goTo(index) {
+  review.index = Math.max(0, Math.min(review.items.length - 1, index));
+  const anchor = review.items[review.index];
+  const isCandidate = CANDIDATE_TYPES.has(review.type);
+  current = isCandidate ? anchor : null;
+  activeNote = isCandidate ? match.notes.find(n => n.candidate_seconds === anchor.source_seconds) || null : anchor;
+  playAnchor();
+  renderAll();
+}
+function stepReview(delta) {
+  if (review) goTo(review.index + delta);
+}
+function startReview(type, item) {
+  const items = reviewItems(type);
+  if (!items.length || !match.playable) return;
+  review = { type, items, index: 0 };
+  const after = items.findIndex(x => x.source_seconds >= video.currentTime);
+  goTo(item ? items.indexOf(item) : Math.max(after, 0));
+}
+function endReview() {
+  review = null;
+  current = null;
+  activeNote = null;
+  reviewEnd = null;
+  renderAll();
+}
+$('review-prev').onclick = () => stepReview(-1);
+$('review-next').onclick = () => stepReview(1);
+$('review-replay').onclick = playAnchor;
+$('review-exit').onclick = endReview;
 
 async function load(id) {
   match = await api(`/api/match/${id}`);
+  match.candidates = [
+    ...match.candidates.map(c => ({ ...c, type: 'audio' })),
+    ...match.kickoffs.map(k => ({ ...k, type: 'saque' })),
+    ...(match.key_plays || []).map(k => ({ ...k, type: 'clave' })),
+  ].sort((a, b) => a.source_seconds - b.source_seconds);
   current = null;
+  review = null;
+  activeNote = null;
+  reviewEnd = null;
+  undoStack.length = 0;
   video.removeAttribute('src');
   if (match.playable) video.src = `/media/match/${id}`;
   else video.load();
@@ -450,20 +685,26 @@ video.addEventListener('timeupdate', () => {
   const d = video.duration || 1;
   $('progress').style.width = `${100 * video.currentTime / d}%`;
   $('clock').replaceChildren(document.createTextNode(`${fmt(video.currentTime)} / ${fmt(d)} `), el('small', '', clockAt(video.currentTime)));
+  renderScore();
+  if (reviewEnd !== null && video.currentTime >= reviewEnd) { reviewEnd = null; video.pause(); }
 });
 $('bar').onclick = e => {
   const r = e.currentTarget.getBoundingClientRect();
+  reviewEnd = null;
   if (video.duration) video.currentTime = video.duration * (e.clientX - r.left) / r.width;
 };
-document.querySelectorAll('[data-seek]').forEach(b => { b.onclick = () => { video.currentTime += +b.dataset.seek; }; });
+document.querySelectorAll('[data-seek]').forEach(b => { b.onclick = () => { reviewEnd = null; video.currentTime += +b.dataset.seek; }; });
 document.querySelectorAll('[data-rate]').forEach(b => {
   b.onclick = () => {
     video.playbackRate = +b.dataset.rate;
     document.querySelectorAll('[data-rate]').forEach(o => o.classList.toggle('on', o === b));
   };
 });
-document.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => addNote(b.dataset.kind); });
-$('next').onclick = nextCandidate;
+document.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => decide(b.dataset.kind); });
+// A focused button or select must not swallow the hotkeys.
+document.addEventListener('click', e => { if (e.target.closest('button')) e.target.closest('button').blur(); });
+$('mode').addEventListener('change', e => e.target.blur());
+$('match').addEventListener('change', e => e.target.blur());
 $('match').onchange = e => load(e.target.value);
 $('tabs').onclick = e => {
   const name = e.target.dataset.pane;
@@ -472,16 +713,33 @@ $('tabs').onclick = e => {
   ['candidates', 'notes', 'teams'].forEach(p => { $(p).hidden = p !== name; });
 };
 $('note').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.value.trim()) { addNote('nota', e.target.value); e.target.value = ''; }
+  if (e.key === 'Enter' && e.target.value.trim()) {
+    addNote('nota', e.target.value).then(note => { if (note) { undoStack.push({ note }); renderAll(); toast('Nota guardada'); } });
+    e.target.value = '';
+  }
+  if (e.key === 'Escape') e.target.blur();
 });
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const kinds = { g: 'gol', a: 'atajada', j: 'jugada', n: 'nada' };
-  if (kinds[e.key]) addNote(kinds[e.key]);
-  else if (e.key === 'c') nextCandidate();
-  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); video.paused ? video.play() : video.pause(); }
-  else if (e.key === 'ArrowLeft' && e.target !== video) video.currentTime -= 5;
-  else if (e.key === 'ArrowRight' && e.target !== video) video.currentTime += 5;
+  const kinds = { b: 'gol_blanco', m: 'gol_negro', a: 'atajada', j: 'jugada', n: 'nada' };
+  const key = e.key.toLowerCase();
+  const arrow = key === 'arrowleft' ? -1 : key === 'arrowright' ? 1 : 0;
+  if (arrow) {
+    e.preventDefault();
+    if (review && !e.shiftKey) stepReview(arrow);
+    else { reviewEnd = null; video.currentTime += 5 * arrow; }
+  } else if (kinds[key]) decide(kinds[key]);
+  else if (/^[0-9]$/.test(key)) {
+    const player = match?.roster?.players[(Number(key) + 9) % 10];
+    if (player) togglePlayer(player.id);
+  } else if (key === 'r' && review) playAnchor();
+  else if (key === 'z') undo();
+  else if (key === 'escape' && review) endReview();
+  else if (key === ' ') {
+    e.preventDefault();
+    reviewEnd = null;
+    video.paused ? video.play() : video.pause();
+  } else return;
 });
 
 (async () => {

@@ -53,6 +53,16 @@ class Viewer(unittest.TestCase):
         return self.request('POST', '/api/match/123456/notes', json.dumps(value),
                             {'Content-Type': 'application/json'})
 
+    def test_key_plays_served_as_unverified_candidates(self):
+        _, data = self.request('GET', '/api/match/123456')
+        self.assertEqual(json.loads(data)['key_plays'], [])
+        summary = Path(self.tmp.name) / 'outputs' / 'summary-123456'
+        summary.mkdir(parents=True)
+        play = {'source_seconds': 12.5, 'tentative': 'gol', 'label': 'posible gol'}
+        (summary / 'key-plays.json').write_text(json.dumps({'status': 'unverified_candidates', 'candidates': [play]}))
+        _, data = self.request('GET', '/api/match/123456')
+        self.assertEqual(json.loads(data)['key_plays'], [play])
+
     def test_range_requests(self):
         response, data = self.request('GET', '/media/match/123456', headers={'Range': 'bytes=10-19'})
         self.assertEqual((response.status, data), (206, bytes(range(10, 20))))
@@ -74,6 +84,20 @@ class Viewer(unittest.TestCase):
         response, _ = self.request('DELETE', f"/api/match/123456/notes/{note['id']}")
         self.assertEqual(response.status, 200)
         self.assertEqual(json.loads((self.match / 'notes.json').read_text())['notes'], [])
+
+    def test_patch_changes_kind_and_players_only(self):
+        _, data = self.post({'source_seconds': 5, 'kind': 'jugada'})
+        note = json.loads(data)
+        path = f"/api/match/123456/notes/{note['id']}"
+        headers = {'Content-Type': 'application/json'}
+        response, data = self.request('PATCH', path, json.dumps({'kind': 'gol_blanco', 'players': ['ale', 'nico', 'ale'], 'source_seconds': 99}), headers)
+        self.assertEqual(response.status, 200)
+        saved = json.loads(data)
+        self.assertEqual((saved['kind'], saved['players'], saved['source_seconds']), ('gol_blanco', ['ale', 'nico'], 5.0))
+        self.assertEqual(json.loads((self.match / 'notes.json').read_text())['notes'], [saved])
+        for bad in ({}, {'kind': 'x'}, {'players': 'ale'}, {'players': ['../x']}):
+            self.assertEqual(self.request('PATCH', path, json.dumps(bad), headers)[0].status, 400)
+        self.assertEqual(self.request('PATCH', '/api/match/123456/notes/none', '{"kind":"nada"}', headers)[0].status, 404)
 
     def test_rejects_invalid_notes(self):
         for bad in ({'source_seconds': -1, 'kind': 'gol'}, {'source_seconds': 1, 'kind': 'x'},

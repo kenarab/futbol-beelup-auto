@@ -21,7 +21,9 @@ LENS = Path(__file__).with_name('configs') / 'lens-cancha3.json'
 MATCH_ID = re.compile(r'^[0-9]{6,12}$')
 CLIP_NAME = re.compile(r'^[A-Za-z0-9_.-]+\.mp4$')
 SCENE3D_NAME = re.compile(r'^cancha3d-([0-9]{1,6})(?:-([0-9]{1,6}(?:\.[0-9])?))?(?:-[a-z][a-z0-9-]{0,47})?\.html\Z')
-NOTE_KINDS = {'gol', 'atajada', 'jugada', 'nada', 'nota'}
+PLAYER_ID = re.compile(r'^[a-z0-9-]{1,40}$')
+MAX_PLAYERS = 20
+NOTE_KINDS = {'gol', 'gol_blanco', 'gol_negro', 'atajada', 'jugada', 'nada', 'nota'}
 MAX_BODY = 64 * 1024
 CHUNK = 1 << 20
 notes_lock = threading.Lock()
@@ -57,7 +59,9 @@ def match_detail(root: Path, match_id: str, rosters: Path) -> dict:
     return {**match_summary(root, match_dir), 'roster': read_json(rosters / f'{match_id}.json'),
             'candidates': audio.get('candidates', []), 'candidate_status': audio.get('status'),
             'notes': read_json(match_dir / 'notes.json', {'notes': []})['notes'], 'clips': clips,
-            'lens': read_json(LENS)}
+            'lens': read_json(LENS),
+            'kickoffs': (read_json(outputs / f'analysis-{match_id}' / 'events.json') or {}).get('kickoffs', []),
+            'key_plays': (read_json(outputs / f'summary-{match_id}' / 'key-plays.json') or {}).get('candidates', [])}
 
 
 def scene3d_pages(root: Path, match_id: str) -> list[dict]:
@@ -88,8 +92,29 @@ def validated_note(body: dict) -> dict:
     if candidate is not None and (isinstance(candidate, bool) or not isinstance(candidate, (int, float))):
         raise ValueError('candidate_seconds must be a number')
     return {'id': uuid.uuid4().hex, 'source_seconds': round(float(seconds), 2), 'kind': kind,
-            'text': text.strip(), 'candidate_seconds': candidate, 'author': 'owner',
-            'created_unix': int(time.time())}
+            'text': text.strip(), 'candidate_seconds': candidate, 'players': validated_players(body.get('players', [])),
+            'author': 'owner', 'created_unix': int(time.time())}
+
+
+def validated_players(players) -> list[str]:
+    if not isinstance(players, list) or len(players) > MAX_PLAYERS or not all(
+            isinstance(player, str) and PLAYER_ID.match(player) for player in players):
+        raise ValueError('players must be a short list of player ids')
+    return list(dict.fromkeys(players))
+
+
+def validated_changes(body: dict) -> dict:
+    """Fields of an existing note the owner may edit."""
+    changes = {}
+    if 'kind' in body:
+        if body['kind'] not in NOTE_KINDS:
+            raise ValueError('unknown kind')
+        changes['kind'] = body['kind']
+    if 'players' in body:
+        changes['players'] = validated_players(body['players'])
+    if not changes:
+        raise ValueError('nothing to change')
+    return changes
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -214,6 +239,31 @@ class Handler(BaseHTTPRequestHandler):
             notes.append(note)
             write_notes(match_dir, notes)
         return self.send_json(note, 201)
+
+    def do_PATCH(self):
+        match_dir, parts = self.notes_request()
+        if match_dir is None:
+            return None
+        if len(parts) != 5:
+            return self.send_error(404)
+        if self.headers.get('Content-Type', '').split(';')[0] != 'application/json':
+            return self.send_error(415)
+        length = int(self.headers.get('Content-Length') or 0)
+        if not 0 < length <= MAX_BODY:
+            return self.send_error(413)
+        try:
+            body = json.loads(self.rfile.read(length))
+            changes = validated_changes(body if isinstance(body, dict) else {})
+        except ValueError as error:
+            return self.send_json({'error': str(error)}, 400)
+        with notes_lock:
+            notes = read_json(match_dir / 'notes.json', {'notes': []})['notes']
+            note = next((item for item in notes if item['id'] == parts[4]), None)
+            if note is None:
+                return self.send_error(404)
+            note.update(changes)
+            write_notes(match_dir, notes)
+        return self.send_json(note)
 
     def do_DELETE(self):
         match_dir, parts = self.notes_request()
